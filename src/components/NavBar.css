@@ -1,0 +1,128 @@
+/* General styles */
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #333;
+    padding: 10px 20px;
+    color: white;
+    height: 75px; /* Reduced height for desktop view */
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+}
+
+.nav-menu.open {
+    /* display: block;  */
+    /* animation: slideIn 0.3s ease-in-out; */
+}
+
+.nav-items-li {
+    margin: 0 10px;
+}
+
+.nav-items {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-items:hover {
+    color: #00bcd4;
+}
+
+/* Hamburger menu styles */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+}
+
+.hamburger-menu .line {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+    border-radius: 3px;
+}
+
+.hamburger-menu.active .line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-menu.active .line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile view */
+@media screen and (max-width: 768px) {
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        background-color:transparent;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 200px;
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-menu.open {
+        width: 100%;
+        display: block;
+    }
+
+    .nav-items-li {
+        margin: 10px 0;
+
+    }
+
+    .nav-items {
+        color: rgb(254, 251, 251);
+        background-color: rgba(128, 128, 128, 0.933);
+        padding: 24px;
+        text-align: center;
+        display: block;
+        transition: background 0.3s, color 0.3s;
+        
+    }
+
+    /* .nav-items:hover {
+        background: linear-gradient(to right, #00bcd4, #008cba);
+        color: white;
+    } */
+
+    .hamburger-menu {
+        display: flex;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

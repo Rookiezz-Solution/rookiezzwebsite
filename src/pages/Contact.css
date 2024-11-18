@@ -1,0 +1,355 @@
+.registernow-container {
+    padding: 0 80px;
+    display: flex;
+    justify-content: end;
+}
+.register-now {
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 36px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(#000000, #000000) padding-box, linear-gradient(to left, #52B6FF 0%, #3D52A1 38.5%) border-box;
+    padding: 0 20px;
+    border: 3px solid transparent;
+    /* border-image: linear-gradient(to left, #52B6FF 0%, #3D52A1 38.5%) 1; */
+    border-radius: 50px;
+}
+
+.contact-main-container {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 0 0 0;
+    background-color: #D9D9D9;
+    justify-content: center;
+}
+
+.contact-section-1 {
+    display: flex;
+    margin: 2rem 3rem;
+    justify-content: center;
+    gap: 16px;
+}
+
+.contact-form-container {
+    margin: 1.5rem 1rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid white;
+    border-radius: 20px;
+    background-color: #464646;
+}
+
+.name-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+.name-group .form-group {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.name-group .form-group:last-child {
+    margin-right: 0;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-size: 14px;
+    color: white;
+}
+
+.form-group button {
+    color: white;
+    padding: 10px 15px;
+    border: 2px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: background-color 0.3s, border-image 0.5s;
+
+}
+
+.form-group button:hover {
+    border-image: linear-gradient(45deg, black, #3FAEFF) 1;
+    border-style: solid;
+}
+
+.contact-form-title {
+    font-size: 1.75rem;
+}
+
+.contact-subSection-1 {
+    flex: 0.4;
+}
+
+.contact-subSection-2 {
+    flex: 0.4;
+    margin: 1rem;
+    background-color: #464646;
+    border-radius: 25px;
+    align-self: center;
+
+}
+
+.contact-form-title {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.contactUs-title {
+    font-size: 3.25rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, black, #3FAEFF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-top: 0.5rem;
+}
+
+.form-group-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.icon-message-cont {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+
+}
+
+.info {
+    display: flex;
+    flex: 0.5;
+    flex-direction: row;
+    align-items: center;
+    padding: 3px;
+    background-color: #464646;
+    border-radius: 10px;
+    gap: 0.5rem;
+    margin-bottom:10px;
+}
+
+.desc-container,
+.icon-map-cont {
+    display: flex;
+    flex-direction: row;
+    gap:1rem;
+}
+
+.contact-desc {
+    color: black;
+}
+
+.desc-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.desc-sub-container {
+    flex: 0.5;
+    margin-top: 5rem;
+
+}
+
+.desc-description {
+    font-size: 12px;
+    margin-top: 1rem;
+    text-align: justify;
+}
+
+.section-2 {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 2rem 0;
+    background-color: #464646;
+
+}
+
+.sec-2-sub-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sec-2-sub-1>img {
+    max-width: 400px;
+    max-height: 500px;
+    min-width: 200px;
+    min-height: 250px;
+}
+
+.sec-2-sub-2 {
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid white;
+    border-radius: 15px;
+    padding: 3rem 2rem;
+}
+
+.icon-map-cont {
+    gap: 1rem
+}
+
+/* .faq-item {
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    padding: 10px;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #464646;
+    border: 1px solid white;
+    color: white;
+    border-radius: 15px;
+    position: relative;
+}
+
+.arrow {
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.faq-answer {
+    border: 1px solid white;
+    padding: 10px;
+    margin-top: 5px;
+    color: white;
+    border-radius: 15px;
+}
+
+.faq-section {
+    background-color: #464646;
+    padding: 2rem 5rem;
+}
+
+.faq-title {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 1rem;
+    transition: transform 0.3s;
+} */
+
+/* .faq-question:hover,
+.faq-answer:hover {
+    border-top: 1px solid #3FAEFF;
+} */
+
+input::placeholder,
+textarea::placeholder {
+    color: white;
+}
+.contact-card-hover {
+    transition: border 1000ms ease;
+}
+
+.contact-card-hover:hover {
+    border: 1px solid transparent;
+    background: linear-gradient(rgba(70, 70, 70, 1), rgba(70, 70, 70, 1)) padding-box, linear-gradient(180deg, #52B6FF 0%, #999999 100%) border-box;
+
+}
+
+@media only screen and (max-width: 767px) {
+
+    /* contact us */
+    .contact-section-1 {
+        flex-direction: column;
+        margin:2rem 1rem;
+    }
+    .contact-subSection-1{
+        flex:1;
+    }
+    .section-2 {
+        flex-direction: column;
+        padding: 16px;
+        gap:2rem;
+    }
+    .section2-head{
+        font-size: 24px;
+    }
+    .motto-sub-1{
+        margin-bottom:24px;
+
+    }
+    .motto-para{
+        font-size: 1rem;
+    }
+    .contact-subSection-2{
+        margin:0;
+    }
+    .sec-2-sub-2 {
+        margin:1rem 4rem;
+    }
+    .sec-2-sub-1{
+        margin-top:2rem;
+    }
+    .contactUs-title{
+        text-align: center;
+        font-size: 2rem;
+        margin-top: -7%;
+    }
+    .registernow-container{
+        padding:0 2rem;
+    }
+    .register-now{
+        width: 50%;
+    }
+
+
+}
+
+
+@media only screen and (max-width: 545px) {
+    .icon-message-cont {
+        /* flex-direction: column; */
+    }
+    .desc-container {
+        width: 100%;
+        /* flex-direction: column; */
+    }
+    .info {
+        width: max-content;
+        padding-right: 10px;
+    }
+    .desc-sub-container {
+        margin-top: 20px;
+        /* margin-right: 20px; */
+    }
+    .register-now{
+        width: 50%;
+    }
+    .centrealignmentcontact{
+        align-items: "center";
+        align-content: "center"
+    }
+    .desc-description1{
+        padding-top: 15%;
+    }
+}

@@ -1,0 +1,413 @@
+/* about-page */
+.about-mainContainer {
+    display: flex;
+    margin: 5rem 3rem;
+    gap: 24px;
+    padding-top:3rem;
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.about-goalContainer {
+    flex: 0.4;
+}
+
+.motto-list-container {
+    background-color: #464646;
+    padding: 24px 16px;
+    border-radius: 20px;
+}
+
+.motto-line-header {
+    display: flex;
+    margin-top: 32px;
+}
+.motto-line-img>img {
+    margin-top:6rem;
+    width: 200px;
+    height: 200px;
+}
+
+.motto-line {
+    text-align: center;
+    font-size:54px;
+}
+
+.motto-line-div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5rem;
+
+}
+
+.line-2 {
+    color: #3771C8;
+    font-weight: 600;
+
+}
+
+.motto-card-data {
+    flex: 0.5;
+    justify-content: flex-end;
+    margin: 64px;
+}
+
+.motto-item-container {
+    display: flex;
+    gap: 16px;
+
+}
+
+.motto-description {
+    align-self: flex-end;
+    flex: 0.7;
+
+}
+
+.motto-sub-1 {
+    /* margin-bottom: 64px; */
+}
+
+.motto-head,
+.motto-desc {
+    color: white;
+    margin: 0;
+    font-size: 16px;
+}
+
+.motto-head {
+    font-weight: bold;
+}
+
+.motto-desc {
+    font-weight: normal;
+}
+
+.about-section-2 {
+    display: flex;
+    padding: 32px 64px;
+    gap: 32px;
+    align-items: center;
+    background-color: #464646;
+
+}
+
+.section2-head {
+    color: #4AB3FF;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.section2-desc {
+    font-size: 16px;
+    color: white
+}
+
+.about-section-3 {
+    display: flex;
+    padding: 2rem 0;
+    padding-bottom:1rem;
+    margin-left: 64px;
+
+}
+
+.section3-img {
+    flex: 0.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section3-img>img {
+    max-width: 500px;
+    max-height: 500px;
+    min-width: 200px;
+    min-height: 200px;
+}
+.apply-btn {
+    background-color: #487BFF;
+    color: white;
+    padding: 10px 25px;
+    align-items: center;
+    border: none;
+}
+
+.motto-list-title {
+    color: white;
+    margin-bottom: 3rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.faq-item {
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    padding: 10px;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #464646;
+    border: 1px solid white;
+    color: white;
+    border-radius: 15px;
+    position: relative;
+}
+
+.arrow {
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.faq-answer {
+    border: 1px solid white;
+    padding: 10px;
+    margin-top: 5px;
+    color: white;
+    border-radius: 15px;
+}
+
+.faq-section {
+    background-color: #464646;
+    padding: 2rem 5rem;
+}
+
+.faq-title {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 1rem;
+    transition: transform 0.3s;
+}
+.contact-card-hover {
+    transition: border 1000ms ease;
+}
+
+.contact-card-hover:hover {
+    border: 1px solid transparent;
+    background: linear-gradient(rgba(70, 70, 70, 1), rgba(70, 70, 70, 1)) padding-box, linear-gradient(180deg, #52B6FF 0%, #999999 100%) border-box;
+}
+
+/* footer */
+.footer {
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 0 100px;
+}
+.useful-links {
+    padding:32px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer-logo>img{
+    max-width: 200px;
+    min-width:100px;
+    max-height:200px;
+    min-height:100px;
+}
+.f-heading {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 27px;
+    text-align: left;
+    color: rgba(255, 255, 255, 1);
+}
+.section-o-line {
+    width: 109px;
+    height: 2px;
+    background: rgba(82, 182, 255, 1);
+}
+.list {
+    list-style: none;
+    margin-top: 20px;
+}
+.list-item {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 27px;
+    text-align: left;
+    color: rgba(255, 255, 255, 1);
+}
+.section-t {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 120px;
+    flex-wrap: wrap;
+}
+.section-t-line {
+    width: 150px;
+    height: 2px;
+    background: rgba(82, 182, 255, 1);
+}
+.followus-container {
+    display: flex;
+    align-items: center;
+}
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    column-gap: 10px;
+}
+.social-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #FFFFFF;
+    height: 28px;
+    width: 28px;
+    border-radius: 100px;
+    padding-top: 5px;
+}
+.serperator-line {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.5);
+}
+.bottom-data {
+    display: flex;
+    justify-content: space-around;
+}
+.little-text {
+    font-family: Poppins;
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 12px;
+    text-align: left;
+    color: rgba(255, 255, 255, 1);
+}
+
+
+@media only screen and (max-width: 767px) {
+
+ /* about */
+ .about-mainContainer {
+    flex-direction: column;
+    /* padding: 16px 16px; */
+}
+/* .motto-title {
+    text-align: center;
+} */
+.motto-line-header {
+    flex-direction: row;
+    margin:0;
+    padding:2rem;
+
+}
+.motto-line{
+    font-size:32px;
+
+}
+.motto-line-div{
+    margin:2rem;
+    margin-bottom: 0;
+    /* padding:2rem; */
+}
+.motto-line-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150%;
+}
+.about-section-2 {
+    flex-direction: column;
+    padding: 32px 16px !important;
+    margin-left: 0px !important;
+}
+.section2-desc-container {
+    margin: 16px;
+}
+.about-section-3 {
+    flex-direction: column;
+    padding: 32px 16px;
+    margin-left: 0px;
+}
+.motto-card-data {
+    margin: 32px;
+}
+.motto-line{
+    font-size: 32px;
+}
+.motto-description{
+    font-size: 1rem;
+}
+.faq-section {
+    padding:24px 32px;
+}
+.apply-btn{
+    border-radius: 5px;
+}
+
+/* max-width: 767px footer */
+.footer {
+    padding: 16px 0;
+}
+.useful-links {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+}
+.section-t {
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.keepintouch-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;   
+}
+.section-t-line {
+    margin-bottom: 8px;
+}
+.second-list {
+    margin-left:5rem;
+    width:250px;
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+}
+.bottom-data {
+    justify-content: center;
+    align-items: center;
+}
+}
+
+@media only screen and (max-width: 500px){
+    .motto-line-header {
+        flex-direction: row;
+        margin:0;
+        padding:0;
+    
+    }
+
+    .motto-line-img>img {
+        width: 200px;
+        height: 150px;
+    }
+
+
+}
