@@ -1,0 +1,40 @@
+{
+  "files": {
+    "main.css": "/static/css/main.527816e2.css",
+    "main.js": "/static/js/main.2dbd78ae.js",
+    "static/js/453.8f80bc1a.chunk.js": "/static/js/453.8f80bc1a.chunk.js",
+    "static/media/gif3.gif": "/static/media/gif3.2551e1a7ccdfacf12c9c.gif",
+    "static/media/gif1.gif": "/static/media/gif1.75180355614a63ba19c5.gif",
+    "static/media/gif4.gif": "/static/media/gif4.6c83025443a6554cd16f.gif",
+    "static/media/gif2.gif": "/static/media/gif2.9961044ef2350ac9b26e.gif",
+    "static/media/karthi.png": "/static/media/karthi.91ea020bb7da99e6b427.png",
+    "static/media/blueblur.png": "/static/media/blueblur.32d8ee7e41f0ec200e0c.png",
+    "static/media/meeting.png": "/static/media/meeting.f379004d3db375be97fb.png",
+    "static/media/graph.gif": "/static/media/graph.ae9198ffcab19bf72b81.gif",
+    "static/media/people-2.png": "/static/media/people-2.500a00e248caccc44b97.png",
+    "static/media/goal.gif": "/static/media/goal.c0b5966aa7436e7df9be.gif",
+    "static/media/gmap.png": "/static/media/gmap.af678dcfbab45a617606.png",
+    "static/media/xpress.png": "/static/media/xpress.9426a8800c2d15f44c98.png",
+    "static/media/aboutPeople.png": "/static/media/aboutPeople.c59afd8789e94c54b17a.png",
+    "static/media/client5.png": "/static/media/client5.0665726ff2f3aa334610.png",
+    "static/media/ServiceImage.png": "/static/media/ServiceImage.ca2269ea50fdb1be224b.png",
+    "static/media/kutty.jpeg": "/static/media/kutty.2e2519b22c2aea2a009d.jpeg",
+    "static/media/client1.png": "/static/media/client1.633d4329eb306aa36115.png",
+    "static/media/client3.png": "/static/media/client3.0c302889d61ae8be98d4.png",
+    "static/media/craft.jpeg": "/static/media/craft.66d45829004888389efb.jpeg",
+    "static/media/client2.png": "/static/media/client2.bd46b4a05199d450067b.png",
+    "static/media/pdf-client-card.jpeg": "/static/media/pdf-client-card.21e00cdcb141a2b42ce8.jpeg",
+    "static/media/mission.jpg": "/static/media/mission.f617514b846b7affadb5.jpg",
+    "static/media/person1.png": "/static/media/person1.547d0c3eb16c3b443633.png",
+    "static/media/user-prof.png": "/static/media/user-prof.0a4ae0bf5495eda6ef9a.png",
+    "static/media/visioni.jpg": "/static/media/visioni.5bd2a65a576c96994f10.jpg",
+    "index.html": "/index.html",
+    "main.527816e2.css.map": "/static/css/main.527816e2.css.map",
+    "main.2dbd78ae.js.map": "/static/js/main.2dbd78ae.js.map",
+    "453.8f80bc1a.chunk.js.map": "/static/js/453.8f80bc1a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.527816e2.css",
+    "static/js/main.2dbd78ae.js"
+  ]
+}
