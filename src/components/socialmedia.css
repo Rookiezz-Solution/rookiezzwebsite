@@ -1,0 +1,431 @@
+body {
+    margin: 0;
+    font-family: Arial;
+  }
+  
+  .App {
+    text-align: center;
+  }
+  
+  /* Header Styling */
+  .header {
+    background-image: url('https://via.placeholder.com/1200x400'); /* Replace with your banner image URL */
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: rgb(254, 251, 251);
+    position: relative;
+  }
+  
+  .overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .overlay h1 {
+    color: rgb(254, 251, 251);
+    font-size: 3rem;
+    margin: 0;
+  }
+  
+  .overlay p {
+    font-size: 1rem;
+    margin: 5px 0;
+  }
+  
+  /* Content Section Styling */
+  .content-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 10%;
+  }
+  
+  .content-text {
+    flex: 1;
+    text-align: left;
+    margin-right: 20px;
+  }
+  
+.content-text h3{
+  font-family: Arial;
+  padding-top: 20 px;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 57.5px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+
+}
+  
+  .content-text h1 {
+    font-size: 2.5rem; /* Adjust the size as needed */
+    font-weight: bold;
+    background: linear-gradient(61.17deg, #3FAEFF 29.94%, #000000 77.6%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Makes the text transparent to show the gradient */
+    text-align: left; /* Align text to the left */
+    margin: 20px 0; /* Optional: Adjust margins */
+    line-height: 1.2; /* Adjust for proper spacing between lines */
+    word-wrap: break-word; /* Ensure the text wraps properly */
+  }
+  
+
+   .content-heading {
+    font-family: Arial;
+    font-size: 36.33px;
+    font-weight: 700;
+    line-height: 41.78px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    
+  }
+
+  .content-image{
+    padding : 20px;
+    margin: 40px 20px 20px 20px;
+  }
+  
+  .content-image img {
+    width: 400px;
+    height: auto;
+    border-radius: 8px;
+  }
+  .content-desc{
+   
+font-size: 18.17px;
+font-weight: 600;
+line-height: 27.25px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+  }
+
+  /* General container styling */
+.streamline-container {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-family: Arial;
+}
+
+.header-stream {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  font-family: Arial;
+/* font-size: 64px; */
+font-weight: bold;
+line-height: 73.59px;
+text-align: center;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+}
+
+/* Service cards layout */
+.service-cards {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Service card base styling */
+.service-card {
+  /* Card styles */
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+  padding: 1.5rem;
+  position: relative; /* Required for pseudo-elements */
+  z-index: 1; /* Ensure card content stays on top */
+  overflow: hidden; /* Keep pseudo-elements contained */
+}
+
+/* Base card border (transparent initially) */
+.service-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 8px; /* Match card's border radius */
+  padding: 2px; /* Thickness of the border */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  z-index: -1; /* Place it behind the card content */
+}
+
+/* Add hover effect */
+.service-card:hover::after {
+  background: linear-gradient(90deg, #99cff5, #5e5e5e); /* Hover gradient */
+}
+
+
+
+/* Highlighted card */
+.highlighted-card {
+  border: 1px solid #3faeff;
+  box-shadow: 0px 4px 12px rgba(63, 174, 255, 0.4);
+}
+
+/* Icon styles */
+.icon-wrapper {
+  width: 50px;
+  height: 50px;
+  background: #3faeff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 1rem auto;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* Title styling */
+.service-card h2 {
+  font-family: Arial;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 25.3px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  
+  margin-bottom: 1rem;
+}
+
+/* Description styling */
+.service-card p {
+  font-size: 0.9rem;
+  color: #555555;
+  line-height: 1.5;
+}
+
+.trust-brand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 60px; /* Space between rows */
+  padding: 40px 20px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between; /* Align items side by side */
+  align-items: center;
+  gap: 20px; /* Space between content and image */
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.content-block {
+  max-width: 60%; /* Restrict width for text for a balanced layout */
+  text-align: left;
+}
+
+.content-block h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.content-block p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.illustration img {
+  max-width: 70%;
+  height: auto;
+  border-radius: 10px; /* Optional: rounded edges */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column; /* Stack items vertically on smaller screens */
+    align-items: center;
+  }
+
+  .content-block {
+    max-width: 100%; /* Make text full width on smaller screens */
+    text-align: center; /* Center text for smaller devices */
+  }
+}
+
+.real-results-section {
+  padding: 50px;
+  text-align: center;
+}
+
+.real-results-section .section-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.testimonial-section {
+  text-align: center;
+  padding: 50px 20px;
+  /* Light background */
+}
+
+.testimonial-section h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.testimonial-cards {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #9ac5e6, #5D7180);
+}
+/* background: linear-gradient(180deg, #C5E6FF 0%, #5D7180 100%); */
+
+
+.testimonial-card {
+  background-color:#46464680;
+  border: 2px solid white;
+  padding: 20px;
+  width: 30%;
+  border-radius: 10px;
+ 
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  /* To clip gradient pseudo-element */
+  transition: all 0.3s ease; 
+}
+.testimonial-card:hover{
+  background-color: #46464680;
+}
+.testimonial-card::after {
+  content: "";
+  position: absolute;
+  
+ /* Smooth hover transition */
+}
+
+.testimonial-card:hover::after {
+  background: linear-gradient(90deg, #99cff5, #5e5e5e); /* Gradient on hover */
+}
+
+.testimonial-card:hover {
+  border-color: transparent; /* Hide original border to show gradient effect */
+}
+
+.testimonial-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.testimonial-card h2 {
+  font-size: 1.2rem;
+  margin-top: 60px; /* Space for the circular image */
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.testimonial-card p {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.testimonial-card span {
+  display: block;
+  font-size: 0.85rem;
+  color: #ffffff;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+
+.why-choose-us-section {
+  padding: 50px;
+}
+
+.why-choose-us-section h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.why-choose-us-section p {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #666;
+}
+
+.choose-us-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.card {
+  width: 30%;
+  padding: 20px;
+  background-color: #B4B4B4;
+  
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  color: #000000;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #000000;
+  line-height: 1.5;
+}
+.card {
+  width: 30%;
+  padding: 20px;
+  background-color: #B4B4B4;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  background: linear-gradient(90deg, #7bc5f9, #787777); /* Gradient colors on hover */
+   /* Slight lift effect */
+}
+
+
+
+
+

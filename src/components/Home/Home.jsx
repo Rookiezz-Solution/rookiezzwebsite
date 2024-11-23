@@ -8,8 +8,10 @@ import ecom from '../../assets/Service/E-COM.png';
 import epa from '../../assets/Service/zondicons_education.png';
 import progc from '../../assets/Service/progc.png';
 import erpcrm from '../../assets/Service/Vector.png';
+import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
+  const navigate = useNavigate()
     return (
         <section className='home' id='home'>
             <div className="grid-container">
@@ -34,7 +36,7 @@ const Home = () => {
                 </div>
                 <div className="grid-item">
                     <img src={smm} alt="social media marketing by rookiezz solutions" className="grid-image3" />
-                    <div className='ppp'>
+                    <div className='ppp' onClick={()=>{navigate('/socialMedia')}}>
                       <p className="image-text2">Social Media Management</p>
 
                     </div>
