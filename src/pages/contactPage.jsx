@@ -40,7 +40,7 @@ const ContactPage = () => {
       };
     
       try {
-        const response = await fetch("https://www.rookiezzsolutions.com/contact/contactForm", {
+        const response = await fetch("http://65.2.74.144:8080/contact/contactForm", {
           method: "POST",
           headers: {
             "Content-Type": "application/json", 
