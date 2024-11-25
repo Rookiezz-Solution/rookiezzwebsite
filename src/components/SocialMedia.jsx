@@ -2,6 +2,7 @@ import React from 'react';
 import './socialmedia.css';
 import SocialMobile from '../assets/imgs/social-mobile.png'; 
 import SocialLaptop from '../assets/imgs/social-laptop.png'
+import LaptopGif from '../assets/imgs/comp-gif.gif'
 import Icon from '../assets/imgs/icon1.png'
 import ResultWomen from '../assets/imgs/result-women.png'
 const SocialMedia= () => {
@@ -80,6 +81,7 @@ const SocialMedia= () => {
       <section>
       <div className="streamline-container">
       <h1 className="header-stream">Streamline Your Business</h1>
+      </div>
       <div className="service-cards">
         {services.map((service) => (
           <div
@@ -94,7 +96,7 @@ const SocialMedia= () => {
           </div>
         ))}
       </div>
-    </div>
+    
     </section>
     <section className="trust-brand-section">
   <div className="row">
@@ -109,7 +111,7 @@ const SocialMedia= () => {
     </div>
     <div className="illustration">
       <img
-        src={SocialLaptop} // Replace with actual image path
+        src={LaptopGif} // Replace with actual image path
         alt="Building Trust Illustration"
       />
     </div>
@@ -119,7 +121,7 @@ const SocialMedia= () => {
     {/* Right Section */}
     <div className="illustration">
       <img
-        src={SocialLaptop} // Replace with actual image path
+        src={LaptopGif} // Replace with actual image path
         alt="Brand Awareness Illustration"
       />
     </div>

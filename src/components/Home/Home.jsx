@@ -34,18 +34,18 @@ const Home = () => {
                     </div>
 
                 </div>
-                <div className="grid-item">
+                <div className="grid-item"  onClick={()=>{navigate('/socialMedia')}}>
                     <img src={smm} alt="social media marketing by rookiezz solutions" className="grid-image3" />
-                    <div className='ppp' onClick={()=>{navigate('/socialMedia')}}>
+                    <div className='ppp'>
                       <p className="image-text2">Social Media Management</p>
 
                     </div>
                 </div>
-                <div className="grid-item">
+                <div className="grid-item" onClick={()=>{navigate('/graphicDesign')}}>
                     <img src={graphic} alt="graphic designing by rookiezz solutions" className="grid-image3" />
                     <div className='ppp'>
 
-                      <p className="image-text2">Graphic Design</p>
+                      <p className="image-text2"  >Graphic Design</p>
 
                     </div>
                 </div>
