@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { caseStudyDetails } from "@/content/pages";
 import { caseStudies, faq, googleReviews, stats, whyUs } from "@/content/site";
 import { Button, Eyebrow, SectionHeading } from "./ui";
 
@@ -52,12 +54,12 @@ export function Stats() {
   );
 }
 
-const glowItem =
+export const glowItem =
   "group glass rounded-2xl px-5 transition-[background,border-color,box-shadow] duration-300 open:border-brand-soft/35 open:bg-[radial-gradient(120%_90%_at_50%_120%,rgb(168_112_184/0.45),transparent_70%),linear-gradient(180deg,rgb(255_255_255/0.06),rgb(255_255_255/0.02))] open:shadow-[0_30px_80px_-30px_rgb(168_112_184/0.6)]";
-const glowSummary =
+export const glowSummary =
   "flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-lg font-medium tracking-[-0.01em] [&::-webkit-details-marker]:hidden";
 
-function PlusMinus() {
+export function PlusMinus() {
   return (
     <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full border border-hair-strong text-muted">
       <span className="absolute h-px w-3 bg-current" />
@@ -175,6 +177,12 @@ export function CaseStudies({ limit, showLink = true }: { limit?: number; showLi
                     <span className="mt-6 block">&ldquo;{c.quote}&rdquo;</span>
                   </blockquote>
                 )}
+                <Link
+                  href={`/work/${caseStudyDetails.find((x) => x.client === c.client)?.slug}`}
+                  className={`${c.quote ? "mt-6" : "mt-auto pt-6"} inline-flex items-center gap-1.5 self-start text-sm font-medium transition-colors hover:text-brand-soft`}
+                >
+                  Read the story<span className="sr-only">: {c.client}</span> <span aria-hidden>&rarr;</span>
+                </Link>
               </article>
             </li>
           ))}

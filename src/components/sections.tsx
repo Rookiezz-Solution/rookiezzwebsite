@@ -1,4 +1,5 @@
-import { clientNames, contact, legal, nav, services, testimonials } from "@/content/site";
+import { serviceList } from "@/content/pages";
+import { clientNames, contact, footerCompany, footerWork, legal, services, testimonials } from "@/content/site";
 import { Logo } from "./logo";
 import { Button, SectionHeading } from "./ui";
 
@@ -77,7 +78,7 @@ export function Services() {
 
 export { Process } from "./process-carousel";
 
-export function Testimonials() {
+export function Testimonials({ limit = 3 }: { limit?: number }) {
   return (
     <section id="clients" aria-labelledby="clients-title" className={`${section} pt-0`}>
       <div className={container}>
@@ -88,7 +89,7 @@ export function Testimonials() {
           intro="Businesses across Tamil Nadu, from NGOs to jewellers, on what changed after working with us."
         />
         <ul className="mt-14 columns-1 gap-4 md:columns-2 lg:columns-3">
-          {testimonials.slice(0, 3).map((t, i) => (
+          {testimonials.slice(0, limit).map((t, i) => (
             <li key={t.name} data-reveal style={d(60 * (i % 3))} className="mb-4 break-inside-avoid">
               <figure className="rounded-3xl glass p-7">
                 <p className="text-[13px] font-medium text-brand-soft">{t.project}</p>
@@ -174,16 +175,20 @@ export function ContactCta() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className={`${container} grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]`}>
-        <div>
+      <div className={`${container} grid grid-cols-2 gap-10 py-16 md:grid-cols-3 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr_1fr]`}>
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Logo className="h-10 w-auto" />
           <p className="mt-4 max-w-xs leading-relaxed text-muted">
             We&rsquo;re not just an IT company. We&rsquo;re your technology partner in progress.
           </p>
         </div>
-        <FooterList title="Explore" items={nav} />
-        <FooterList title="Legal" items={legal} />
-        <FooterList title="Follow" items={contact.socials} external />
+        <FooterList title="Services" items={serviceList.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))} />
+        <FooterList title="Work" items={footerWork} />
+        <FooterList title="Company" items={footerCompany} />
+        <div className="grid content-start gap-10">
+          <FooterList title="Legal" items={legal} />
+          <FooterList title="Follow" items={contact.socials} external />
+        </div>
       </div>
       <div className={`${container} flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between`}>
         <p>© 2026 Rookiezz Solutions. Chennai, India.</p>

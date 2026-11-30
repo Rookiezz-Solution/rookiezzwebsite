@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CaseStudies, PageHeader, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
-import { SectionHeading } from "@/components/ui";
+import Link from "next/link";
+import { CardTunnel } from "@/components/card-tunnel";
 import { apps, websites } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -21,59 +22,24 @@ export default function WorkPage() {
       />
       <CaseStudies showLink={false} />
 
-      <section aria-labelledby="sites-title" className={`${section} pt-0`}>
-        <div className={container}>
-          <SectionHeading id="sites-title" label="Websites" title="Live sites we've launched." />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {websites.map((w, i) => (
-              <li key={w.url} data-reveal style={d(40 * (i % 4))} className="bg-bg">
-                <a
-                  href={w.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-surface"
-                >
-                  <span className="text-[13px] font-medium text-muted">{w.sector}</span>
-                  <span className="mt-4 font-display text-lg font-semibold tracking-[-0.01em]">
-                    {w.name}
-                    <span aria-hidden className="ml-1.5 inline-block text-brand-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
-                      ↗
-                    </span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                  <span className="mt-2 text-sm leading-relaxed text-muted">{w.body}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section aria-label="More of our work" className={`${section} pt-0`}>
+        <ul className={`${container} grid gap-4 md:grid-cols-3`}>
+          {[
+            { href: "/work/websites", title: "Websites gallery", body: `${websites.length} live sites across fuel, food, fashion, healthcare, real estate and more.` },
+            { href: "/work/apps", title: "Mobile apps", body: `${apps.length} Android apps for delivery, stores and delivery partners, live on Google Play.` },
+            { href: "/testimonials", title: "Testimonials", body: "What our clients say, in their own words." },
+          ].map((c, i) => (
+            <li key={c.href} data-reveal style={d(60 * i)}>
+              <Link href={c.href} className="glass group flex h-full flex-col rounded-3xl p-8 transition-[border-color] duration-200 hover:border-brand-soft/50">
+                <span className="font-display text-2xl font-medium tracking-[-0.02em]">{c.title}</span>
+                <span className="mt-3 leading-relaxed text-muted">{c.body}</span>
+                <span aria-hidden className="mt-auto pt-8 text-xl transition-transform group-hover:translate-x-1">&rarr;</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
-
-      <section aria-labelledby="apps-title" className={`${section} pt-0`}>
-        <div className={container}>
-          <SectionHeading id="apps-title" label="Mobile apps" title="From concept to Play Store." />
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {apps.map((a, i) => (
-              <li key={a.url} data-reveal style={d(60 * i)}>
-                <a
-                  href={a.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-full flex-col rounded-3xl glass p-7 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-hair-strong motion-reduce:hover:translate-y-0"
-                >
-                  <span className="text-[13px] font-medium text-brand-soft">Android</span>
-                  <span className="mt-4 font-display text-xl font-medium tracking-[-0.02em]">{a.name}</span>
-                  <span className="mt-2 text-sm leading-relaxed text-muted">{a.body}</span>
-                  <span className="mt-6 text-sm text-ink">
-                    View on Google Play <span aria-hidden>↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CardTunnel />
       <ContactCta />
     </>
   );
