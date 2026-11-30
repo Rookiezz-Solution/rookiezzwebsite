@@ -51,7 +51,7 @@ test("contact form requires the key fields", async ({ page }) => {
 });
 
 test("contact form shows the email fallback if sending fails", async ({ page }) => {
-  await page.route("**/__forms.html", (r) => (r.request().method() === "POST" ? r.fulfill({ status: 500 }) : r.continue()));
+  await page.route("https://formsubmit.co/**", (r) => r.fulfill({ status: 500, body: "{}" }));
   await page.goto("/contact");
   await page.getByLabel("Your name").fill("Test Person");
   await page.getByLabel("Email").fill("test@example.com");

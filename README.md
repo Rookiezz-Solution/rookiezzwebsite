@@ -18,3 +18,9 @@ The company website, built with Next.js, React and Tailwind CSS. Design rules li
 - `src/app/globals.css`: brand colours and fonts.
 - `tests/`: Playwright tests.
 - `wordpress/`: the earlier hero block for the old WordPress site, kept for reference.
+
+## Hosting
+
+The site builds to plain static files (`npm run build` writes them to `out/`), so any static host works.
+`npm run start` serves `out/` on http://localhost:3000. The contact form emails enquiries to the sales inbox
+through FormSubmit; the very first submission sends a one-time activation email to that inbox.

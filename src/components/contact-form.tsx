@@ -9,9 +9,13 @@ const field =
   "mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-[#3d3346] focus:border-brand focus:outline-none focus-visible:outline-none";
 const label = "text-sm font-medium";
 
+/** Where enquiries are emailed. FormSubmit (free) forwards each one to this inbox. */
+const ENDPOINT = `https://formsubmit.co/ajax/${contact.emails[0]}`;
+
 /**
- * Enquiry form. Submissions go to Netlify Forms (the matching static form is public/__forms.html).
- * If sending fails, visitors are shown the email address instead.
+ * Enquiry form. Submissions are emailed to the sales inbox through FormSubmit, which works on any host.
+ * The first ever submission makes FormSubmit send a one-time "activate" email to that inbox.
+ * If sending fails, visitors are shown the email address and phone number instead.
  */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -21,13 +25,14 @@ export function ContactForm() {
     const form = e.currentTarget;
     setStatus("sending");
     try {
-      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-      const res = await fetch("/__forms.html", {
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, _subject: `New website enquiry from ${data.name}`, _template: "table" }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(json.success) !== "true") throw new Error(String(res.status));
       form.reset();
       setStatus("sent");
     } catch {
@@ -46,10 +51,9 @@ export function ContactForm() {
 
   return (
     <form name="enquiry" onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface p-6 sm:p-10">
-      <input type="hidden" name="form-name" value="enquiry" />
       <p hidden>
         <label>
-          Leave this empty: <input name="bot-field" />
+          Leave this empty: <input name="_honey" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
       <div className="grid gap-5 sm:grid-cols-2">

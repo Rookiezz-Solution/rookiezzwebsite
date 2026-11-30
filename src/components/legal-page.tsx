@@ -11,7 +11,6 @@ export function legalMetadata(slug: Slug): Metadata {
 }
 
 async function readLegal(slug: string) {
-  "use cache";
   return readFile(path.join(process.cwd(), "src/content/legal", `${slug}.md`), "utf8");
 }
 
