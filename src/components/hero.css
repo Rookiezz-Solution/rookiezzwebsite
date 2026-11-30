@@ -13,7 +13,7 @@
   aspect-ratio: 9 / 7;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgb(248 88 31 / 0.22), rgb(128 51 26 / 0.1) 55%, transparent);
+  background: radial-gradient(closest-side, rgb(168 112 184 / 0.22), rgb(78 47 92 / 0.1) 55%, transparent);
 }
 .hx-wrap {
   max-width: 1280px;
@@ -81,7 +81,7 @@
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-ember-soft);
+  color: var(--color-brand-soft);
   margin-left: 8px;
   letter-spacing: 0;
 }
@@ -99,7 +99,7 @@
   transform-origin: bottom;
 }
 .hx-on {
-  background: linear-gradient(var(--color-ember-soft), var(--color-ember-deep));
+  background: linear-gradient(var(--color-brand-soft), var(--color-brand-deep));
 }
 .hx-row {
   display: flex;
@@ -117,8 +117,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-ember);
-  box-shadow: 0 0 8px rgb(248 88 31 / 0.7);
+  background: var(--color-brand);
+  box-shadow: 0 0 8px rgb(168 112 184 / 0.7);
 }
 
 /* Entrance: armed by JS so nothing stays hidden if JS fails */

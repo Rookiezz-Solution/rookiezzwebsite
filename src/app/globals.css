@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Brand tokens from design-taste/design-taste.md (dark set, Ember accent). */
+/* Brand tokens from design-taste/design-taste.md: dark plum base, one accent taken from the Rookiezz logo purple. */
 @theme static {
-  --color-bg: #050405;
-  --color-surface: #131011;
+  --color-bg: #07050a;
+  --color-surface: #141018;
   --color-raised: #221826;
-  --color-line: #2a2326;
+  --color-line: #2a2430;
   --color-ink: #f5f3f2;
-  --color-muted: #a59a96;
-  --color-ember: #f8581f;
-  --color-ember-deep: #80331a;
-  --color-ember-soft: #f87838;
+  --color-muted: #a89fb0;
+  --color-brand: #a870b8;
+  --color-brand-deep: #4e2f5c;
+  --color-brand-soft: #c99ae0;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
@@ -34,12 +34,12 @@ body {
 }
 
 ::selection {
-  background: rgb(248 88 31 / 0.35);
+  background: rgb(168 112 184 / 0.35);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ember-soft);
+  outline: 2px solid var(--color-brand-soft);
   outline-offset: 3px;
   border-radius: 6px;
 }

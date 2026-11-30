@@ -30,6 +30,13 @@ nearly white canvas with one strong colour moment.
 
 ## Palette
 
+> **Update, 30 Nov 2026:** the owner chose the Rookiezz logo's purple as the
+> one brand accent, replacing Ember. The live tokens are in `src/app/globals.css`:
+> background `#07050A`, surface `#141018`, raised `#221826`, hairline `#2A2430`,
+> text `#F5F3F2` / `#A89FB0`, **accent (logo purple) `#A870B8`**, soft
+> `#C99AE0`, deep `#4E2F5C`. Use dark text `#12081A` on accent buttons. The
+> Ember values below are kept for history only. Still one accent per page.
+
 Build pages on a **dark base with one accent**. Use the light set for
 content-heavy or product-UI pages. Don't mix the two accents on one page.
 

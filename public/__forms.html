@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <body>
+    <!-- Lets Netlify Forms detect the enquiry form fields. Keep in sync with src/components/contact-form.tsx. -->
+    <form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="enquiry" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="company" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <select name="service"><option></option></select>
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

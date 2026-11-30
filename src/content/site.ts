@@ -2,8 +2,10 @@
 // Source: the old WordPress site (see /mnt/project-files/site-content/content-from-old-site.md).
 
 export const contact = {
-  phones: ["+91 98945 01379", "+91 70107 15765"],
+  phones: ["+91 98945 01379", "+91 98941 12826", "+91 70107 15765"],
   emails: ["sales@rookiezzsolutions.com", "contact@rookiezzsolutions.com"],
+  mapUrl: "https://www.google.com/maps/place/Rookiezz+Solutions/@12.8480702,80.2123218,17z",
+  hours: "Monday to Friday, 9:00 AM to 6:00 PM IST",
   address: "2/293, First Floor, Thalambur Road, Navalur, Chennai, Tamil Nadu 600130",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/rookiezz_solutions/" },
@@ -13,26 +15,25 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Odoo", href: "#odoo" },
-  { label: "Process", href: "#process" },
-  { label: "Clients", href: "#clients" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const hero = {
-  eyebrow: "Official Odoo Partner",
+  eyebrow: "Design-led digital agency · Chennai",
   title: ["Run your business", "on smarter software."],
   sub: "We craft intelligent digital solutions that drive growth, efficiency and transformation for modern enterprises.",
-  primary: { label: "Get started now", href: "#contact" },
-  secondary: { label: "See our services", href: "#services" },
+  primary: { label: "Get started now", href: "/contact" },
+  secondary: { label: "See our services", href: "/services" },
 };
 
 export const services = [
   {
-    title: "Odoo ERP",
-    body: "Implementation, customisation, training and support for Sales, CRM, Inventory, Accounting and more, at prices that fit startups, SMEs and enterprises.",
-    tags: ["Implementation", "Customisation", "Training", "Support"],
+    title: "Custom software, CRM & ERP",
+    body: "Software built around how your business actually runs: CRM, ERP, inventory, billing and workflow automation, from government platforms to growing shops.",
+    tags: ["CRM", "ERP", "Inventory", "Automation"],
     featured: true,
   },
   {
@@ -40,8 +41,8 @@ export const services = [
     body: "High-performing websites and Android and iOS apps that feel seamless on every device.",
   },
   {
-    title: "Enterprise apps & MVPs",
-    body: "Scalable, secure ERP, CRM, POS, HRM and inventory systems, from enterprise-grade platforms to MVPs for startups.",
+    title: "Web apps & MVPs",
+    body: "Scalable, secure web applications and portals, from internal tools to MVPs for startups.",
   },
   {
     title: "AI agents & automation",
@@ -57,18 +58,6 @@ export const services = [
   },
 ];
 
-export const odoo = {
-  title: "Your Odoo partner, from first workshop to go-live.",
-  body: "Since 30 April 2025 we've been an official Odoo Implementation Partner. We map your workflows, pick the right modules, customise what's unique to you, train your team and stay on for support.",
-  steps: ["Consultation", "Implementation", "Customisation", "Training", "Support"],
-  industries: ["Manufacturing", "Healthcare", "Retail", "Trading", "Services"],
-  quote: {
-    text: "Odoo is more than just an ERP. It's a platform to build smarter businesses.",
-    name: "Yogesh",
-    role: "CTO, Rookiezz Solutions",
-  },
-};
-
 export const process = [
   { title: "Plan", body: "We start with your business goals, audience and requirements, and turn them into a clear strategy." },
   { title: "Prepare", body: "We design the solution, the technical architecture and the roadmap, so delivery has no surprises." },
@@ -83,7 +72,7 @@ export const testimonials = [
       "Rookiezz team oda ERP solution vera level! NGO operations-ku customize pannirukanga: membership management, donations, event tracking, reporting, ellame orae system-la. Time save aagudhu, productivity double aayiduchu!",
     name: "NWWA Team",
     role: "Women NGO, Indian Navy",
-    project: "Odoo ERP",
+    project: "ERP",
   },
   {
     quote:
@@ -133,10 +122,226 @@ export const clientNames = [
   "PK Digitals",
 ];
 
-// Legal pages still live on the old site until they are moved over.
 export const legal = [
-  { label: "Privacy Policy", href: "https://rookiezzsolutions.com/privacy-policy/" },
-  { label: "Terms and Conditions", href: "https://rookiezzsolutions.com/terms-and-conditions/" },
-  { label: "Cancellation & Refund", href: "https://rookiezzsolutions.com/cancellation-refund-policy/" },
-  { label: "Delivery Policy", href: "https://rookiezzsolutions.com/delivery-policy/" },
+  { label: "Privacy Policy", href: "/privacy-policy", slug: "privacy-policy", title: "Privacy Policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions", slug: "terms-and-conditions", title: "Terms & Conditions" },
+  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
+  { label: "Delivery Policy", href: "/delivery-policy", slug: "delivery-policy", title: "Delivery Policy" },
+] as const;
+
+export const servicesPage = {
+  intro:
+    "We help businesses grow through smart technology, creative solutions and modern digital strategy. Pick one service or let us run the whole stack.",
+  items: [
+    {
+      title: "CRM & ERP systems",
+      body: "Custom CRM, ERP, inventory and billing systems that bring your sales, stock, accounts and people into one place.",
+      points: ["CRM and lead management", "ERP and inventory", "Billing and accounts", "Workflow automation"],
+    },
+    {
+      title: "AI-powered products",
+      body: "Document analysers, recommendation engines, virtual assistants, chatbots and automation tools built for the way your company works.",
+      points: ["Chatbots and virtual assistants", "Document and data automation", "Round-the-clock task automation", "AI features inside your apps"],
+    },
+    {
+      title: "Website development",
+      body: "Responsive, fast websites that represent your brand properly and turn visitors into enquiries.",
+      points: ["Business and portfolio sites", "eCommerce and Shopify stores", "SEO-ready structure", "Speed and mobile optimisation"],
+    },
+    {
+      title: "Web applications",
+      body: "Scalable, secure and easy-to-use web apps, from internal tools to full customer portals.",
+      points: ["ERP, CRM, POS, HRM and inventory", "Customer and partner portals", "MVPs for startups", "Integrations with your systems"],
+    },
+    {
+      title: "Mobile apps",
+      body: "Native and cross-platform Android and iOS apps that put your brand in your customers' pockets.",
+      points: ["Android and iOS", "Delivery and booking apps", "App store launch", "Updates and maintenance"],
+    },
+    {
+      title: "Branding & UI/UX",
+      body: "Logos, identity systems and enterprise UI/UX with consistent branding, usability and accessibility across every platform.",
+      points: ["Logo and identity design", "Product and app UI/UX", "Design systems", "Marketing creatives"],
+    },
+    {
+      title: "Digital marketing",
+      body: "Visibility and leads from SEO, social media, Google and Meta ads, content and email, all measured.",
+      points: ["SEO and Google Business Profile", "Google and Meta ads", "Social media management", "Performance analytics"],
+    },
+  ],
+};
+
+export const about = {
+  intro:
+    "Rookiezz Solutions is an IT company in Chennai, Tamil Nadu. We build websites, apps and custom software for startups, small businesses and enterprises, and help them grow with branding and digital marketing.",
+  body: [
+    "We work with businesses across Tamil Nadu, in Chennai, Coimbatore, Madurai, Trichy, Nagercoil, Salem and beyond, and with clients in India and abroad.",
+    "What sets us apart is a focus on useful, outcome-driven work: mobile-friendly websites for local companies, marketing that brings real enquiries, and ERP that saves teams hours every week.",
+  ],
+  timeline: [
+    {
+      date: "2023",
+      title: "The transition",
+      body: "After years of building together as students under the name Professional Rookiezz, we each joined the corporate world to learn how real products and teams work.",
+    },
+    {
+      date: "19 Mar 2024",
+      title: "The launch",
+      body: "Rookiezz Solutions began with small projects for local shops, students and startups: banners, logos and simple websites, often at minimal cost, to earn trust.",
+    },
+    {
+      date: "Sep 2024",
+      title: "The leap of faith",
+      body: "Our founder left corporate life and we registered the company, moving from creative jobs to complete IT solutions.",
+    },
+    {
+      date: "Jan 2025",
+      title: "The product vision",
+      body: "We started building products of our own, shaped by the gaps we'd seen in every client project.",
+    },
+    {
+      date: "2025–26",
+      title: "Government-grade work",
+      body: "Platforms for the Municipal Corporation of Ooty and NWWA, and clients from Chennai to the UAE.",
+    },
+  ],
+  leaders: [
+    { name: "Ram Kishore", role: "Founder & CEO" },
+    { name: "Pravin", role: "COO" },
+    { name: "Yogesh", role: "CTO" },
+  ],
+};
+
+export const serviceOptions = [
+  "CRM / ERP",
+  "Website",
+  "Web application",
+  "Mobile app",
+  "AI & automation",
+  "Branding & UI/UX",
+  "Digital marketing",
+  "Something else",
+];
+
+// From the portfolio site (portfolio.rookiezzsolutions.com), November 2026.
+export const stats = [
+  { value: "1L+", label: "Users across our platforms" },
+  { value: "150+", label: "Clients served" },
+  { value: "10+", label: "International clients" },
+  { value: "2+", label: "Government projects" },
+];
+
+export const whyUs = [
+  { title: "Hands-on team", body: "Direct access to the people who build your product. No layers, no delays." },
+  { title: "No middlemen", body: "Your vision reaches our developers directly, so nothing gets lost." },
+  { title: "Custom software", body: "Built from scratch to match your exact business workflow." },
+  { title: "Business first", body: "We measure success in business outcomes, not just shipped code." },
+  { title: "Support after launch", body: "Maintenance, updates, monitoring and scaling once you're live." },
+  { title: "Government-grade", body: "Trusted by municipal and government bodies for mission-critical platforms." },
+  { title: "International delivery", body: "Serving clients from India to the UAE and beyond." },
+];
+
+export const processDetail = [
+  { title: "Plan", sub: "Discovery & strategy", points: ["Market research", "User personas", "Technical architecture", "Project roadmap"] },
+  { title: "Prepare", sub: "Design & prototype", points: ["UI/UX design", "Interactive prototypes", "Brand integration", "Feedback loops"] },
+  { title: "Produce", sub: "Development & testing", points: ["Agile development", "Quality assurance", "Performance optimisation", "Security audits"] },
+  { title: "Publish", sub: "Launch & support", points: ["Deployment", "Monitoring", "Analytics setup", "Ongoing support"] },
+];
+
+export const caseStudies = [
+  {
+    client: "Municipal Corporation of Ooty",
+    type: "Citizen service portal",
+    metric: "3x",
+    metricLabel: "faster complaint resolution",
+    body: "Citizens used to log complaints on paper registers. Now they file online with photos, complaints route to the right department instantly, and everyone can track progress in real time.",
+    points: ["Response time cut from 72h to 24h", "50K+ citizens served", "Department dashboards and monthly analytics"],
+    quote: "What used to take weeks of follow-up now resolves in hours with full transparency.",
+  },
+  {
+    client: "NWWA",
+    type: "Workflow automation",
+    metric: "80%",
+    metricLabel: "less manual work",
+    body: "A complete digital operations platform replacing spreadsheets: member registration, document approvals, role-based access, accounts and reporting in one secure system.",
+    points: ["5x faster processing", "10K+ records managed", "Government-grade security"],
+    quote: "Rookiezz replaced months of manual coordination with automated workflows.",
+  },
+  {
+    client: "K2V Seafood",
+    type: "eCommerce platform",
+    metric: "340%",
+    metricLabel: "revenue growth",
+    body: "Took a traditional seafood business online with variable weight pricing, online ordering and automated order management.",
+    points: ["Variable weight and cleaning pricing", "Mobile-first ordering", "Automated orders"],
+    quote: "Turned our traditional seafood business into a thriving online store.",
+  },
+  {
+    client: "Yathills",
+    type: "Website + digital marketing",
+    metric: "3x",
+    metricLabel: "lead growth",
+    body: "A premium real estate brand rebuilt with a new website and a data-driven marketing strategy.",
+    points: ["Website development", "Digital marketing", "Lead generation"],
+  },
+  {
+    client: "Healthy Grow",
+    type: "eCommerce + CRM",
+    metric: "60%",
+    metricLabel: "more engagement",
+    body: "A health and wellness store with subscriptions, CRM integration and automated order fulfilment.",
+    points: ["Subscription system", "CRM", "Order automation"],
+    quote: "Their customised eCommerce solution made everything seamless.",
+  },
+];
+
+export const websites = [
+  { name: "RN Fuel", url: "https://rnfuel.co.in/", sector: "Fuel & energy", body: "Licensed doorstep diesel delivery across South India." },
+  { name: "Stain Dairy Touch", url: "https://staindairytouch.com/", sector: "Food & beverage", body: "Premium ice cream brand with distributor onboarding." },
+  { name: "Magizhan Auto Tech", url: "https://magizhanautotech.com/", sector: "Automobile", body: "Auto service booking and inventory management." },
+  { name: "D6 Designs", url: "https://d6designs.in/", sector: "Creative agency", body: "Portfolio for a brand identity studio." },
+  { name: "Raji Fancy", url: "https://rajifancy.com/", sector: "Fashion & retail", body: "Fashion store with online ordering." },
+  { name: "Mobile Plus Store", url: "https://mobileplusstore.com/", sector: "Electronics", body: "Multi-brand store with product comparison." },
+  { name: "L2S (Veer Vil)", url: "https://veervilprivatelimited.com/", sector: "Manufacturing", body: "B2B catalogue for an industrial manufacturer." },
+  { name: "Yathills", url: "https://yathills.com/", sector: "Real estate", body: "Property listings with virtual tours." },
+  { name: "RK Constructions", url: "https://rkconstructionandinfra.in/", sector: "Construction", body: "Project showcase and lead generation." },
+  { name: "Dr Karthika ENT Clinic", url: "https://drkarthikaentclinic.com/", sector: "Healthcare", body: "Appointment booking and patient portal." },
+  { name: "Victory Logistics", url: "https://victorylogisticss.com/", sector: "Logistics", body: "Shipment tracking and fleet management." },
+  { name: "Mylai Sree Mahalakshmi Caterers", url: "http://mylaisreemahalakshmicaterers.in/", sector: "Catering", body: "Menu showcase and event booking." },
+  { name: "Vantage Properties 101", url: "http://vantageproperties101.com/", sector: "Real estate", body: "International listings with buyer dashboard." },
+  { name: "Gravity Fitness UAE", url: "https://gravityfitnessuae.com/", sector: "Fitness", body: "Memberships and class scheduling in the UAE." },
+  { name: "Frexims India", url: "https://freximsindia.com/", sector: "Import & export", body: "Global trade catalogue and enquiries." },
+  { name: "Phoenix Furniture", url: "https://phoenixfurniture.co.in/", sector: "Furniture", body: "Custom furniture with 3D previews." },
+  { name: "Sheelz Stylzz", url: "https://sheelzstylzz.in/", sector: "Fashion", body: "Boutique collections and lookbook." },
+  { name: "Arputham Sarees", url: "https://arputhamsarees.com/", sector: "Textiles", body: "Heritage saree brand with online ordering." },
+  { name: "PK Digitals", url: "https://pkdigitals.com/", sector: "Digital services", body: "Portfolio and service catalogue." },
+  { name: "Greysquare International", url: "https://greysquareinternational.com/", sector: "International trade", body: "Global trading and commodity management." },
+];
+
+export const apps = [
+  { name: "My Box", url: "https://play.google.com/store/apps/details?id=com.mybox.userapp", body: "On-demand delivery from local stores to your door." },
+  { name: "My Box Delivery", url: "https://play.google.com/store/apps/details?id=com.mybox.deliveryapp", body: "Partner app with live orders, routes and earnings." },
+  { name: "MyBox Store", url: "https://play.google.com/store/apps/details?id=com.mybox.storeapp", body: "Lets local shops list products and manage orders." },
+  { name: "Uolo Delivery", url: "https://play.google.com/store/apps/details?id=com.uolo.user", body: "Hyper-local delivery of essentials from nearby stores." },
+];
+
+export const googleReviews = {
+  rating: "4.9",
+  count: 15,
+  items: [
+    { name: "Hari Prasad Ketha", role: "Director, Slimora Wellness", text: "Extremely happy with the website development done by Rookiezz Solutions. Their team delivered excellent service with great professionalism and attention to detail." },
+    { name: "Nithish", role: "Google review", text: "Their team delivered a fast, responsive, and SEO-friendly website that helped boost our online presence. The digital marketing strategies brought in more leads and improved customer engagement." },
+    { name: "Kannan Casuba", role: "Vismika Tech", text: "A great partner for Vismika Tech. The website is clean and modern, the logos capture our brand perfectly, and the stationery designs are excellent." },
+    { name: "Varsha", role: "Google review", text: "Content ideas and creatives were perfect in time and quality. Reels were catchy, captions engaging. Most importantly, audience response improved a lot!" },
+  ],
+};
+
+export const faq = [
+  { q: "What services do you offer?", a: "Website development, web applications, mobile apps, CRM, ERP, SEO, digital marketing, video production, UI/UX design and hosting: everything your business needs to grow digitally." },
+  { q: "How long does a website take?", a: "A standard business website takes 2 to 4 weeks. Complex web applications take 8 to 16 weeks. We agree milestones up front." },
+  { q: "Do you work on government projects?", a: "Yes. We've delivered platforms for the Municipal Corporation of Ooty and NWWA, with high-security, large-scale requirements." },
+  { q: "Do you work with international clients?", a: "Yes. We serve clients across India and abroad, including Gravity Fitness in the UAE, and we're set up for smooth remote collaboration." },
+  { q: "What makes you different?", a: "You work directly with the core team, with no middlemen. We focus on business outcomes, and we're MSME and GST registered." },
+  { q: "Do you support us after launch?", a: "Yes: maintenance, updates, performance monitoring and help scaling, so your site or software keeps performing." },
+  { q: "Can you build custom software?", a: "Yes. CRM, ERP, inventory management and bespoke applications built around your own workflows." },
 ];

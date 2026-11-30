@@ -7,8 +7,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-ember text-[#140703] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(248_88_31/0.9)] hover:bg-ember-soft hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22),0_10px_44px_-6px_rgb(248_88_31/1)]",
-  ghost: "border border-line text-ink hover:border-[#4a3f43] hover:bg-white/[0.03]",
+    "bg-brand text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] hover:bg-brand-soft hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22),0_10px_44px_-6px_rgb(168_112_184/1)]",
+  ghost: "border border-line text-ink hover:border-[#4a3f55] hover:bg-white/[0.03]",
 };
 
 export function Button({
@@ -24,7 +24,7 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
     <p
       className={`inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-muted ${className}`}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-ember shadow-[0_0_10px_var(--color-ember)]" />
+      <span aria-hidden className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_var(--color-brand)]" />
       {children}
     </p>
   );
@@ -43,7 +43,7 @@ export function SectionHeading({
 }) {
   return (
     <div className="max-w-2xl">
-      <p data-reveal className="text-xs font-medium uppercase tracking-[0.08em] text-ember-soft">
+      <p data-reveal className="text-xs font-medium uppercase tracking-[0.08em] text-brand-soft">
         {label}
       </p>
       <h2

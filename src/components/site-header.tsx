@@ -1,10 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/content/site";
+import { Logo } from "./logo";
 import { Button } from "./ui";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,17 +41,21 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6">
-        <a href="#top" className="font-display text-[21px] font-bold tracking-[-0.03em]" aria-label="Rookiezz Solutions, home">
-          Rookiezz<span className="text-ember">.</span>
-        </a>
+        <Link href="/" aria-label="Rookiezz Solutions, home" className="-my-1">
+          <Logo className="h-10 w-auto" />
+        </Link>
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex gap-8 text-sm text-muted">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors duration-150 hover:text-ink">
+                <Link
+                  href={item.href}
+                  aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                  className="transition-colors duration-150 hover:text-ink aria-[current=page]:text-ink"
+                >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -55,7 +63,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <span className="hidden md:block">
-            <Button href="#contact" className="!min-h-10 !px-5 !text-sm">
+            <Button href="/contact" className="!min-h-10 !px-5 !text-sm">
               Let&rsquo;s talk
             </Button>
           </span>
@@ -84,17 +92,17 @@ export function SiteHeader() {
           <ul>
             {nav.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className="block border-b border-line py-4 font-display text-2xl font-semibold tracking-[-0.02em]"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <Button href="#contact" onClick={() => setOpen(false)} className="mt-6 w-full">
+          <Button href="/contact" onClick={() => setOpen(false)} className="mt-6 w-full">
             Let&rsquo;s talk
           </Button>
         </nav>

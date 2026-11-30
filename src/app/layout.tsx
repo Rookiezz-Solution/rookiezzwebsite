@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { RevealRoot } from "@/components/reveal";
+import { SiteFooter } from "@/components/sections";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -11,13 +13,16 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Rookiezz Solutions | Odoo partner, web and app development in Chennai",
+  title: {
+    default: "Rookiezz Solutions | Websites, apps and custom software in Chennai",
+    template: "%s | Rookiezz Solutions",
+  },
   description:
-    "Rookiezz Solutions builds websites, apps, AI automation and Odoo ERP for startups, SMEs and enterprises across Tamil Nadu. Official Odoo Implementation Partner.",
+    "Rookiezz Solutions is a design-led digital agency in Chennai building websites, web and mobile apps, CRM and ERP software, and digital marketing for businesses in India and abroad.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050405",
+  themeColor: "#07050a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
       <body className="min-h-dvh">
         <RevealRoot />
-        {children}
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

@@ -1,29 +1,21 @@
+import { CaseStudies, Faq, GoogleReviews, Stats, WhyUs } from "@/components/blocks";
 import { Hero } from "@/components/hero";
-import {
-  ClientStrip,
-  ContactCta,
-  OdooPartner,
-  Process,
-  Services,
-  SiteFooter,
-  Testimonials,
-} from "@/components/sections";
-import { SiteHeader } from "@/components/site-header";
+import { ClientStrip, ContactCta, Process, Services, Testimonials } from "@/components/sections";
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main id="main">
-        <Hero />
-        <ClientStrip />
-        <Services />
-        <OdooPartner />
-        <Process />
-        <Testimonials />
-        <ContactCta />
-      </main>
-      <SiteFooter />
+      <Hero />
+      <Stats />
+      <Services />
+      <CaseStudies limit={3} />
+      <WhyUs />
+      <Process />
+      <ClientStrip />
+      <Testimonials />
+      <GoogleReviews />
+      <Faq />
+      <ContactCta />
     </>
   );
 }
