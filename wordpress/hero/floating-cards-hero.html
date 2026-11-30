@@ -1,0 +1,175 @@
+<!--
+  Rookiezz homepage hero: "Floating product cards"
+  Paste this whole block into an Elementor "HTML" widget.
+  Everything is scoped under .rzh so it won't touch the rest of the site.
+  Edit the headline, sub-line and button links in the HTML part below.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;650;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+.rzh{
+  --rz-bg:#050405;--rz-surface:#131011;--rz-raised:#221826;--rz-line:#2A2326;
+  --rz-text:#F5F3F2;--rz-muted:#A59A96;--rz-ember:#F8581F;--rz-ember-deep:#80331A;--rz-ember-soft:#F87838;
+  --rz-ease:cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--rz-bg);color:var(--rz-text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding:clamp(96px,12vw,160px) 0 clamp(72px,9vw,128px);
+}
+.rzh *,.rzh *::before,.rzh *::after{box-sizing:border-box}
+.rzh .rzh-glow{position:absolute;right:-12%;top:8%;width:70vw;max-width:1000px;aspect-ratio:9/7;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(248,88,31,.22),rgba(128,51,26,.10) 55%,transparent);}
+.rzh .rzh-wrap{max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:48px}
+
+/* Copy */
+.rzh .rzh-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0;padding:6px 14px;border:1px solid var(--rz-line);border-radius:999px;background:rgba(19,16,17,.6);
+  font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--rz-muted)}
+.rzh .rzh-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--rz-ember);box-shadow:0 0 10px var(--rz-ember)}
+.rzh h1.rzh-title{margin:28px 0 24px;padding:0;color:var(--rz-text);
+  font-family:"Inter Tight",Inter,sans-serif;font-weight:650;font-size:clamp(44px,6vw,80px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.rzh h1.rzh-title .rzh-line{display:block}
+.rzh .rzh-sub{margin:0 0 40px;max-width:480px;color:var(--rz-muted);font-size:18px;line-height:1.6}
+.rzh .rzh-cta{display:flex;flex-wrap:wrap;gap:12px}
+.rzh a.rzh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;
+  font-family:Inter,sans-serif;font-size:15px;font-weight:600;line-height:1;text-decoration:none;
+  transition:transform .18s var(--rz-ease),box-shadow .18s var(--rz-ease),background-color .18s var(--rz-ease),border-color .18s var(--rz-ease)}
+.rzh a.rzh-btn--primary{background:var(--rz-ember);color:#140703;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 32px -8px rgba(248,88,31,.9)}
+.rzh a.rzh-btn--ghost{color:var(--rz-text);border:1px solid var(--rz-line);background:transparent}
+.rzh a.rzh-btn:focus-visible{outline:2px solid var(--rz-ember-soft);outline-offset:3px}
+@media (hover:hover){
+  .rzh a.rzh-btn--primary:hover{background:var(--rz-ember-soft);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 44px -6px rgba(248,88,31,1)}
+  .rzh a.rzh-btn--ghost:hover{border-color:#4a3f43;background:rgba(255,255,255,.03)}
+}
+.rzh a.rzh-btn:active{transform:scale(.97)}
+
+/* Cards */
+.rzh .rzh-stage{position:relative;height:560px;perspective:1600px}
+.rzh .rzh-tilt{position:absolute;inset:0;transform:rotateY(-14deg) rotateX(6deg);transform-style:preserve-3d}
+.rzh .rzh-card{position:absolute;margin:0;background:var(--rz-surface);border:1px solid var(--rz-line);border-radius:20px;padding:22px;
+  box-shadow:0 40px 80px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.03);will-change:transform}
+.rzh .rzh-c1{left:0;top:10px;width:88%;height:320px}
+.rzh .rzh-c2{right:-4%;top:290px;width:56%}
+.rzh .rzh-c3{left:-6%;top:380px;width:46%}
+.rzh .rzh-k{font-size:12px;font-weight:500;color:var(--rz-muted);text-transform:uppercase;letter-spacing:.06em}
+.rzh .rzh-v{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:36px;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.rzh .rzh-v small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--rz-ember-soft);margin-left:8px;letter-spacing:0}
+.rzh .rzh-bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:22px}
+.rzh .rzh-bars span{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:var(--rz-raised);transform-origin:bottom}
+.rzh .rzh-bars span.on{background:linear-gradient(var(--rz-ember-soft),var(--rz-ember-deep))}
+.rzh .rzh-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:10px 0;border-top:1px solid var(--rz-line)}
+.rzh .rzh-k + .rzh-row{margin-top:8px;border-top:0}
+.rzh .rzh-dot{width:8px;height:8px;border-radius:50%;background:var(--rz-ember);box-shadow:0 0 8px rgba(248,88,31,.7)}
+
+/* Entrance (only runs when JS adds .rzh-ready, so nothing is hidden if JS fails) */
+.rzh.rzh-js [data-rz-in]{opacity:0;transform:translateY(16px)}
+.rzh.rzh-js .rzh-card[data-rz-in]{transform:translateY(32px)}
+.rzh.rzh-js .rzh-bars span{transform:scaleY(.15)}
+.rzh.rzh-ready [data-rz-in]{opacity:1;transform:none;transition:opacity .7s var(--rz-ease),transform .7s var(--rz-ease);transition-delay:var(--d,0ms)}
+.rzh.rzh-ready .rzh-bars span{transform:none;transition:transform .9s var(--rz-ease);transition-delay:calc(var(--d,0ms) + 500ms)}
+
+/* Phones and tablets */
+@media (max-width:900px){
+  .rzh .rzh-wrap{grid-template-columns:1fr;gap:56px}
+  .rzh .rzh-stage{height:400px;max-width:520px;width:100%;margin:0 auto}
+  .rzh .rzh-tilt{transform:rotateY(-8deg) rotateX(4deg)}
+  .rzh .rzh-c1{width:92%;height:260px;padding:18px}
+  .rzh .rzh-bars{height:120px}
+  .rzh .rzh-c2{top:220px;right:0;width:62%;padding:16px}
+  .rzh .rzh-c3{display:none}
+  .rzh .rzh-v{font-size:30px}
+}
+@media (max-width:480px){
+  .rzh .rzh-sub{font-size:16px}
+  .rzh .rzh-cta a.rzh-btn{flex:1 1 auto}
+  .rzh .rzh-stage{height:330px}
+  .rzh .rzh-c2{top:190px}
+  .rzh{padding-bottom:40px}
+}
+
+/* Reduced motion: no movement, just a gentle fade */
+@media (prefers-reduced-motion:reduce){
+  .rzh.rzh-js [data-rz-in],.rzh.rzh-js .rzh-card[data-rz-in],.rzh.rzh-js .rzh-bars span{transform:none}
+  .rzh.rzh-ready [data-rz-in]{transition:opacity .4s linear}
+  .rzh.rzh-ready .rzh-bars span{transition:none}
+  .rzh a.rzh-btn{transition:background-color .18s linear,border-color .18s linear}
+  .rzh a.rzh-btn:active{transform:none}
+}
+</style>
+
+<section class="rzh" aria-labelledby="rzh-title">
+  <div class="rzh-glow" aria-hidden="true"></div>
+  <div class="rzh-wrap">
+    <div class="rzh-copy">
+      <p class="rzh-eyebrow" data-rz-in style="--d:0ms"><i aria-hidden="true"></i>Odoo · Web · Automation</p>
+      <h1 class="rzh-title" id="rzh-title">
+        <span class="rzh-line" data-rz-in style="--d:80ms">Run your business</span>
+        <span class="rzh-line" data-rz-in style="--d:150ms">on smarter software.</span>
+      </h1>
+      <p class="rzh-sub" data-rz-in style="--d:240ms">We craft intelligent digital solutions that drive growth, efficiency and transformation for modern enterprises.</p>
+      <div class="rzh-cta" data-rz-in style="--d:320ms">
+        <a class="rzh-btn rzh-btn--primary" href="/contact/">Get started now</a>
+        <a class="rzh-btn rzh-btn--ghost" href="/service/">See our services</a>
+      </div>
+    </div>
+
+    <!-- Illustration of a client dashboard. Hidden from screen readers because it is example data. -->
+    <div class="rzh-stage" aria-hidden="true">
+      <div class="rzh-tilt">
+        <div class="rzh-card rzh-c1" data-rz-in data-rz-depth="0.06" style="--d:300ms">
+          <div class="rzh-k">Monthly revenue</div>
+          <div class="rzh-v">₹48.2L<small>+18.4%</small></div>
+          <div class="rzh-bars">
+            <span style="--h:40%"></span><span style="--h:55%"></span><span style="--h:48%"></span><span style="--h:66%"></span><span style="--h:72%"></span><span class="on" style="--h:94%"></span><span style="--h:80%"></span>
+          </div>
+        </div>
+        <div class="rzh-card rzh-c2" data-rz-in data-rz-depth="0.14" style="--d:380ms">
+          <div class="rzh-k">Orders synced</div>
+          <div class="rzh-row"><span>Sales → Inventory</span><i class="rzh-dot"></i></div>
+          <div class="rzh-row"><span>Invoices → Accounting</span><i class="rzh-dot"></i></div>
+          <div class="rzh-row"><span>CRM → Email</span><i class="rzh-dot"></i></div>
+        </div>
+        <div class="rzh-card rzh-c3" data-rz-in data-rz-depth="0.22" style="--d:460ms">
+          <div class="rzh-k">Hours saved / week</div>
+          <div class="rzh-v">126</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.querySelector('.rzh');
+  if(!root||root.dataset.rzInit)return;
+  root.dataset.rzInit='1';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Entrance: hide, then reveal on the next frame so the transition runs.
+  root.classList.add('rzh-js');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('rzh-ready');});});
+
+  // Scroll drift: cards move up at different speeds, like a slow camera move.
+  var cards=[].slice.call(root.querySelectorAll('[data-rz-depth]'));
+  var visible=true,ticking=false;
+  function update(){
+    ticking=false;
+    if(reduce.matches||!visible){return;}
+    var r=root.getBoundingClientRect();
+    var progress=Math.max(0,-r.top);
+    cards.forEach(function(c){
+      c.style.translate='0 '+(-progress*parseFloat(c.dataset.rzDepth)).toFixed(1)+'px';
+    });
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)onScroll();}).observe(root);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  reduce.addEventListener&&reduce.addEventListener('change',function(){
+    if(reduce.matches)cards.forEach(function(c){c.style.translate='';});else onScroll();
+  });
+})();
+</script>
