@@ -7,8 +7,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] hover:bg-brand-soft hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22),0_10px_44px_-6px_rgb(168_112_184/1)]",
-  ghost: "glass text-ink hover:border-white/20 hover:bg-white/[0.06]",
+    "bg-brand text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] hover:bg-[#bb88cc] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22),0_10px_44px_-6px_rgb(168_112_184/1)]",
+  ghost: "glass text-ink hover:border-hair-strong hover:bg-tint-strong",
 };
 
 export function Button({

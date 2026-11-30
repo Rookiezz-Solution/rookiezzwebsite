@@ -98,10 +98,22 @@ export function Pawn3D({ className = "" }: { className?: string }) {
         const globeGeo = new THREE.BufferGeometry();
         globeGeo.setAttribute("position", new THREE.BufferAttribute(gp, 3));
         const globeMat = new THREE.PointsMaterial({ color: 0xc99ae0, size: 0.045, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
+        // Additive glow vanishes on a light page, so the globe switches to plain darker dots there.
+        const applyTheme = () => {
+          const light = document.documentElement.dataset.theme === "light";
+          globeMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+          globeMat.color.set(light ? 0x8a4fa0 : 0xc99ae0);
+          globeMat.opacity = light ? 0.55 : 0.75;
+          globeMat.needsUpdate = true;
+          ringMat.color.set(light ? 0x8a4fa0 : 0xc99ae0);
+        };
+        const themeObs = new MutationObserver(applyTheme);
+        themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
         const globe = new THREE.Points(globeGeo, globeMat);
         globe.position.set(0, -7.1, -1.5);
         scene.add(globe);
 
+        applyTheme();
         const key = new THREE.DirectionalLight(0xffffff, 2.2);
         key.position.set(4, 6, 6);
         const rim = new THREE.PointLight(0xc070ff, 60, 20);
@@ -179,6 +191,7 @@ export function Pawn3D({ className = "" }: { className?: string }) {
           cancelAnimationFrame(raf);
           io.disconnect();
           ro.disconnect();
+          themeObs.disconnect();
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
           [pawnGeo, orbGeo, globeGeo, roomGeo, ring.geometry].forEach((g) => g.dispose());

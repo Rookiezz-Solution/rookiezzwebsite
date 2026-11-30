@@ -153,7 +153,7 @@ function SiteCard({ site, onFocus }: { site: (typeof websites)[number]; onFocus?
       target="_blank"
       rel="noopener noreferrer"
       onFocus={onFocus}
-      className="glass !bg-[#130f20]/95 group block rounded-3xl p-6 transition-[border-color] duration-200 hover:border-brand-soft/50"
+      className="glass !bg-card/95 group block rounded-3xl p-6 transition-[border-color] duration-200 hover:border-brand-soft/50"
     >
       <span className="text-[13px] text-brand-soft">{site.sector}</span>
       <span className="mt-3 block font-display text-xl font-medium tracking-[-0.02em] text-ink">{site.name}</span>

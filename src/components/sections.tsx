@@ -11,7 +11,7 @@ export function ClientStrip() {
     <section aria-label="Some of our clients" className="border-y border-line/70">
       <div className={`${container} flex flex-col gap-5 py-10 md:flex-row md:items-center md:gap-12`}>
         <p className="shrink-0 text-[13px] font-medium text-muted">Trusted by teams at</p>
-        <ul className="flex flex-wrap gap-x-10 gap-y-3 font-display text-[17px] font-semibold tracking-[-0.01em] text-[#6a6072]">
+        <ul className="flex flex-wrap gap-x-10 gap-y-3 font-display text-[17px] font-semibold tracking-[-0.01em] text-muted/70">
           {clientNames.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -62,7 +62,7 @@ export function Services() {
               key={sv.title}
               data-reveal
               style={d(70 * (i + 1))}
-              className="group rounded-3xl md:last:col-span-2 lg:last:col-span-3 glass p-8 transition-[transform,border-color] duration-200 ease-out-soft hover:-translate-y-1 hover:border-[#3d3346] motion-reduce:hover:translate-y-0"
+              className="group rounded-3xl md:last:col-span-2 lg:last:col-span-3 glass p-8 transition-[transform,border-color] duration-200 ease-out-soft hover:-translate-y-1 hover:border-hair-strong motion-reduce:hover:translate-y-0"
             >
               <p className="font-display text-sm font-semibold text-muted tabular-nums">0{i + 2}</p>
               <h3 className="mt-8 font-display text-2xl font-medium tracking-[-0.02em]">{sv.title}</h3>

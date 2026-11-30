@@ -59,7 +59,7 @@ export default function WorkPage() {
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-full flex-col rounded-3xl glass p-7 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-[#3d3346] motion-reduce:hover:translate-y-0"
+                  className="flex h-full flex-col rounded-3xl glass p-7 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-hair-strong motion-reduce:hover:translate-y-0"
                 >
                   <span className="text-[13px] font-medium text-brand-soft">Android</span>
                   <span className="mt-4 font-display text-xl font-medium tracking-[-0.02em]">{a.name}</span>

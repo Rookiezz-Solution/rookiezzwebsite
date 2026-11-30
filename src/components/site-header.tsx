@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/content/site";
 import { Logo } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui";
 
 export function SiteHeader() {
@@ -37,8 +38,8 @@ export function SiteHeader() {
       <div
         className={`mx-auto flex h-16 max-w-[1180px] items-center justify-between rounded-2xl border px-4 transition-[background-color,border-color] duration-300 sm:px-5 ${
           scrolled || open
-            ? "border-white/10 bg-[rgb(12_10_22/0.72)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-white/[0.07] bg-white/[0.02] backdrop-blur-md"
+            ? "border-hair bg-bg/75 backdrop-blur-xl backdrop-saturate-150"
+            : "border-hair bg-tint backdrop-blur-md"
         }`}
       >
         <Link href="/" aria-label="Rookiezz Solutions, home" className="-my-1">
@@ -62,6 +63,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <span className="hidden md:block">
             <Button href="/contact" className="!min-h-10 !px-5 !text-sm">
               Let&rsquo;s talk
@@ -95,7 +97,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-white/10 py-4 font-display text-2xl font-medium tracking-[-0.02em]"
+                  className="block border-b border-hair py-4 font-display text-2xl font-medium tracking-[-0.02em]"
                 >
                   {item.label}
                 </Link>

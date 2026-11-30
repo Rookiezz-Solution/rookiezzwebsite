@@ -4,6 +4,7 @@ import { Atmosphere } from "@/components/atmosphere";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
 import { SiteHeader } from "@/components/site-header";
+import { themeScript } from "@/components/theme-toggle";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -23,12 +24,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07060f",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f3fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#07060f" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${urbanist.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${urbanist.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh">
         <RevealRoot />
         <Atmosphere />

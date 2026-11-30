@@ -56,7 +56,7 @@ export function Process() {
               aria-hidden={off !== 0}
               aria-label={`Step ${i + 1} of ${n}: ${p.title}`}
               onClick={() => off !== 0 && go(i)}
-              className={`glass !bg-[#130f20]/90 absolute left-1/2 top-0 flex h-[460px] w-[min(340px,78vw)] flex-col overflow-hidden rounded-[28px] p-7 text-left transition-[transform,opacity,box-shadow,border-color] duration-700 ease-out-soft motion-reduce:transition-none ${
+              className={`glass !bg-card/90 absolute left-1/2 top-0 flex h-[460px] w-[min(340px,78vw)] flex-col overflow-hidden rounded-[28px] p-7 text-left transition-[transform,opacity,box-shadow,border-color] duration-700 ease-out-soft motion-reduce:transition-none ${
                 off === 0
                   ? "border-brand-soft/40 shadow-[0_0_0_1px_rgb(201_154_224/0.15),0_40px_120px_-30px_rgb(168_112_184/0.75)]"
                   : "cursor-pointer"
@@ -76,7 +76,7 @@ export function Process() {
               <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.body}</p>
               <ul className="mt-auto grid gap-2">
                 {detail.points.map((pt) => (
-                  <li key={pt} className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2.5 text-sm">
+                  <li key={pt} className="flex items-center gap-3 rounded-xl border border-hair bg-tint px-3 py-2.5 text-sm">
                     <span aria-hidden className="size-1.5 rounded-full bg-brand-soft shadow-[0_0_8px_#c99ae0]" />
                     {pt}
                   </li>
@@ -102,7 +102,7 @@ export function Process() {
               onClick={() => go(i)}
               aria-label={`Show step ${i + 1}: ${p.title}`}
               aria-current={i === active ? "step" : undefined}
-              className={`h-2 rounded-full transition-[width,background-color] duration-300 ${i === active ? "w-8 bg-brand-soft" : "w-2 bg-white/20"}`}
+              className={`h-2 rounded-full transition-[width,background-color] duration-300 ${i === active ? "w-8 bg-brand-soft" : "w-2 bg-hair-strong"}`}
             />
           ))}
         </div>

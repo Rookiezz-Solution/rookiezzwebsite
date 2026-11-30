@@ -59,7 +59,7 @@ const glowSummary =
 
 function PlusMinus() {
   return (
-    <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full border border-white/15 text-muted">
+    <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full border border-hair-strong text-muted">
       <span className="absolute h-px w-3 bg-current" />
       <span className="absolute h-3 w-px bg-current transition-transform duration-200 group-open:scale-y-0 motion-reduce:transition-none" />
     </span>
@@ -92,30 +92,30 @@ export function WhyUs() {
           <div className="absolute inset-0 [transform:rotateY(-14deg)_rotateX(6deg)] [transform-style:preserve-3d]">
             <div className="glass absolute inset-x-0 top-10 rounded-3xl p-6">
               <div className="flex gap-1.5">
-                <i className="size-2.5 rounded-full bg-white/20" />
-                <i className="size-2.5 rounded-full bg-white/20" />
-                <i className="size-2.5 rounded-full bg-white/20" />
+                <i className="size-2.5 rounded-full bg-hair-strong" />
+                <i className="size-2.5 rounded-full bg-hair-strong" />
+                <i className="size-2.5 rounded-full bg-hair-strong" />
               </div>
               <div className="mt-5 grid grid-cols-[1.2fr_1fr] gap-4">
-                <div className="rounded-2xl border border-white/[0.07] bg-black/20 p-4 font-mono text-[12px] leading-6 text-muted">
+                <div className="rounded-2xl border border-hair bg-tint p-4 font-mono text-[12px] leading-6 text-muted">
                   <p><span className="text-brand-soft">POST</span> /api/orders</p>
                   <p>{"{"} &quot;store&quot;: &quot;k2v&quot;,</p>
                   <p>&nbsp;&nbsp;&quot;items&quot;: 3,</p>
                   <p>&nbsp;&nbsp;&quot;status&quot;: <span className="text-brand-soft">&quot;paid&quot;</span> {"}"}</p>
-                  <p className="text-[#7fdcaa]">200 OK &middot; 84 ms</p>
+                  <p className="text-[#7fdcaa] in-data-[theme=light]:text-[#1f7a50]">200 OK &middot; 84 ms</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.07] bg-black/20 p-4">
+                <div className="rounded-2xl border border-hair bg-tint p-4">
                   <p className="text-xs text-muted">Orders this week</p>
                   <div className="mt-4 flex h-28 items-end gap-2">
                     {[30, 52, 41, 68, 60, 92, 75].map((h, i) => (
-                      <span key={i} className={`flex-1 rounded-t-md ${i === 5 ? "bg-brand-soft shadow-[0_0_20px_#c99ae0]" : "bg-white/10"}`} style={{ height: `${h}%` }} />
+                      <span key={i} className={`flex-1 rounded-t-md ${i === 5 ? "bg-brand-soft shadow-[0_0_20px_#c99ae0]" : "bg-tint-strong"}`} style={{ height: `${h}%` }} />
                     ))}
                   </div>
                 </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-3 text-xs text-muted">
                 {[["Uptime", "99.9%"], ["Response", "84 ms"], ["Support", "Same day"]].map(([k, v]) => (
-                  <div key={k} className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+                  <div key={k} className="rounded-xl border border-hair bg-tint p-3">
                     {k}
                     <b className="mt-1 block font-display text-lg font-medium text-ink">{v}</b>
                   </div>

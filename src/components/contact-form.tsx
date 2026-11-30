@@ -6,7 +6,7 @@ import { contact, serviceOptions } from "@/content/site";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-[#3d3346] focus:border-brand focus:outline-none focus-visible:outline-none";
+  "mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-hair-strong focus:border-brand focus:outline-none focus-visible:outline-none";
 const label = "text-sm font-medium";
 
 /** Where enquiries are emailed. FormSubmit (free) forwards each one to this inbox. */
@@ -103,7 +103,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand px-6 text-[15px] font-semibold text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] transition-[background-color,transform] duration-200 hover:bg-brand-soft active:scale-[0.97] disabled:opacity-60 motion-reduce:active:scale-100 sm:w-auto"
+        className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand px-6 text-[15px] font-semibold text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] transition-[background-color,transform] duration-200 hover:bg-[#bb88cc] active:scale-[0.97] disabled:opacity-60 motion-reduce:active:scale-100 sm:w-auto"
       >
         {status === "sending" ? "Sending…" : "Send enquiry"}
       </button>
