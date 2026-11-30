@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
 import { apps } from "@/content/site";
+import { appIcons } from "@/content/solutions";
 
 export const metadata: Metadata = {
   title: "Mobile apps",
@@ -28,9 +29,8 @@ export default function Page() {
                 rel="noopener noreferrer"
                 className="glass group relative flex h-full items-start gap-6 overflow-hidden rounded-3xl p-8 transition-[border-color] duration-200 hover:border-brand-soft/50"
               >
-                <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(145deg,#c99ae0,#7d48a0_60%,#4e2f5c)] font-display text-2xl text-white shadow-[0_18px_40px_-12px_rgb(168_112_184/0.7)]">
-                  {a.name.charAt(0)}
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={appIcons.find((x) => x.name === a.name)?.src} alt="" width={72} height={72} loading="lazy" className="size-[72px] shrink-0 rounded-2xl shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 motion-reduce:transition-none" />
                 <span>
                   <span className="text-[13px] font-medium text-brand-soft">Android</span>
                   <span className="mt-2 block font-display text-2xl font-medium tracking-[-0.02em]">{a.name}</span>

@@ -1,0 +1,132 @@
+// Home page: "How we solve your business problems" and "All under one roof".
+// Images are real: screenshots of live client sites (taken 30 Nov 2026) and project mockups from the old site.
+// REVIEW: the problem wording is ours, written from the services and case studies.
+
+export const siteShot = (name: string) => `/work/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;
+
+export type Problem = {
+  id: string;
+  problem: string;
+  pain: string;
+  fix: string[];
+  services: { label: string; slug: string }[];
+  image?: { src: string; alt: string; caption: string; url?: string };
+  /** Shown instead of an image when there's no client screenshot for this one. */
+  mock?: "chat" | "apps";
+  result?: { value: string; label: string; href?: string };
+};
+
+export const problems: Problem[] = [
+  {
+    id: "found",
+    problem: "Customers can't find us online",
+    pain: "People search Google for what you sell and find your competitors instead.",
+    fix: ["A fast, mobile-first website that explains what you do", "Google Business Profile and local SEO set up properly", "WhatsApp, call and enquiry buttons on every page"],
+    services: [
+      { label: "Website development", slug: "website-development" },
+      { label: "SEO", slug: "seo" },
+    ],
+    image: { src: siteShot("Yathills"), alt: "Yathills real estate website home page", caption: "Yathills, real estate", url: "https://yathills.com/" },
+    result: { value: "3x", label: "lead growth for Yathills", href: "/work/yathills" },
+  },
+  {
+    id: "offline",
+    problem: "We only sell offline",
+    pain: "Orders come by phone and walk-ins, so sales stop when the shop shuts.",
+    fix: ["An online store built around how you really price and deliver", "Online payments, order alerts and delivery slots", "Simple admin so your team can update stock themselves"],
+    services: [
+      { label: "Website development", slug: "website-development" },
+      { label: "Web app development", slug: "web-app-development" },
+    ],
+    image: { src: "/work/k2v-mockup.jpg", alt: "K2V Seafood online store on desktop, tablet and phone", caption: "K2V Seafood, online store" },
+    result: { value: "340%", label: "revenue growth for K2V Seafood", href: "/work/k2v-seafood" },
+  },
+  {
+    id: "spreadsheets",
+    problem: "We run on paper and spreadsheets",
+    pain: "Stock, bookings and approvals live in registers and Excel files nobody trusts.",
+    fix: ["One system for sales, stock, billing and approvals", "Dashboards that show the day at a glance", "Roles and permissions so the right people see the right data"],
+    services: [
+      { label: "Custom software (ERP & CRM)", slug: "custom-software" },
+      { label: "Web app development", slug: "web-app-development" },
+    ],
+    image: { src: siteShot("Magizhan Auto Tech"), alt: "Magizhan Auto Tech website with booking and inventory", caption: "Magizhan Auto Tech, booking and inventory", url: "https://magizhanautotech.com/" },
+    result: { value: "80%", label: "less manual work for NWWA", href: "/work/nwwa" },
+  },
+  {
+    id: "leads",
+    problem: "Ads cost money but bring no enquiries",
+    pain: "You boost posts and run ads, but can't tell which rupee brought a customer.",
+    fix: ["Google and Meta campaigns aimed at people ready to buy", "Landing pages built to turn clicks into calls", "Monthly reports in plain numbers: spend, leads, cost per lead"],
+    services: [
+      { label: "Google & Meta ads", slug: "google-meta-ads" },
+      { label: "SEO", slug: "seo" },
+    ],
+    image: { src: siteShot("RN Fuel"), alt: "RN Fuel doorstep diesel delivery website", caption: "RN Fuel, doorstep diesel delivery", url: "https://rnfuel.co.in/" },
+    result: { value: "3x", label: "lead growth for Yathills", href: "/work/yathills" },
+  },
+  {
+    id: "brand",
+    problem: "Our brand looks dated",
+    pain: "The logo, posts and website all look different, so customers don't remember you.",
+    fix: ["A logo and identity that fits who you are now", "Colours, type and templates your team can reuse", "Packaging, social posts and video in the same style"],
+    services: [
+      { label: "Branding & identity", slug: "branding" },
+      { label: "Video production", slug: "video-production" },
+    ],
+    image: { src: "/work/wooden-trolley-brand.jpg", alt: "Wooden Trolley logo on a round brand tag", caption: "Wooden Trolley, brand identity" },
+  },
+  {
+    id: "repetitive",
+    problem: "The same questions eat our day",
+    pain: "Your team answers the same enquiries and types the same data again and again.",
+    fix: ["A chatbot on your site and WhatsApp that answers in English and Tamil", "Forms and documents read and filed automatically", "Follow-ups and reminders that send themselves"],
+    services: [
+      { label: "AI products & solutions", slug: "ai-solutions" },
+      { label: "Custom software (ERP & CRM)", slug: "custom-software" },
+    ],
+    mock: "chat",
+  },
+  {
+    id: "app",
+    problem: "Customers want an app",
+    pain: "Regular customers want to order, book or track from their phone.",
+    fix: ["Android and iOS apps for customers, staff and delivery partners", "Live order tracking and notifications", "Play Store and App Store launch handled for you"],
+    services: [{ label: "Mobile apps", slug: "mobile-app-development" }],
+    mock: "apps",
+    result: { value: "1L+", label: "users across our platforms", href: "/work/apps" },
+  },
+];
+
+export const appIcons = [
+  { name: "My Box", src: "/apps/mybox-user.jpg" },
+  { name: "MyBox Store", src: "/apps/mybox-store.jpg" },
+  { name: "My Box Delivery", src: "/apps/mybox-delivery.jpg" },
+  { name: "Uolo Delivery", src: "/apps/uolo-user.jpg" },
+];
+
+/** What separate vendors cost you, versus one team. */
+export const roofCompare = {
+  apart: ["A web agency", "A freelance designer", "An app developer", "A marketing agency", "A video crew"],
+  apartNote: "Five vendors, five invoices, five people to chase, and nobody owns the result.",
+  together: "One team, one contract, one number to call. Your website, software, apps and marketing are planned together and talk to each other.",
+};
+
+/** Which real client sites to show on each service page. */
+export const serviceWork: Record<string, string[]> = {
+  "ai-solutions": ["Victory Logistics", "Magizhan Auto Tech", "Dr Karthika ENT Clinic"],
+  "website-development": ["Yathills", "Stain Dairy Touch", "Arputham Sarees", "Gravity Fitness UAE"],
+  "web-app-development": ["Victory Logistics", "Magizhan Auto Tech", "Vantage Properties 101"],
+  "mobile-app-development": [],
+  "custom-software": ["Magizhan Auto Tech", "Victory Logistics", "Frexims India"],
+  branding: ["D6 Designs", "Stain Dairy Touch", "Sheelz Stylzz"],
+  seo: ["RN Fuel", "RK Constructions", "Dr Karthika ENT Clinic"],
+  "google-meta-ads": ["Yathills", "Gravity Fitness UAE", "Raji Fancy"],
+  "video-production": ["Stain Dairy Touch", "Gravity Fitness UAE", "Phoenix Furniture"],
+};
+
+/** A hero image for each case study, where we have a real one. */
+export const caseStudyImage: Record<string, { src: string; alt: string }> = {
+  "k2v-seafood": { src: "/work/k2v-mockup.jpg", alt: "K2V Seafood online store on desktop, tablet and phone" },
+  yathills: { src: siteShot("Yathills"), alt: "Yathills website home page" },
+};

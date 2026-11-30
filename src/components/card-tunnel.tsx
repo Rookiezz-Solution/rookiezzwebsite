@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { websites } from "@/content/site";
+import { siteShot } from "@/content/solutions";
 import { Button } from "./ui";
 
 const GAP = 340; // depth between cards, in px
@@ -27,7 +28,8 @@ export function CardTunnel() {
 
   useEffect(() => {
     if (still) return;
-    const root = section.current, w = world.current;
+    const root = section.current,
+      w = world.current;
     if (!root || !w) return;
     const cards = Array.from(w.querySelectorAll<HTMLElement>("[data-z]"));
     const end = root.querySelector<HTMLElement>("[data-end]");
@@ -37,7 +39,10 @@ export function CardTunnel() {
       raf = 0;
       const vh = window.innerHeight;
       const span = root.offsetHeight - vh;
-      const p = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / span));
+      const p = Math.min(
+        1,
+        Math.max(0, -root.getBoundingClientRect().top / span),
+      );
       const cam = p * DEPTH;
       const narrow = window.innerWidth < 760;
       // Phones show fewer cards at once so they never stack on top of each other.
@@ -45,8 +50,14 @@ export function CardTunnel() {
       w.style.transform = `translateZ(${cam.toFixed(1)}px)`;
       for (const c of cards) {
         const dist = Number(c.dataset.z) + cam; // 0 = at the camera, negative = ahead
-        const fadeIn = Math.min(1, Math.max(0, (dist + reach) / (reach * 0.55)));
-        const fadeOut = Math.min(1, Math.max(0, (narrow ? 120 : 220) - dist) / 260);
+        const fadeIn = Math.min(
+          1,
+          Math.max(0, (dist + reach) / (reach * 0.55)),
+        );
+        const fadeOut = Math.min(
+          1,
+          Math.max(0, (narrow ? 120 : 220) - dist) / 260,
+        );
         const o = fadeIn * fadeOut;
         c.style.opacity = o.toFixed(3);
         c.style.visibility = o < 0.02 ? "hidden" : "visible";
@@ -76,7 +87,10 @@ export function CardTunnel() {
     if (!root || still) return;
     const span = root.offsetHeight - window.innerHeight;
     const p = Math.min(1, (-z - 500) / DEPTH);
-    window.scrollTo({ top: root.offsetTop + p * span, behavior: "instant" as ScrollBehavior });
+    window.scrollTo({
+      top: root.offsetTop + p * span,
+      behavior: "instant" as ScrollBehavior,
+    });
   };
 
   if (still) {
@@ -97,13 +111,24 @@ export function CardTunnel() {
   }
 
   return (
-    <section ref={section} aria-labelledby="tunnel-title" className="relative" style={{ height: `${Math.round(DEPTH / 6 + 100)}vh` }}>
+    <section
+      ref={section}
+      aria-labelledby="tunnel-title"
+      className="relative"
+      style={{ height: `${Math.round(DEPTH / 6 + 100)}vh` }}
+    >
       <div className="sticky top-0 h-dvh overflow-hidden [perspective:900px]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,rgb(168_112_184/0.22),transparent_70%)]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,rgb(168_112_184/0.22),transparent_70%)]"
+        />
         <div className="absolute inset-x-0 top-[14vh] z-10 px-6 text-center">
           <TunnelHeading center />
         </div>
-        <div ref={world} className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]">
+        <div
+          ref={world}
+          className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]"
+        >
           <ul className="[transform-style:preserve-3d]">
             {websites.map((s, i) => {
               const side = i % 2 === 0 ? -1 : 1;
@@ -125,7 +150,10 @@ export function CardTunnel() {
             })}
           </ul>
         </div>
-        <div data-end className="absolute inset-x-0 bottom-[12vh] z-10 flex justify-center opacity-0">
+        <div
+          data-end
+          className="absolute inset-x-0 bottom-[12vh] z-10 flex justify-center opacity-0"
+        >
           <Button href="/work" variant="ghost">
             See all our work
           </Button>
@@ -138,31 +166,66 @@ export function CardTunnel() {
 function TunnelHeading({ center = false }: { center?: boolean }) {
   return (
     <div className={center ? "mx-auto max-w-xl" : "max-w-2xl"}>
-      <p className="text-sm font-medium text-brand-soft">Websites we&rsquo;ve launched</p>
-      <h2 id="tunnel-title" className="mt-3 font-display text-[clamp(32px,4.4vw,54px)] font-medium leading-[1.05] tracking-[-0.03em] text-balance">
+      <p className="text-sm font-medium text-brand-soft">
+        Websites we&rsquo;ve launched
+      </p>
+      <h2
+        id="tunnel-title"
+        className="mt-3 font-display text-[clamp(32px,4.4vw,54px)] font-medium leading-[1.05] tracking-[-0.03em] text-balance"
+      >
         Twenty brands, one team. Scroll through them.
       </h2>
     </div>
   );
 }
 
-function SiteCard({ site, onFocus }: { site: (typeof websites)[number]; onFocus?: () => void }) {
+function SiteCard({
+  site,
+  onFocus,
+}: {
+  site: (typeof websites)[number];
+  onFocus?: () => void;
+}) {
   return (
     <a
       href={site.url}
       target="_blank"
       rel="noopener noreferrer"
       onFocus={onFocus}
-      className="glass !bg-card/95 group block rounded-3xl p-6 transition-[border-color] duration-200 hover:border-brand-soft/50"
+      className="glass !bg-card/95 group block overflow-hidden rounded-3xl transition-[border-color] duration-200 hover:border-brand-soft/50"
     >
-      <span className="text-[13px] text-brand-soft">{site.sector}</span>
-      <span className="mt-3 block font-display text-xl font-medium tracking-[-0.02em] text-ink">{site.name}</span>
-      <span className="mt-2 block text-sm leading-relaxed text-muted">{site.body}</span>
-      <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-ink">
-        Visit site<span className="sr-only"> (opens in a new tab)</span>
-        <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-          <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={siteShot(site.name)}
+        alt=""
+        width={1200}
+        height={750}
+        loading="lazy"
+        className="aspect-[16/9] w-full border-b border-hair object-cover object-top"
+      />
+      <span className="block p-5">
+        <span className="text-[13px] text-brand-soft">{site.sector}</span>
+        <span className="mt-3 block font-display text-xl font-medium tracking-[-0.02em] text-ink">
+          {site.name}
+        </span>
+        <span className="mt-2 block text-sm leading-relaxed text-muted">
+          {site.body}
+        </span>
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-ink">
+          Visit site<span className="sr-only"> (opens in a new tab)</span>
+          <svg
+            aria-hidden
+            viewBox="0 0 16 16"
+            className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          >
+            <path
+              d="M5 11 11 5M6 5h5v5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+          </svg>
+        </span>
       </span>
     </a>
   );

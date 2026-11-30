@@ -1,0 +1,202 @@
+/* "All under one roof" stage. Global classes with an rf- prefix (CSS Modules break under the Tailwind turbopack rule). */
+
+.rf-stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.rf-stage::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(168 112 184 / 0.32), transparent);
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out-soft);
+}
+.rf-stage.is-together::before {
+  opacity: 1;
+}
+
+.rf-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rf-lines line,
+.rf-ring {
+  fill: none;
+  stroke: var(--color-brand-soft);
+  stroke-width: 0.25;
+  vector-effect: non-scaling-stroke;
+}
+.rf-ring {
+  stroke-dasharray: 1 2;
+  opacity: 0.35;
+  transition: opacity 0.6s;
+}
+.rf-lines line {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  opacity: 0.45;
+  transition:
+    stroke-dashoffset 0.9s var(--ease-out-soft),
+    opacity 0.3s;
+}
+.is-together .rf-lines line {
+  stroke-dashoffset: 0;
+}
+.is-together .rf-lines line.on {
+  opacity: 1;
+  stroke-width: 0.5;
+}
+.is-apart .rf-ring,
+.is-apart .rf-lines line {
+  opacity: 0;
+}
+
+.rf-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: 50%;
+  aspect-ratio: 1;
+  padding: 0 7%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  text-align: center;
+  border: 1px solid rgb(201 154 224 / 0.3);
+  background:
+    radial-gradient(90% 70% at 50% 110%, rgb(168 112 184 / 0.5), transparent 70%),
+    linear-gradient(180deg, var(--glass-hi), var(--glass-lo)),
+    var(--color-card);
+  box-shadow:
+    inset 0 1px 0 var(--color-tint-strong),
+    0 30px 90px -30px rgb(168 112 184 / 0.7);
+  transition:
+    scale 0.9s var(--ease-out-soft),
+    border-color 0.6s,
+    box-shadow 0.6s;
+}
+.is-apart .rf-core {
+  scale: 0.82;
+  border-style: dashed;
+  border-color: var(--color-hair-strong);
+  box-shadow: none;
+}
+.rf-core-kicker {
+  font-size: 12px;
+  color: var(--color-brand-soft);
+}
+.rf-core-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(16px, 4.4cqw, 24px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.rf-core-body {
+  font-size: clamp(11.5px, 2.5cqw, 14px);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.rf-nodes {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rf-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translate(calc(var(--tx) * 1cqw), calc(var(--ty) * 1cqw));
+  transition: transform 0.95s var(--ease-out-soft);
+  transition-delay: calc(var(--i) * 35ms);
+}
+.is-apart .rf-node {
+  transform: translate(-50%, -50%) translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw)) rotate(var(--sr));
+}
+
+.rf-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hair-strong);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.45);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s,
+    scale 0.2s var(--ease-out-soft);
+}
+.rf-chip svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #c99ae0, #7d48a0);
+}
+.rf-chip:hover,
+.rf-chip:focus-visible {
+  border-color: rgb(201 154 224 / 0.7);
+  scale: 1.06;
+}
+.is-apart .rf-chip {
+  border-style: dashed;
+  color: var(--color-muted);
+}
+.is-apart .rf-chip svg {
+  background: var(--color-hair-strong);
+}
+
+/* Phones: stack the icon above a two-line label so nine chips fit around the ring. */
+@container (max-width: 520px) {
+  .rf-chip {
+    flex-direction: column;
+    gap: 4px;
+    width: 19cqw;
+    padding: 6px 4px;
+    border-radius: 16px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  .rf-chip svg {
+    width: 24px;
+    height: 24px;
+  }
+  .rf-core {
+    width: 54%;
+    padding: 0 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-node,
+  .rf-core,
+  .rf-lines line {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
