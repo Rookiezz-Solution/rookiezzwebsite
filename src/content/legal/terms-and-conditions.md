@@ -1,13 +1,13 @@
 Last updated: 30 September 2026
 
-These Terms & Conditions (“Terms”) govern your use of the website https://rookiezzsolutions.com (the “Website”) and all services provided by Rookiezz Solutions (“Rookiezz”, “we”, “us” or “our”), a business located at Sri Sai Avenue, Thalambur Road, Annexue, Navalur, Chennai, Tamil Nadu – 600130, India. By using this Website, placing an order, or making a payment to us, you (“Client”, “you” or “your”) agree to these Terms. If you do not agree, please do not use the Website or our services.
+These Terms & Conditions (“Terms”) govern your use of the website https://rookiezzsolutions.com (the “Website”) and all services provided by Rookiezz Solutions (“Rookiezz”, “we”, “us” or “our”), a business located at 2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130, India. By using this Website, placing an order, or making a payment to us, you (“Client”, “you” or “your”) agree to these Terms. If you do not agree, please do not use the Website or our services.
 
 ## 1. Our Services
 
 Rookiezz Solutions provides digital and creative services, including:
 
 - Website design and development (business websites, e-commerce stores, Shopify and WordPress sites)
-- Custom software, web applications, portals, and ERP/CRM implementation (including Odoo)
+- Custom software, web applications, portals, and ERP/CRM implementation
 - Software-as-a-Service (SaaS) products developed by Rookiezz
 - Video production (in-person shoots, reels, shorts and ad films) at our studio or on location
 - Monthly social media management packages (scripting, shooting, editing, posting, stories, DM automation and Meta ad setup)
@@ -128,4 +128,4 @@ We may update these Terms from time to time. The updated version will be posted 
 
 ## 21. Contact Us
 
-For any questions about these Terms, please contact Rookiezz Solutions, 2/293, First Floor, Thalambur Road, Navalur, Chennai, Tamil Nadu 600130, India. Email: sales@rookiezzsolutions.com or contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.
+For any questions about these Terms, please contact Rookiezz Solutions, 2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130, India. Email: sales@rookiezzsolutions.com or contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.

@@ -96,6 +96,6 @@ We may update this Privacy Policy from time to time. The updated version will be
 
 For any questions, concerns or complaints about this Privacy Policy or your data, contact our Grievance Officer:
 
-Name: Ram Kishore, Founder & CEO, Rookiezz Solutions. Address: 2/293, First Floor, Thalambur Road, Navalur, Chennai, Tamil Nadu 600130, India. Email: contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.
+Name: Ram Kishore, Founder & CEO, Rookiezz Solutions. Address: 2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130, India. Email: contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.
 
 We will acknowledge your complaint within 48 hours and aim to resolve it within 30 days.

@@ -32,4 +32,4 @@ Our digital services are delivered to clients across India and internationally. 
 
 ## 6. Contact Us
 
-Rookiezz Solutions, 2/293, First Floor, Thalambur Road, Navalur, Chennai, Tamil Nadu 600130, India. Email: sales@rookiezzsolutions.com or contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.
+Rookiezz Solutions, 2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130, India. Email: sales@rookiezzsolutions.com or contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.

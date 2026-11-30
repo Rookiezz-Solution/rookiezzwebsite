@@ -6,7 +6,7 @@ export const contact = {
   emails: ["sales@rookiezzsolutions.com", "contact@rookiezzsolutions.com"],
   mapUrl: "https://www.google.com/maps/place/Rookiezz+Solutions/@12.8480702,80.2123218,17z",
   hours: "Monday to Friday, 9:00 AM to 6:00 PM IST",
-  address: "2/293, First Floor, Thalambur Road, Navalur, Chennai, Tamil Nadu 600130",
+  address: "2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/rookiezz_solutions/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/rookiezz-solutions/" },
