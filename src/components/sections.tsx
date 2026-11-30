@@ -1,4 +1,4 @@
-import { clientNames, contact, legal, nav, process, services, testimonials } from "@/content/site";
+import { clientNames, contact, legal, nav, services, testimonials } from "@/content/site";
 import { Logo } from "./logo";
 import { Button, SectionHeading } from "./ui";
 
@@ -10,7 +10,7 @@ export function ClientStrip() {
   return (
     <section aria-label="Some of our clients" className="border-y border-line/70">
       <div className={`${container} flex flex-col gap-5 py-10 md:flex-row md:items-center md:gap-12`}>
-        <p className="shrink-0 text-xs font-medium uppercase tracking-[0.08em] text-muted">Trusted by teams at</p>
+        <p className="shrink-0 text-[13px] font-medium text-muted">Trusted by teams at</p>
         <ul className="flex flex-wrap gap-x-10 gap-y-3 font-display text-[17px] font-semibold tracking-[-0.01em] text-[#6a6072]">
           {clientNames.map((n) => (
             <li key={n}>{n}</li>
@@ -43,8 +43,8 @@ export function Services() {
             data-reveal
             className="relative overflow-hidden rounded-3xl border border-brand/40 bg-[radial-gradient(120%_120%_at_0%_0%,rgb(168_112_184/0.22),rgb(78_47_92/0.08)_45%,var(--color-surface)_75%)] p-8 md:col-span-2 lg:row-span-2 lg:col-span-1 flex flex-col"
           >
-            <p className="text-xs font-medium uppercase tracking-[0.08em] text-brand-soft">Our speciality</p>
-            <h3 className="mt-4 font-display text-[clamp(28px,3vw,40px)] font-semibold leading-[1.05] tracking-[-0.03em]">
+            <p className="text-[13px] font-medium text-brand-soft">Our speciality</p>
+            <h3 className="mt-4 font-display text-[clamp(28px,3vw,40px)] font-medium leading-[1.05] tracking-[-0.03em]">
               {featured.title}
             </h3>
             <p className="mt-4 max-w-md leading-relaxed text-muted">{featured.body}</p>
@@ -62,10 +62,10 @@ export function Services() {
               key={sv.title}
               data-reveal
               style={d(70 * (i + 1))}
-              className="group rounded-3xl md:last:col-span-2 lg:last:col-span-3 border border-line bg-surface p-8 transition-[transform,border-color] duration-200 ease-out-soft hover:-translate-y-1 hover:border-[#3d3346] motion-reduce:hover:translate-y-0"
+              className="group rounded-3xl md:last:col-span-2 lg:last:col-span-3 glass p-8 transition-[transform,border-color] duration-200 ease-out-soft hover:-translate-y-1 hover:border-[#3d3346] motion-reduce:hover:translate-y-0"
             >
               <p className="font-display text-sm font-semibold text-muted tabular-nums">0{i + 2}</p>
-              <h3 className="mt-8 font-display text-2xl font-semibold tracking-[-0.02em]">{sv.title}</h3>
+              <h3 className="mt-8 font-display text-2xl font-medium tracking-[-0.02em]">{sv.title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{sv.body}</p>
             </article>
           ))}
@@ -75,40 +75,7 @@ export function Services() {
   );
 }
 
-export function Process() {
-  return (
-    <section id="process" aria-labelledby="process-title" className={section}>
-      <div className={`${container} grid gap-14 lg:grid-cols-[1fr_1.2fr]`}>
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading
-            id="process-title"
-            label="How we work"
-            title="The Ignite Framework."
-            intro="Four stages, every project: Plan, Prepare, Produce, Publish. Clear milestones and no surprises."
-          />
-        </div>
-        <ol className="relative">
-          <span aria-hidden className="absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-brand via-line to-line" />
-          {process.map((p, i) => (
-            <li key={p.title} data-reveal style={d(80 * i)} className="relative flex gap-6 pb-12 last:pb-0">
-              <span
-                className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full border font-display text-sm font-semibold tabular-nums ${
-                  i === 0 ? "border-brand bg-brand text-[#12081a]" : "border-line bg-surface text-ink"
-                }`}
-              >
-                {i + 1}
-              </span>
-              <div className="pt-1.5">
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">{p.title}</h3>
-                <p className="mt-2 max-w-md leading-relaxed text-muted">{p.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+export { Process } from "./process-carousel";
 
 export function Testimonials() {
   return (
@@ -123,8 +90,8 @@ export function Testimonials() {
         <ul className="mt-14 columns-1 gap-4 md:columns-2 lg:columns-3">
           {testimonials.slice(0, 3).map((t, i) => (
             <li key={t.name} data-reveal style={d(60 * (i % 3))} className="mb-4 break-inside-avoid">
-              <figure className="rounded-3xl border border-line bg-surface p-7">
-                <p className="text-xs font-medium uppercase tracking-[0.08em] text-brand-soft">{t.project}</p>
+              <figure className="rounded-3xl glass p-7">
+                <p className="text-[13px] font-medium text-brand-soft">{t.project}</p>
                 <blockquote className="mt-4 leading-relaxed text-ink/90">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
                   <span
@@ -150,7 +117,7 @@ export function Testimonials() {
 export function ContactCta() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="px-3 pb-[clamp(72px,9vw,120px)] sm:px-6">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] border border-line bg-surface px-6 py-[clamp(72px,9vw,128px)] text-center sm:px-12">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] glass px-6 py-[clamp(72px,9vw,128px)] text-center sm:px-12">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(168_112_184/0.28),transparent_70%)]"
@@ -159,7 +126,7 @@ export function ContactCta() {
           <h2
             id="contact-title"
             data-reveal
-            className="font-display text-[clamp(38px,5.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em] text-balance"
+            className="font-display text-[clamp(38px,5.4vw,64px)] font-medium leading-[1.02] tracking-[-0.035em] text-balance"
           >
             Let&rsquo;s build something exceptional.
           </h2>
@@ -175,7 +142,7 @@ export function ContactCta() {
         </div>
         <dl className="relative mx-auto mt-16 grid max-w-4xl gap-px overflow-hidden rounded-2xl border border-line bg-line text-left sm:grid-cols-3">
           <div className="bg-bg/80 p-6">
-            <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted">Phone</dt>
+            <dt className="text-[13px] font-medium text-muted">Phone</dt>
             <dd className="mt-2 space-y-1">
               {contact.phones.map((p) => (
                 <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="block hover:text-brand-soft">
@@ -185,7 +152,7 @@ export function ContactCta() {
             </dd>
           </div>
           <div className="bg-bg/80 p-6">
-            <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted">Email</dt>
+            <dt className="text-[13px] font-medium text-muted">Email</dt>
             <dd className="mt-2 space-y-1">
               {contact.emails.map((e) => (
                 <a key={e} href={`mailto:${e}`} className="block break-all hover:text-brand-soft">
@@ -195,7 +162,7 @@ export function ContactCta() {
             </dd>
           </div>
           <div className="bg-bg/80 p-6">
-            <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted">Office</dt>
+            <dt className="text-[13px] font-medium text-muted">Office</dt>
             <dd className="mt-2 leading-relaxed">{contact.address}</dd>
           </div>
         </dl>
@@ -237,7 +204,7 @@ function FooterList({
 }) {
   return (
     <nav aria-label={title}>
-      <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted">{title}</p>
+      <p className="text-[13px] font-medium text-muted">{title}</p>
       <ul className="mt-4 space-y-3">
         {items.map((it) => (
           <li key={it.href}>

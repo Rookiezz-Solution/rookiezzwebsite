@@ -36,7 +36,7 @@ export default function AboutPage() {
                   className={`absolute left-0 top-1.5 size-[15px] rounded-full border-2 ${i === about.timeline.length - 1 ? "border-brand bg-brand" : "border-line bg-bg"}`}
                 />
                 <p className="text-sm text-brand-soft tabular-nums">{t.date}</p>
-                <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em]">{t.title}</h3>
+                <h3 className="mt-1 font-display text-2xl font-medium tracking-[-0.02em]">{t.title}</h3>
                 <p className="mt-2 max-w-lg leading-relaxed text-muted">{t.body}</p>
               </li>
             ))}
@@ -49,14 +49,14 @@ export default function AboutPage() {
           <SectionHeading id="leaders-title" label="Leadership" title="The team behind Rookiezz." />
           <ul className="mt-14 grid gap-4 sm:grid-cols-3">
             {about.leaders.map((l, i) => (
-              <li key={l.name} data-reveal style={d(60 * i)} className="rounded-3xl border border-line bg-surface p-7">
+              <li key={l.name} data-reveal style={d(60 * i)} className="rounded-3xl glass p-7">
                 <span
                   aria-hidden
                   className="grid size-14 place-items-center rounded-full bg-raised font-display text-xl font-semibold text-brand-soft"
                 >
                   {l.name.charAt(0)}
                 </span>
-                <p className="mt-6 font-display text-xl font-semibold tracking-[-0.02em]">{l.name}</p>
+                <p className="mt-6 font-display text-xl font-medium tracking-[-0.02em]">{l.name}</p>
                 <p className="mt-1 text-muted">{l.role}</p>
               </li>
             ))}

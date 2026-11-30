@@ -20,14 +20,14 @@ export default function ServicesPage() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <h2 className="font-display text-[clamp(28px,3.2vw,40px)] font-semibold leading-[1.06] tracking-[-0.03em]">
+                <h2 className="font-display text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.06] tracking-[-0.03em]">
                   {s.title}
                 </h2>
                 <p className="mt-4 max-w-md leading-relaxed text-muted">{s.body}</p>
               </div>
               <ul className="grid content-start gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
                 {s.points.map((p) => (
-                  <li key={p} className="rounded-2xl border border-line bg-surface px-5 py-4 text-sm">
+                  <li key={p} className="rounded-2xl glass px-5 py-4 text-sm">
                     {p}
                   </li>
                 ))}

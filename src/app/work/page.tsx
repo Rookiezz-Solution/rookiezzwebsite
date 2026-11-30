@@ -33,7 +33,7 @@ export default function WorkPage() {
                   rel="noopener noreferrer"
                   className="group flex h-full flex-col p-6 transition-colors duration-200 hover:bg-surface"
                 >
-                  <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted">{w.sector}</span>
+                  <span className="text-[13px] font-medium text-muted">{w.sector}</span>
                   <span className="mt-4 font-display text-lg font-semibold tracking-[-0.01em]">
                     {w.name}
                     <span aria-hidden className="ml-1.5 inline-block text-brand-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
@@ -59,10 +59,10 @@ export default function WorkPage() {
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-full flex-col rounded-3xl border border-line bg-surface p-7 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-[#3d3346] motion-reduce:hover:translate-y-0"
+                  className="flex h-full flex-col rounded-3xl glass p-7 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-[#3d3346] motion-reduce:hover:translate-y-0"
                 >
-                  <span className="text-xs font-medium uppercase tracking-[0.08em] text-brand-soft">Android</span>
-                  <span className="mt-4 font-display text-xl font-semibold tracking-[-0.02em]">{a.name}</span>
+                  <span className="text-[13px] font-medium text-brand-soft">Android</span>
+                  <span className="mt-4 font-display text-xl font-medium tracking-[-0.02em]">{a.name}</span>
                   <span className="mt-2 text-sm leading-relaxed text-muted">{a.body}</span>
                   <span className="mt-6 text-sm text-ink">
                     View on Google Play <span aria-hidden>↗</span>

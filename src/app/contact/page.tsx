@@ -60,7 +60,7 @@ export default function ContactPage() {
 function Detail({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-line pt-6">
-      <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted">{title}</p>
+      <p className="text-[13px] font-medium text-muted">{title}</p>
       <div className="mt-3 space-y-1">{children}</div>
     </div>
   );

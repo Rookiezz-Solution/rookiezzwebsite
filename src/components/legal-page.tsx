@@ -20,11 +20,11 @@ export async function LegalPage({ slug }: { slug: Slug }) {
 
   return (
     <article className={`${container} max-w-3xl pb-28 pt-[clamp(136px,15vw,184px)]`}>
-      <p className="text-xs font-medium uppercase tracking-[0.08em] text-brand-soft">Legal</p>
-      <h1 className="mt-4 font-display text-[clamp(38px,5vw,60px)] font-semibold leading-[1.05] tracking-[-0.035em]">
+      <p className="text-[13px] font-medium text-brand-soft">Legal</p>
+      <h1 className="mt-4 font-display text-[clamp(38px,5vw,60px)] font-medium leading-[1.05] tracking-[-0.035em]">
         {page.title}
       </h1>
-      <div className="mt-10 space-y-5 leading-relaxed text-muted [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.02em] [&_h2]:text-ink [&_li]:pl-1 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+      <div className="mt-10 space-y-5 leading-relaxed text-muted [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:tracking-[-0.02em] [&_h2]:text-ink [&_li]:pl-1 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
         <Markdown source={md} />
       </div>
     </article>

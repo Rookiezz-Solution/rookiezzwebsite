@@ -50,7 +50,7 @@ export function ContactForm() {
   }
 
   return (
-    <form name="enquiry" onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface p-6 sm:p-10">
+    <form name="enquiry" onSubmit={onSubmit} className="rounded-3xl glass p-6 sm:p-10">
       <p hidden>
         <label>
           Leave this empty: <input name="_honey" tabIndex={-1} autoComplete="off" />

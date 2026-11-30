@@ -22,11 +22,11 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Design-led digital agency · Chennai",
-  title: ["Run your business", "on smarter software."],
-  sub: "We craft intelligent digital solutions that drive growth, efficiency and transformation for modern enterprises.",
-  primary: { label: "Get started now", href: "/contact" },
-  secondary: { label: "See our services", href: "/services" },
+  eyebrow: "Chennai’s design-led software studio",
+  title: ["Build the software", "your business runs on."],
+  sub: "Websites, apps, CRM and ERP, planned and built by one senior team. Trusted by city halls and seafood shops alike.",
+  primary: { label: "Start a project", href: "/contact" },
+  secondary: { label: "See our work", href: "/work" },
 };
 
 export const services = [
