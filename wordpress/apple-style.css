@@ -1,0 +1,146 @@
+/* ==========================================================
+   Rookiezz — Apple-style polish
+   Paste into WordPress: Appearance → Customize → Additional CSS
+   Remove this block to undo everything.
+   ========================================================== */
+
+/* ---------- 1. One calm button style ---------- */
+a.btn-default,
+button.btn-default,
+div.btn-default {
+  background: #059dff !important;           /* one solid brand blue, no gradient */
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 980px !important;          /* same pill shape everywhere */
+  box-shadow: none !important;
+  filter: none !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  transition: background-color 200ms ease, transform 100ms ease-out !important;
+}
+a.btn-default:hover,
+button.btn-default:hover,
+div.btn-default:hover {
+  background: #2eaeff !important;           /* a gentle lift, no glow */
+  box-shadow: none !important;
+  filter: none !important;
+}
+a.btn-default:active,
+button.btn-default:active,
+div.btn-default:active {
+  transform: scale(0.97);                   /* instant "press in" */
+  transition: transform 0ms !important;
+}
+a.btn-default:focus-visible,
+button.btn-default:focus-visible {
+  outline: 2px solid #2eaeff;
+  outline-offset: 3px;
+}
+
+/* ---------- 2. Slim, see-through top menu ---------- */
+.doob-header.sticky,
+.rainbow-header.sticky {
+  height: 56px !important;
+  background-color: rgba(10, 10, 12, 0.72) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  animation: none !important;               /* no slow slide-down */
+}
+.doob-header.sticky .header-wrapper,
+.doob-header.sticky .row { height: 56px; }
+.doob-header.sticky .header-left,
+.doob-header.sticky .logo,
+.doob-header.sticky .logo a,
+.doob-header.sticky .header-right,
+.doob-header.sticky .mainmenu-nav,
+.doob-header.sticky .mainmenu,
+.doob-header.sticky .mainmenu > li,
+.doob-header.sticky .mainmenu > li > a {
+  height: 56px !important;
+  line-height: 56px !important;
+}
+.doob-header.sticky .header-right { align-items: center; }
+.doob-header.sticky .logo img { max-height: 170px !important; width: auto; }
+
+.mainmenu-nav .mainmenu > li > a {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  letter-spacing: -0.01em;
+  transition: color 150ms ease !important;
+}
+.mainmenu-nav .mainmenu > li > a:hover,
+.mainmenu-nav .mainmenu > li > a.active,
+.mainmenu-nav .mainmenu > li.current-menu-item > a {
+  color: #ffffff !important;                /* brighten, don't change colour */
+}
+/* quieter dark/light switch */
+.doob-header .my_switcher { background: transparent !important; }
+.doob-header a.setColor {
+  background: rgba(255, 255, 255, 0.1) !important;
+  transition: background-color 150ms ease;
+}
+.doob-header a.setColor:hover { background: rgba(255, 255, 255, 0.18) !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .doob-header.sticky { background-color: #0a0a0c !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* ---------- 3. Tighter, more confident headlines ---------- */
+.slider-area .title,
+.single-rainbow-slider .title {
+  font-size: clamp(40px, 5.6vw, 72px) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* ---------- 4. Easier-to-read body text ---------- */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body, p { color: #b8b8bd; }
+p { line-height: 1.55; }
+.single-rainbow-slider .description,
+.slider-area .description {
+  font-size: clamp(18px, 1.6vw, 21px) !important;
+  line-height: 1.45 !important;
+  color: #c7c7cc !important;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- 5. A consistent set of heading sizes ---------- */
+/* Section headings: one size, one weight */
+h2.title,
+h2.elementor-heading-title,
+h2.heading-title {
+  font-size: clamp(30px, 3.4vw, 44px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+}
+/* Sub-section headings */
+h3.title,
+h3.elementor-heading-title {
+  font-size: clamp(24px, 2.4vw, 32px) !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.015em !important;
+}
+/* Card headings */
+h4.title, h5.title,
+h4.elementor-heading-title {
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.01em !important;
+}
+/* keep the hero headline larger than section headings */
+.single-rainbow-slider h2.title {
+  font-size: clamp(40px, 5.6vw, 72px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.btn-default:active, button.btn-default:active { transform: none; }
+}
