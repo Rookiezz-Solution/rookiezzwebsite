@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Brand tokens from design-taste/design-taste.md (dark set, Ember accent). */
+@theme static {
+  --color-bg: #050405;
+  --color-surface: #131011;
+  --color-raised: #221826;
+  --color-line: #2a2326;
+  --color-ink: #f5f3f2;
+  --color-muted: #a59a96;
+  --color-ember: #f8581f;
+  --color-ember-deep: #80331a;
+  --color-ember-soft: #f87838;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(248 88 31 / 0.35);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember-soft);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Scroll reveal. Content is visible by default; JS opts in by adding .reveal-armed. */
+.reveal-armed [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-armed [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-armed [data-reveal],
+  .reveal-armed [data-reveal].is-in {
+    transform: none;
+  }
+  .reveal-armed [data-reveal].is-in {
+    transition: opacity 0.4s linear;
+  }
+}
