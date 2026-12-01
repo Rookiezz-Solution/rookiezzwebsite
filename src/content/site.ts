@@ -221,10 +221,15 @@ export const about = {
       body: "Platforms for the Municipal Corporation of Ooty and NWWA, and clients from Chennai to the UAE.",
     },
   ],
+  // From the team section of the owner's Netlify build (1 Dec 2026). No photos yet, so initials are shown.
   leaders: [
     { name: "Ram Kishore", role: "Founder & CEO" },
-    { name: "Pravin", role: "COO" },
-    { name: "Yogesh", role: "CTO" },
+    { name: "Arthy Prenisha P", role: "Operations Head" },
+    { name: "Aiswarya RK", role: "Developer" },
+    { name: "Ayisha Banu", role: "Developer" },
+    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive" },
+    { name: "Praveen Kumar J", role: "Video Editor" },
+    { name: "Shahrukh Khan", role: "Video Editor" },
   ],
 };
 
