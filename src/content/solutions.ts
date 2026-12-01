@@ -2,7 +2,7 @@
 // Images are real: screenshots of live client sites (taken 30 Nov 2026) and project mockups from the old site.
 // REVIEW: the problem wording is ours, written from the services and case studies.
 
-export const siteShot = (name: string) => `/work/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;
+export const siteShot = (name: string) => `/work/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.webp`;
 
 export type Problem = {
   id: string;
@@ -99,10 +99,10 @@ export const problems: Problem[] = [
 ];
 
 export const appIcons = [
-  { name: "My Box", src: "/apps/mybox-user.jpg" },
-  { name: "MyBox Store", src: "/apps/mybox-store.jpg" },
-  { name: "My Box Delivery", src: "/apps/mybox-delivery.jpg" },
-  { name: "Uolo Delivery", src: "/apps/uolo-user.jpg" },
+  { name: "My Box", src: "/apps/mybox-user.webp" },
+  { name: "MyBox Store", src: "/apps/mybox-store.webp" },
+  { name: "My Box Delivery", src: "/apps/mybox-delivery.webp" },
+  { name: "Uolo Delivery", src: "/apps/uolo-user.webp" },
 ];
 
 /** What separate vendors cost you, versus one team. */
