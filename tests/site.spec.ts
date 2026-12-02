@@ -23,6 +23,17 @@ for (const p of pages) {
   });
 }
 
+test("clicking to another page shows its content without a refresh", async ({ page, isMobile }) => {
+  test.skip(isMobile, "uses the desktop nav links");
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link", { name: "Work", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/work\/$/);
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("Built with passion");
+  await expect(heading).toHaveCSS("opacity", "1");
+});
+
 test("homepage has its main sections and no Odoo", async ({ page }) => {
   await page.goto("/");
   for (const id of ["services", "case-studies", "process", "clients", "contact"]) {
