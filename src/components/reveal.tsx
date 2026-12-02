@@ -1,9 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Arms the [data-reveal] scroll animations once JS is running, then reveals each element as it enters view. */
+/**
+ * Arms the [data-reveal] scroll animations once JS is running, then reveals each element as it enters view.
+ * It re-scans on every page change and watches for content added later, because clicking a link swaps the
+ * page without a reload: new sections would otherwise stay hidden until a refresh.
+ */
 export function RevealRoot() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     if (!("IntersectionObserver" in window)) return;
@@ -19,8 +26,15 @@ export function RevealRoot() {
       },
       { rootMargin: "0px 0px 10% 0px", threshold: 0 },
     );
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    const scan = () =>
+      document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => io.observe(el));
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
+  }, [pathname]);
   return null;
 }
