@@ -5,7 +5,7 @@ import { Button, SectionHeading } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const container = "mx-auto max-w-[1280px] px-6";
-const section = "py-[clamp(88px,11vw,152px)]";
+const section = "py-[clamp(56px,6.5vw,96px)]";
 
 export function ClientStrip() {
   return (
@@ -39,7 +39,7 @@ export function Services() {
           </Button>
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article
             data-reveal
             className="relative overflow-hidden rounded-3xl border border-brand/40 bg-[radial-gradient(120%_120%_at_0%_0%,rgb(168_112_184/0.22),rgb(78_47_92/0.08)_45%,var(--color-surface)_75%)] p-8 md:col-span-2 lg:row-span-2 lg:col-span-1 flex flex-col"
@@ -88,7 +88,7 @@ export function Testimonials({ limit = 3 }: { limit?: number }) {
           title="In our clients' own words."
           intro="Businesses across Tamil Nadu, from NGOs to jewellers, on what changed after working with us."
         />
-        <ul className="mt-14 columns-1 gap-4 md:columns-2 lg:columns-3">
+        <ul className="mt-10 columns-1 gap-4 md:columns-2 lg:columns-3">
           {testimonials.slice(0, limit).map((t, i) => (
             <li key={t.name} data-reveal style={d(60 * (i % 3))} className="mb-4 break-inside-avoid">
               <figure className="rounded-3xl glass p-7">
@@ -117,8 +117,8 @@ export function Testimonials({ limit = 3 }: { limit?: number }) {
 
 export function ContactCta() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="px-3 pb-[clamp(72px,9vw,120px)] sm:px-6">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] glass px-6 py-[clamp(72px,9vw,128px)] text-center sm:px-12">
+    <section id="contact" aria-labelledby="contact-title" className="px-3 pb-[clamp(48px,6vw,88px)] sm:px-6">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] glass px-6 py-[clamp(48px,6vw,88px)] text-center sm:px-12">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(168_112_184/0.28),transparent_70%)]"
@@ -175,7 +175,7 @@ export function ContactCta() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className={`${container} grid grid-cols-2 gap-10 py-16 md:grid-cols-3 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr_1fr]`}>
+      <div className={`${container} grid grid-cols-2 gap-10 py-12 md:grid-cols-3 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr_1fr]`}>
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Logo className="h-10 w-auto" />
           <p className="mt-4 max-w-xs leading-relaxed text-muted">

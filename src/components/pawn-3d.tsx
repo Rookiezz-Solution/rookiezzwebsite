@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * The Rookiezz chess pawn (from the logo) in real 3D, standing on a glowing globe of points.
- * Drag to spin it; it also leans toward the cursor. Three.js loads only when this mounts,
- * rendering pauses while it is off screen, and reduced motion stops the idle spin and float.
+ * Drag to spin it; it also leans toward the cursor. A still image shows first and Three.js loads later
+ * (see below), rendering pauses while it is off screen, and reduced motion stops the idle spin and float.
  */
 export function Pawn3D({ className = "" }: { className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -17,12 +17,32 @@ export function Pawn3D({ className = "" }: { className?: string }) {
     let disposed = false;
     let cleanup = () => {};
 
-    import("three")
+    // Speed: a still picture of the pawn shows straight away. Three.js (about 170 KB) only loads
+    // once the page has painted and the browser is idle, so it never competes with the headline.
+    // On phones and tablets, and with Data Saver on, it waits until someone actually touches the
+    // pawn: setting up live 3D froze cheaper phones for a few seconds right as the page opened.
+    const whenIdle = (fn: () => void) => {
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+      if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 1800 });
+      else setTimeout(fn, 600);
+    };
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const onDemand =
+      !window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches || !!nav.connection?.saveData;
+    const load = new Promise<void>((res) => {
+      if (onDemand) {
+        host.addEventListener("pointerdown", () => res(), { once: true });
+      } else if (document.readyState === "complete") whenIdle(res);
+      else window.addEventListener("load", () => whenIdle(res), { once: true });
+    });
+
+    load
+      .then(() => import("three"))
       .then((THREE) => {
         if (disposed) return;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
         const canvas = document.createElement("canvas");
-        canvas.className = "block size-full touch-pan-y cursor-grab active:cursor-grabbing";
+        canvas.className = "relative block size-full touch-pan-y cursor-grab active:cursor-grabbing";
         host.appendChild(canvas);
 
         let renderer: InstanceType<typeof THREE.WebGLRenderer>;
@@ -33,7 +53,9 @@ export function Pawn3D({ className = "" }: { className?: string }) {
           setFailed(true);
           return;
         }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        // Phones get a lighter render: fewer pixels and 30 frames a second, which looks the same at that size.
+        const coarse = window.matchMedia("(pointer: coarse)").matches;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1.25 : 1.5));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
         const scene = new THREE.Scene();
@@ -159,9 +181,21 @@ export function Pawn3D({ className = "" }: { className?: string }) {
 
         let visible = true, raf = 0;
         const start = performance.now();
+        let skip = false;
         const frame = (now: number) => {
           raf = 0;
           if (!visible) return;
+          // Belt and braces: during a fast scroll the observer can report late, so check the position too.
+          const box = host.getBoundingClientRect();
+          if (box.bottom < -120 || box.top > window.innerHeight + 120) {
+            visible = false;
+            canvas.style.display = "none";
+            return;
+          }
+          if (coarse && (skip = !skip)) {
+            raf = requestAnimationFrame(frame);
+            return;
+          }
           const t = (now - start) / 1000;
           const still = reduce.matches;
           spin += vel;
@@ -177,15 +211,21 @@ export function Pawn3D({ className = "" }: { className?: string }) {
           ring.rotation.z = still ? 0 : t * 0.2;
           globe.rotation.y = still ? 0 : t * 0.05;
           renderer.render(scene, camera);
+          if (!host.dataset.ready) host.dataset.ready = "true"; // first frame is up: fade the still image out
           raf = requestAnimationFrame(frame);
         };
-        const io = new IntersectionObserver(([e]) => {
-          visible = e.isIntersecting;
-          if (visible && !raf) raf = requestAnimationFrame(frame);
-        });
+        // Off screen, the canvas is taken out of the page as well as paused: a live 3D layer still costs the browser
+        // work on every scroll frame even when nothing is drawn into it.
+        const io = new IntersectionObserver(
+          ([e]) => {
+            visible = e.isIntersecting;
+            canvas.style.display = visible ? "" : "none";
+            if (visible && !raf) raf = requestAnimationFrame(frame);
+          },
+          { rootMargin: "120px 0px" },
+        );
         io.observe(host);
         raf = requestAnimationFrame(frame);
-        host.dataset.ready = "true";
 
         cleanup = () => {
           cancelAnimationFrame(raf);
@@ -217,11 +257,8 @@ export function Pawn3D({ className = "" }: { className?: string }) {
       aria-label="The Rookiezz chess pawn in 3D, standing on a glowing globe. Drag to spin it."
       className={`relative ${className}`}
     >
-      {failed && (
-        <div className="absolute inset-0 grid place-items-center">
-          <div className="size-40 rounded-full bg-[radial-gradient(circle_at_35%_30%,#e7c4ff,#a870b8_45%,#2a1740_80%)] shadow-[0_0_80px_rgb(168_112_184/0.6)]" />
-        </div>
-      )}
+      {/* Still frame of the same scene (one per theme), shown until the live 3D takes over, and kept if WebGL is unavailable. */}
+      <div aria-hidden className={`pawn-poster ${failed ? "is-kept" : ""}`} />
     </div>
   );
 }

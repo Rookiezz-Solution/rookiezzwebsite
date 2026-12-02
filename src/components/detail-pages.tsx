@@ -5,6 +5,7 @@ import {
   caseStudyImage,
   serviceWork,
   siteShot,
+  siteThumb,
 } from "@/content/solutions";
 import { TiltShot } from "./tilt-shot";
 import { caseStudyDetails, serviceList, type Service } from "@/content/pages";
@@ -173,7 +174,7 @@ export function ServiceDetail({ service }: { service: Service }) {
       <RealWork slug={service.slug} />
 
       <section aria-labelledby="sfaq-title" className={`${section} pt-0`}>
-        <div className={`${container} grid gap-14 lg:grid-cols-[1fr_1.4fr]`}>
+        <div className={`${container} grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.4fr]`}>
           <SectionHeading
             id="sfaq-title"
             label="FAQ"
@@ -294,7 +295,7 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
       </section>
 
       <section aria-label="The story" className={`${section} pt-0`}>
-        <div className={`${container} grid max-w-4xl gap-14`}>
+        <div className={`${container} grid max-w-4xl gap-10`}>
           <div data-reveal>
             <h2 className="font-display text-[clamp(28px,3.4vw,42px)] font-medium tracking-[-0.03em]">
               The challenge
@@ -389,6 +390,7 @@ function RealWork({ slug }: { slug: string }) {
               <li key={w.name} data-reveal style={d(70 * i)}>
                 <TiltShot
                   src={siteShot(w.name)}
+                  small={siteThumb(w.name)}
                   alt={`${w.name} website home page`}
                   label={w.url.replace(/^https?:\/\/|\/$/g, "")}
                   href={w.url}

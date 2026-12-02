@@ -85,7 +85,7 @@ export function OneRoof() {
   const focus = hover !== null ? serviceList[hover] : null;
 
   return (
-    <section id="services" aria-labelledby="roof-title" className="relative overflow-hidden py-[clamp(88px,11vw,152px)]">
+    <section id="services" aria-labelledby="roof-title" className="relative overflow-hidden py-[clamp(56px,6.5vw,96px)]">
       <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <p data-reveal className="text-sm font-medium text-brand-soft">

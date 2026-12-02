@@ -366,16 +366,14 @@
     margin-top: 44px;
   }
   .hx-centre {
-    height: 400px;
+    height: 360px;
   }
+  /* Phones: the pawn and one supporting card are enough; the rest pushed the content a screen down. */
   .hx-left .hx-row:last-child,
-  .hx-right .hx-row:last-child,
+  .hx-right,
   .hx-t1,
   .hx-score {
     display: none;
-  }
-  .hx-right {
-    grid-template-columns: 1fr;
   }
 }
 

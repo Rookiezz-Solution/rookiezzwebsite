@@ -29,7 +29,7 @@ export function ProblemSolver() {
   };
 
   return (
-    <section aria-labelledby="solve-title" className="py-[clamp(88px,11vw,152px)]">
+    <section aria-labelledby="solve-title" className="py-[clamp(56px,6.5vw,96px)]">
       <div className="mx-auto max-w-[1280px] px-6">
         <div className="max-w-3xl">
           <p data-reveal className="text-sm font-medium text-brand-soft">

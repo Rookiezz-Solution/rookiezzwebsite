@@ -5,12 +5,12 @@ import { Button, Eyebrow, SectionHeading } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export const container = "mx-auto max-w-[1280px] px-6";
-export const section = "py-[clamp(88px,11vw,152px)]";
+export const section = "py-[clamp(56px,6.5vw,96px)]";
 
 /** Top of every inner page: label, big headline, one line of intro. */
 export function PageHeader({ label, title, intro }: { label: string; title: string; intro: string }) {
   return (
-    <section className="relative overflow-hidden pb-[clamp(56px,7vw,96px)] pt-[clamp(136px,15vw,192px)]">
+    <section className="relative overflow-hidden pb-[clamp(36px,4.5vw,64px)] pt-[clamp(108px,11vw,148px)]">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(168_112_184/0.22),transparent_70%)]"
@@ -71,7 +71,7 @@ export function PlusMinus() {
 export function WhyUs() {
   return (
     <section aria-labelledby="why-title" className={section}>
-      <div className={`${container} grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]`}>
+      <div className={`${container} grid items-center gap-10 lg:gap-14 lg:grid-cols-[1fr_1.1fr]`}>
         <div>
           <SectionHeading
             id="why-title"
@@ -153,7 +153,7 @@ export function CaseStudies({ limit, showLink = true }: { limit?: number; showLi
             </div>
           )}
         </div>
-        <ul className="mt-14 grid gap-4 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 lg:grid-cols-3">
           {items.map((c, i) => (
             <li key={c.client} data-reveal style={d(70 * (i % 3))}>
               <article className="flex h-full flex-col rounded-3xl glass p-8">
@@ -203,7 +203,7 @@ export function GoogleReviews() {
             {googleReviews.count} reviews on Google
           </p>
         </div>
-        <ul className="mt-14 grid gap-4 md:grid-cols-2">
+        <ul className="mt-10 grid gap-4 md:grid-cols-2">
           {googleReviews.items.map((r, i) => (
             <li key={r.name} data-reveal style={d(60 * (i % 2))}>
               <figure className="h-full rounded-3xl glass p-7">
@@ -227,7 +227,7 @@ export function GoogleReviews() {
 export function Faq() {
   return (
     <section aria-labelledby="faq-title" className={section}>
-      <div className={`${container} grid gap-14 lg:grid-cols-[1fr_1.4fr]`}>
+      <div className={`${container} grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.4fr]`}>
         <SectionHeading id="faq-title" label="FAQ" title="Questions we hear a lot." />
         <div className="grid gap-3">
           {faq.map((f) => (

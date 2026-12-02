@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { websites } from "@/content/site";
-import { siteShot } from "@/content/solutions";
+import { siteThumb } from "@/content/solutions";
 import { Button } from "./ui";
 
 const GAP = 340; // depth between cards, in px
@@ -95,10 +95,10 @@ export function CardTunnel() {
 
   if (still) {
     return (
-      <section aria-labelledby="tunnel-title" className="py-24">
+      <section aria-labelledby="tunnel-title" className="py-[clamp(56px,6.5vw,96px)]">
         <div className="mx-auto max-w-[1280px] px-6">
           <TunnelHeading />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {websites.map((s) => (
               <li key={s.name}>
                 <SiteCard site={s} />
@@ -114,8 +114,9 @@ export function CardTunnel() {
     <section
       ref={section}
       aria-labelledby="tunnel-title"
-      className="relative"
-      style={{ height: `${Math.round(DEPTH / 6 + 100)}vh` }}
+      className="relative h-[var(--tunnel)] max-sm:h-[440vh]"
+      // About 4 to 5 screens of scrolling for all twenty cards (it was 13, which felt like empty space).
+      style={{ "--tunnel": `${Math.round(DEPTH / 16 + 100)}vh` } as React.CSSProperties}
     >
       <div className="sticky top-0 h-dvh overflow-hidden [perspective:900px]">
         <div
@@ -192,11 +193,11 @@ function SiteCard({
       target="_blank"
       rel="noopener noreferrer"
       onFocus={onFocus}
-      className="glass !bg-card/95 group block overflow-hidden rounded-3xl transition-[border-color] duration-200 hover:border-brand-soft/50"
+      className="group block border border-hair bg-card shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)] overflow-hidden rounded-3xl transition-[border-color] duration-200 hover:border-brand-soft/50"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={siteShot(site.name)}
+        src={siteThumb(site.name)}
         alt=""
         width={1200}
         height={750}
