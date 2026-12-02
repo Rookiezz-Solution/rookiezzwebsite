@@ -18,7 +18,7 @@ export default function AboutPage() {
       <Stats />
 
       <section aria-labelledby="story-title" className={section}>
-        <div className={`${container} grid gap-14 lg:grid-cols-[1fr_1.3fr]`}>
+        <div className={`${container} grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.3fr]`}>
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading id="story-title" label="Our story" title="Ignite the growth." />
             {about.body.map((p, i) => (
@@ -47,7 +47,7 @@ export default function AboutPage() {
       <section aria-labelledby="leaders-title" className={`${section} pt-0`}>
         <div className={container}>
           <SectionHeading id="leaders-title" label="The team" title="The people who plan, design, build and ship your work." />
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {about.leaders.map((l, i) => (
               <li key={l.name} data-reveal style={d(60 * i)} className={`group glass rounded-3xl p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-brand-soft/50 motion-reduce:hover:translate-y-0 ${i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
                 <span

@@ -26,7 +26,7 @@
 
 /* Light theme. The choice is set on <html data-theme> by a tiny script before paint (see layout.tsx). */
 :root {
-  --glass-bg: rgb(17 14 28 / 0.62);
+  --glass-bg: rgb(17 14 28 / 0.78);
   --glass-hi: rgb(255 255 255 / 0.055);
   --glass-lo: rgb(255 255 255 / 0.015);
   --glass-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.8);
@@ -49,7 +49,7 @@
   --color-tint: rgb(43 22 74 / 0.035);
   --color-tint-strong: rgb(43 22 74 / 0.07);
   --color-card: #ffffff;
-  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg: rgb(255 255 255 / 0.8);
   --glass-hi: rgb(255 255 255 / 0.7);
   --glass-lo: rgb(255 255 255 / 0.35);
   --glass-shadow: 0 24px 60px -30px rgb(74 38 110 / 0.28);
@@ -114,15 +114,16 @@ body {
 /* Scroll reveal. Content is visible by default; JS opts in by adding .reveal-armed. */
 .reveal-armed [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
 }
+/* Quick and starting just before the element scrolls in, so nothing sits blank while you read. */
 .reveal-armed [data-reveal].is-in {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.7s var(--ease-out-soft),
-    transform 0.7s var(--ease-out-soft);
-  transition-delay: var(--d, 0ms);
+    opacity 0.45s var(--ease-out-soft),
+    transform 0.45s var(--ease-out-soft);
+  transition-delay: min(var(--d, 0ms), 240ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,8 +149,15 @@ body {
   box-shadow:
     inset 0 1px 0 var(--color-tint-strong),
     var(--glass-shadow);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+/* Speed: a frosted blur behind every panel had to be redrawn on each scroll frame (the light beams
+   behind it are fixed), which made scrolling stutter. Panels are now a touch more solid instead,
+   and only the hero, which barely scrolls, keeps the real blur on larger screens. */
+@media (min-width: 1024px) and (hover: hover) {
+  .hx-hero .glass {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
 }
 /* Cursor spotlight on glass, driven by --mx / --my set in JS. */
 .glass-spot {
@@ -214,6 +222,21 @@ body {
   .atmo-glyphs {
     opacity: 0.6;
   }
+}
+
+/* 3D pawn still frame (see pawn-3d.tsx). Sized by height, like the live camera, so the swap is seamless. */
+.pawn-poster {
+  position: absolute;
+  inset: 0;
+  background: url("/brand/pawn-dark.webp") center / auto 100% no-repeat;
+  transition: opacity 0.5s var(--ease-out-soft);
+  pointer-events: none;
+}
+:root[data-theme="light"] .pawn-poster {
+  background-image: url("/brand/pawn-light.webp");
+}
+[data-ready] > .pawn-poster:not(.is-kept) {
+  opacity: 0;
 }
 
 /* Theme toggle icon swap (CSS only, so the server and browser render the same markup). */

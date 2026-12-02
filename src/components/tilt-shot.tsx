@@ -13,6 +13,7 @@ export function TiltShot({
   href,
   className = "",
   priority = false,
+  small,
   whole = false,
 }: {
   src: string;
@@ -21,6 +22,8 @@ export function TiltShot({
   href?: string;
   className?: string;
   priority?: boolean;
+  /** Optional 600px copy, picked by the browser for small cards. */
+  small?: string;
   /** A 4:3 project mockup shown in full, instead of the top of a 16:10 site screenshot. */
   whole?: boolean;
 }) {
@@ -63,6 +66,8 @@ export function TiltShot({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
+          srcSet={small ? `${small} 600w, ${src} 1100w` : undefined}
+          sizes={small ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" : undefined}
           alt={alt}
           width={1200}
           height={750}

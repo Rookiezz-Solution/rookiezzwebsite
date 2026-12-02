@@ -15,7 +15,7 @@ export function Process() {
   const go = (i: number) => setActive(Math.max(0, Math.min(n - 1, i)));
 
   return (
-    <section id="process" aria-labelledby="process-title" className="relative overflow-hidden py-[clamp(88px,11vw,152px)]">
+    <section id="process" aria-labelledby="process-title" className="relative overflow-hidden py-[clamp(56px,6.5vw,96px)]">
       <div className="mx-auto max-w-[1280px] px-6 text-center">
         <p data-reveal className="text-sm font-medium text-brand-soft">
           How we work
@@ -44,7 +44,7 @@ export function Process() {
           start.current = null;
           if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
         }}
-        className="relative mx-auto mt-14 h-[500px] max-w-[1100px] touch-pan-y select-none [perspective:1600px] focus-visible:outline-offset-8"
+        className="relative mx-auto mt-10 h-[500px] max-w-[1100px] touch-pan-y select-none [perspective:1600px] focus-visible:outline-offset-8"
       >
         {process.map((p, i) => {
           const off = i - active;

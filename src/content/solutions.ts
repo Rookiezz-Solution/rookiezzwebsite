@@ -3,6 +3,8 @@
 // REVIEW: the problem wording is ours, written from the services and case studies.
 
 export const siteShot = (name: string) => `/work/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.webp`;
+/** 600px-wide copy of the same screenshot, for small cards (about a quarter of the download). */
+export const siteThumb = (name: string) => siteShot(name).replace(/\.webp$/, "-sm.webp");
 
 export type Problem = {
   id: string;

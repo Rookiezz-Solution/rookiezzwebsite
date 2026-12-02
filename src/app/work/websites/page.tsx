@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
 import { websites } from "@/content/site";
-import { siteShot } from "@/content/solutions";
+import { siteShot, siteThumb } from "@/content/solutions";
 
 export const metadata: Metadata = {
   title: "Websites we've built",
@@ -33,7 +33,9 @@ export default function Page() {
                 <span className="block overflow-hidden border-b border-hair">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={siteShot(w.name)}
+                    src={siteThumb(w.name)}
+                    srcSet={`${siteThumb(w.name)} 600w, ${siteShot(w.name)} 1100w`}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     alt={`${w.name} home page`}
                     width={1200}
                     height={750}

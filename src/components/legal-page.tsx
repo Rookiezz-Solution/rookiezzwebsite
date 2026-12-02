@@ -19,7 +19,7 @@ export async function LegalPage({ slug }: { slug: Slug }) {
   const md = await readLegal(slug);
 
   return (
-    <article className={`${container} max-w-3xl pb-28 pt-[clamp(136px,15vw,184px)]`}>
+    <article className={`${container} max-w-3xl pb-20 pt-[clamp(108px,11vw,144px)]`}>
       <p className="text-[13px] font-medium text-brand-soft">Legal</p>
       <h1 className="mt-4 font-display text-[clamp(38px,5vw,60px)] font-medium leading-[1.05] tracking-[-0.035em]">
         {page.title}
