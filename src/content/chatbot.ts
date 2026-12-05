@@ -8,7 +8,7 @@
 
 import { products } from "./products";
 import { serviceList } from "./pages";
-import { about, contact, faq, process } from "./site";
+import { about, contact, faq, process, stats } from "./site";
 
 export type ChatLink = { label: string; href: string; external?: boolean };
 
@@ -30,14 +30,17 @@ export const whatsappLink = (message = "Hi Rookiezz, I have a question about you
 const phoneHref = (p: string) => `tel:${p.replace(/\s/g, "")}`;
 
 export const chatIntro = {
-  title: "Rookiezz assistant",
-  status: "Online · instant answers",
+  name: "Aishwarya",
+  initial: "A",
+  launcher: "Ask Aishwarya",
+  status: "Rookiezz Solutions · online",
   greeting:
-    "Hi! I can answer questions about our services, products, pricing and how we work. Pick a topic below or type your question.",
+    "Hi, I'm Aishwarya from Rookiezz Solutions. Ask me anything about our services, products, pricing, past work or policies, and I'll answer from our website.",
+  siteLead: "Here's what our website says:",
   starters: ["What services do you offer?", "How much does a website cost?", "Tell me about your products", "Talk to a person"],
   fallback:
     "I'm not sure I have the right answer for that one. Our team can help directly: message us on WhatsApp, call, or send the contact form, and we usually reply within a working day.",
-  placeholder: "Type your question…",
+  placeholder: "Ask Aishwarya a question…",
 };
 
 const serviceKeywords: Record<string, string[]> = {
@@ -127,7 +130,7 @@ const curated: ChatAnswer[] = [
   },
   {
     id: "location",
-    keywords: ["where", "location", "address", "office", "located", "visit", "map", "directions", "chennai", "navalur", "enga", "coimbatore", "madurai", "trichy", "salem", "nagercoil", "tamil nadu", "india", "uae", "abroad", "outside chennai", "near me"],
+    keywords: ["where", "location", "address", "office", "located", "visit", "map", "directions", "city", "cities", "areas", "serve", "chennai", "navalur", "enga", "coimbatore", "madurai", "trichy", "salem", "nagercoil", "tamil nadu", "india", "uae", "abroad", "outside chennai", "near me"],
     text: `Our office is at ${contact.address}. We also have a video studio in Perungudi, and we work with clients across Tamil Nadu, India and abroad.`,
     links: [
       { label: "Open in Google Maps", href: contact.mapUrl, external: true },
@@ -149,6 +152,18 @@ const curated: ChatAnswer[] = [
       { label: "Websites gallery", href: "/work/websites" },
     ],
     next: ["What services do you offer?", "Talk to a person"],
+  },
+  {
+    id: "numbers",
+    keywords: ["how many clients", "how many projects", "how many", "experience", "clients served", "users", "track record", "how big"],
+    text: `Some numbers from our work so far: ${stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(", ")}. We've also launched 50+ websites.`,
+    links: [{ label: "Our work", href: "/work" }],
+  },
+  {
+    id: "tech",
+    keywords: ["what technologies", "which technologies", "what technology", "which technology", "technology", "technologies", "tech stack", "stack", "framework", "react", "nextjs", "next js", "node", "python", "flutter", "language"],
+    text: "We pick the stack for each project. Our developers work mostly with React and Next.js on the front end and Node or Python on the back end, and we build Android and iOS apps from one shared codebase to save time and cost.",
+    links: [{ label: "Web app development", href: "/services/web-app-development" }],
   },
   {
     id: "reviews",

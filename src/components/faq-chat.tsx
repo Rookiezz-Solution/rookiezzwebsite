@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { chatIntro, fallbackLinks, whatsappLink, type ChatLink } from "@/content/chatbot";
-import { findAnswer } from "@/lib/chat-match";
+import { matchCurated } from "@/lib/chat-match";
+import { excerpt, loadSiteSearch } from "@/lib/site-search";
 import "./faq-chat.css";
 
-type Message = { id: number; from: "bot" | "user"; text: string; links?: ChatLink[]; chips?: string[] };
+type Message = { id: number; from: "bot" | "user"; text: string; title?: string; links?: ChatLink[]; chips?: string[] };
 
 let nextId = 1;
 const bot = (text: string, links?: ChatLink[], chips?: string[]): Message => ({ id: nextId++, from: "bot", text, links, chips });
@@ -24,6 +25,7 @@ export function FaqChat() {
 
   useEffect(() => {
     if (!open) return;
+    loadSiteSearch(); // fetch the site's text in the background the first time the chat opens
     // Focus the box on computers; on phones that would pop the keyboard over the answers.
     if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
@@ -43,28 +45,23 @@ export function FaqChat() {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function ask(question: string) {
+  async function ask(question: string) {
     const q = question.trim();
     if (!q || typing) return;
     setDraft("");
     setMessages((m) => [...m, { id: nextId++, from: "user", text: q }]);
     setTyping(true);
 
-    const answer = findAnswer(q);
-    const reply = answer
-      ? bot(answer.text, answer.links, answer.next ?? (answer.id === "contact" ? undefined : ["Talk to a person"]))
-      : bot(chatIntro.fallback, [
-          { ...fallbackLinks[0], href: whatsappLink(`Hi Rookiezz, I have a question: ${q}`) },
-          ...fallbackLinks.slice(1),
-        ]);
+    const reply = await answerFor(q);
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = reduce ? 150 : 450 + Math.min(reply.text.length * 2, 500);
     timer.current = window.setTimeout(
       () => {
         setTyping(false);
         setMessages((m) => [...m, reply]);
       },
-      reduce ? 150 : 450 + Math.min(reply.text.length * 3, 500),
+      wait,
     );
   }
 
@@ -76,17 +73,17 @@ export function FaqChat() {
         id={panelId}
         role="dialog"
         aria-modal="false"
-        aria-label={chatIntro.title}
+        aria-label={`Chat with ${chatIntro.name}`}
         className="fc-panel"
         data-open={open}
         inert={!open}
       >
         <header className="fc-head">
           <span className="fc-avatar" aria-hidden>
-            <ChatIcon />
+            {chatIntro.initial}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-[16px] font-medium leading-tight text-ink">{chatIntro.title}</p>
+            <p className="font-display text-[16px] font-medium leading-tight text-ink">{chatIntro.name}</p>
             <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted">
               <span className="fc-dot" aria-hidden />
               {chatIntro.status}
@@ -108,7 +105,10 @@ export function FaqChat() {
         <div ref={logRef} className="fc-log" role="log" aria-live="polite" aria-relevant="additions">
           {messages.map((m) => (
             <div key={m.id} className={`fc-msg fc-${m.from}`}>
-              <p className="fc-bubble">{m.text}</p>
+              <p className="fc-bubble">
+                {m.title && <strong className="fc-title">{m.title}</strong>}
+                {m.text}
+              </p>
               {m.links && m.links.length > 0 && (
                 <div className="fc-links">
                   {m.links.map((l) => (
@@ -174,7 +174,7 @@ export function FaqChat() {
         data-open={open}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close chat" : "Ask us a question"}
+        aria-label={open ? "Close chat" : `Ask ${chatIntro.name} a question`}
         onClick={() => setOpen((o) => !o)}
       >
         <span className="fc-launcher-icon fc-i-chat" aria-hidden>
@@ -183,10 +183,42 @@ export function FaqChat() {
         <span className="fc-launcher-icon fc-i-close" aria-hidden>
           <CloseIcon />
         </span>
-        <span className="fc-launcher-label">Ask us</span>
+        <span className="fc-launcher-label">{chatIntro.launcher}</span>
       </button>
     </div>
   );
+}
+
+// Strong matches to a hand-written answer win; otherwise search every page of the site;
+// if nothing fits, hand over to a person.
+const CURATED_STRONG = 4;
+const SITE_MIN = 3.2;
+
+async function answerFor(q: string): Promise<Message> {
+  const curated = matchCurated(q);
+  const fromCurated = (e: NonNullable<typeof curated.entry>) =>
+    bot(e.text, e.links, e.next ?? (e.id === "contact" ? undefined : ["Talk to a person"]));
+  if (curated.entry && curated.score >= CURATED_STRONG) return fromCurated(curated.entry);
+  // Short messages ("hi", "clinic software", "instagram ads") are best served by a hand-written answer.
+  if (curated.entry && curated.score >= 2 && q.split(/\s+/).length <= 3) return fromCurated(curated.entry);
+
+  const search = await loadSiteSearch();
+  const hits = search?.search(q, 4) ?? [];
+  const top = hits[0];
+  if (top && top.score >= SITE_MIN) {
+    const links: ChatLink[] = [{ label: `Read more: ${top.p}`, href: top.u }];
+    const other = hits.find((h) => h.u !== top.u && h.score >= top.score * 0.7);
+    if (other) links.push({ label: other.p, href: other.u });
+    const heading = top.h.replace(/^\d+\.\s*/, "");
+    const title = heading && heading.length <= 60 && !top.t.startsWith(heading) ? heading : undefined;
+    return { ...bot(excerpt(top.t), links, ["Talk to a person"]), title };
+  }
+
+  if (curated.entry && curated.score >= 2) return fromCurated(curated.entry);
+  return bot(chatIntro.fallback, [
+    { ...fallbackLinks[0], href: whatsappLink(`Hi Rookiezz, I have a question: ${q}`) },
+    ...fallbackLinks.slice(1),
+  ]);
 }
 
 function ChatLinkButton({ link, onNavigate }: { link: ChatLink; onNavigate: () => void }) {
