@@ -40,7 +40,7 @@ export const problems: Problem[] = [
       { label: "Website development", slug: "website-development" },
       { label: "Web app development", slug: "web-app-development" },
     ],
-    image: { src: "/work/k2v-mockup.jpg", alt: "K2V Seafood online store on desktop, tablet and phone", caption: "K2V Seafood, online store" },
+    image: { src: siteShot("Raji Fancy"), alt: "Raji Fancy fashion store website home page", caption: "Raji Fancy, online store", url: "https://rajifancy.com/" },
     result: { value: "340%", label: "revenue growth for K2V Seafood", href: "/work/k2v-seafood" },
   },
   {
