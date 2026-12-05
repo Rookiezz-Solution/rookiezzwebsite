@@ -1,4 +1,5 @@
-import { CaseStudies, Faq, GoogleReviews, Stats, WhyUs } from "@/components/blocks";
+import { CaseStudies, Faq, Stats, WhyUs } from "@/components/blocks";
+import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
 import { OneRoof } from "@/components/one-roof";
@@ -18,7 +19,7 @@ export default function Home() {
       <Process />
       <ClientStrip />
       <Testimonials />
-      <GoogleReviews />
+      <GoogleReviews limit={6} />
       <Faq />
       <ContactCta />
     </>

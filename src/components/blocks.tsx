@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { caseStudyDetails } from "@/content/pages";
-import { caseStudies, faq, googleReviews, stats, whyUs } from "@/content/site";
+import { caseStudies, faq, stats, whyUs } from "@/content/site";
 import { Button, Eyebrow, SectionHeading } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -184,38 +184,6 @@ export function CaseStudies({ limit, showLink = true }: { limit?: number; showLi
                   Read the story<span className="sr-only">: {c.client}</span> <span aria-hidden>&rarr;</span>
                 </Link>
               </article>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-export function GoogleReviews() {
-  return (
-    <section aria-labelledby="reviews-title" className={`${section} pt-0`}>
-      <div className={container}>
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <SectionHeading id="reviews-title" label="Google reviews" title="Rated 4.9 by our clients." />
-          <p data-reveal className="text-muted">
-            <span className="font-display text-3xl font-semibold text-ink">{googleReviews.rating}</span> from{" "}
-            {googleReviews.count} reviews on Google
-          </p>
-        </div>
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
-          {googleReviews.items.map((r, i) => (
-            <li key={r.name} data-reveal style={d(60 * (i % 2))}>
-              <figure className="h-full rounded-3xl glass p-7">
-                <p aria-label="5 out of 5 stars" className="tracking-[0.2em] text-brand-soft">
-                  ★★★★★
-                </p>
-                <blockquote className="mt-4 leading-relaxed text-ink/90">&ldquo;{r.text}&rdquo;</blockquote>
-                <figcaption className="mt-6">
-                  <span className="block font-medium">{r.name}</span>
-                  <span className="block text-sm text-muted">{r.role}</span>
-                </figcaption>
-              </figure>
             </li>
           ))}
         </ul>

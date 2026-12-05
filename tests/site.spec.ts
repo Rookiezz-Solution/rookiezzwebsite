@@ -146,3 +146,16 @@ test("contact page shows the office on a lazy-loaded Google map with directions"
   const directions = page.getByRole("link", { name: /Get directions/ }).first();
   await expect(directions).toHaveAttribute("href", /google\.com\/maps\/dir\/\?api=1&destination=12\.8480702/);
 });
+
+test("Google reviews show the rating, real reviews and review links", async ({ page }) => {
+  await page.goto("/testimonials");
+  const section = page.locator("#google-reviews");
+  await expect(section.getByRole("heading", { name: /Rated \d\.\d on Google/ })).toBeVisible();
+  await expect(section.getByText(/\d+ reviews on Google/)).toBeVisible();
+  expect(await section.locator("li").count()).toBeGreaterThanOrEqual(10);
+  await expect(section.getByRole("link", { name: /Write a review/ })).toHaveAttribute("href", /writereview\?placeid=ChIJ/);
+  await expect(section.getByRole("link", { name: /Read all/ })).toHaveAttribute("href", /search\.google\.com\/local\/reviews/);
+
+  await page.goto("/");
+  await expect(page.locator("#google-reviews li")).toHaveCount(6);
+});
