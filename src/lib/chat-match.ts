@@ -45,14 +45,17 @@ const byQuestion = new Map(
   answerBank.filter((a) => a.question).map((a) => [normalise(a.question!), a] as const),
 );
 
-/** Finds the best answer for a visitor's message, or null when nothing fits well enough. */
-export function findAnswer(input: string): BankEntry | null {
+/**
+ * Scores the hand-written answers against a visitor's message. A chip or an exact FAQ question
+ * scores Infinity; otherwise the score says how strongly the keywords matched (0 = not at all).
+ */
+export function matchCurated(input: string): { entry: BankEntry | null; score: number } {
   const chip = chipTargets[input];
-  if (chip) return byId.get(chip) ?? null;
+  if (chip) return { entry: byId.get(chip) ?? null, score: Infinity };
 
   const text = normalise(input);
   const exact = byQuestion.get(text);
-  if (exact) return exact;
+  if (exact) return { entry: exact, score: Infinity };
 
   const raw = tokens(input);
   const words = new Set([...raw, ...raw.map(stem)]);
@@ -67,5 +70,5 @@ export function findAnswer(input: string): BankEntry | null {
       bestScore = score;
     }
   }
-  return bestScore >= 2 ? best : null;
+  return { entry: best, score: bestScore };
 }

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/build-chat-index.mjs",
     "start": "serve out -l 3000",
     "lint": "eslint",
     "test": "playwright test"

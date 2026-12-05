@@ -115,6 +115,29 @@ test("careers application posts to the HR inbox with the CV attached", async ({ 
   expect(posted!.body).toContain('filename="cv.pdf"');
 });
 
+test("Aishwarya answers from the website and hands unknown questions to WhatsApp", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Aishwarya/ }).click();
+  const chat = page.getByRole("dialog", { name: "Chat with Aishwarya" });
+  const input = chat.getByLabel("Your question");
+
+  // A detail that only appears on the video production page.
+  await input.fill("can I reschedule a shoot");
+  await input.press("Enter");
+  await expect(chat.locator(".fc-bot").last()).toContainText("24 hours");
+
+  // A detail from the legal pages.
+  await input.fill("what happens if I cancel the project midway");
+  await input.press("Enter");
+  await expect(chat.locator(".fc-bot").last()).toContainText("cancel");
+
+  await input.fill("what is the weather today");
+  await input.press("Enter");
+  await expect(chat.locator(".fc-bot").last().getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+    "href",
+    /wa\.me\/919894501379/,
+  );
+});
 test("contact page shows the office on a lazy-loaded Google map with directions", async ({ page }) => {
   await page.goto("/contact");
   const map = page.locator('iframe[title*="Rookiezz Solutions office"]');
