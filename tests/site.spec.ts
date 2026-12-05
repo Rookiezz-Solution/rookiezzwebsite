@@ -138,3 +138,11 @@ test("Aishwarya answers from the website and hands unknown questions to WhatsApp
     /wa\.me\/919894501379/,
   );
 });
+test("contact page shows the office on a lazy-loaded Google map with directions", async ({ page }) => {
+  await page.goto("/contact");
+  const map = page.locator('iframe[title*="Rookiezz Solutions office"]');
+  await expect(map).toHaveAttribute("loading", "lazy");
+  await expect(map).toHaveAttribute("src", /maps\.google\.com\/maps\?.*output=embed/);
+  const directions = page.getByRole("link", { name: /Get directions/ }).first();
+  await expect(directions).toHaveAttribute("href", /google\.com\/maps\/dir\/\?api=1&destination=12\.8480702/);
+});

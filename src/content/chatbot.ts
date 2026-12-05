@@ -133,6 +133,7 @@ const curated: ChatAnswer[] = [
     keywords: ["where", "location", "address", "office", "located", "visit", "map", "directions", "city", "cities", "areas", "serve", "chennai", "navalur", "enga", "coimbatore", "madurai", "trichy", "salem", "nagercoil", "tamil nadu", "india", "uae", "abroad", "outside chennai", "near me"],
     text: `Our office is at ${contact.address}. We also have a video studio in Perungudi, and we work with clients across Tamil Nadu, India and abroad.`,
     links: [
+      { label: "Get directions", href: contact.directionsUrl, external: true },
       { label: "Open in Google Maps", href: contact.mapUrl, external: true },
       { label: "Areas we serve", href: "/areas-we-serve" },
     ],

@@ -4,7 +4,13 @@
 export const contact = {
   phones: ["+91 98945 01379", "+91 98941 12826", "+91 70107 15765"],
   emails: ["sales@rookiezzsolutions.com", "contact@rookiezzsolutions.com"],
-  mapUrl: "https://www.google.com/maps/place/Rookiezz+Solutions/@12.8480702,80.2123218,17z",
+  // Google Maps business listing (the owner's own link, tracking parts removed).
+  mapUrl:
+    "https://www.google.com/maps/place/Rookiezz+Solutions/@12.8480702,80.2123218,17z/data=!4m6!3m5!1s0x876b747c120b09cd:0xfc4105218622f989!8m2!3d12.8480702!4d80.2123218!16s%2Fg%2F11y9_xh6br",
+  // Opens Google Maps route planning to the office, from wherever the visitor is.
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=12.8480702%2C80.2123218",
+  // Embedded map for the Contact page. Uses Google's free embed, so no API key is needed.
+  mapEmbedUrl: "https://maps.google.com/maps?q=Rookiezz%20Solutions%2C%20Navalur%2C%20Chennai&ll=12.8480702,80.2123218&z=16&output=embed",
   hours: "Monday to Friday, 9:00 AM to 6:00 PM IST",
   address: "2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130",
   socials: [
@@ -39,8 +45,11 @@ export const footerCompany = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** The company tagline. Use this constant wherever the tagline appears. */
+export const tagline = "Ignite the Growth";
+
 export const hero = {
-  eyebrow: "Chennai’s design-led software studio",
+  eyebrow: tagline,
   title: ["Build the software", "your business runs on."],
   sub: "Websites, apps, CRM and ERP, planned and built by one senior team. Trusted by city halls and seafood shops alike.",
   primary: { label: "Start a project", href: "/contact" },
