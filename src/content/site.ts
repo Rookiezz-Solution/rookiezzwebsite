@@ -16,6 +16,7 @@ export const contact = {
 
 export const nav = [
   { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
   { label: "Work", href: "/work" },
   { label: "How we work", href: "/how-we-work" },
   { label: "About", href: "/about" },
@@ -31,6 +32,7 @@ export const footerWork = [
 
 export const footerCompany = [
   { label: "About", href: "/about" },
+  { label: "Products", href: "/products" },
   { label: "How we work", href: "/how-we-work" },
   { label: "Careers", href: "/careers" },
   { label: "Areas we serve", href: "/areas-we-serve" },
