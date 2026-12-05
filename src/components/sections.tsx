@@ -164,7 +164,25 @@ export function ContactCta() {
           </div>
           <div className="bg-bg/80 p-6">
             <dt className="text-[13px] font-medium text-muted">Office</dt>
-            <dd className="mt-2 leading-relaxed">{contact.address}</dd>
+            <dd className="mt-2 leading-relaxed">
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-soft"
+              >
+                {contact.address}
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+              <a
+                href={contact.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 block text-sm text-brand-soft underline-offset-4 hover:underline"
+              >
+                Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            </dd>
           </div>
         </dl>
       </div>
@@ -181,6 +199,23 @@ export function SiteFooter() {
           <p className="mt-4 max-w-xs leading-relaxed text-muted">
             We&rsquo;re not just an IT company. We&rsquo;re your technology partner in progress.
           </p>
+          <a
+            href={contact.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 block max-w-xs text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-brand-soft"
+          >
+            {contact.address}
+            <span className="sr-only"> (opens Google Maps in a new tab)</span>
+          </a>
+          <a
+            href={contact.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block text-sm text-brand-soft underline-offset-4 hover:underline"
+          >
+            Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+          </a>
         </div>
         <FooterList title="Services" items={serviceList.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))} />
         <FooterList title="Work" items={footerWork} />
