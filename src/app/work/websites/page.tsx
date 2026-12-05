@@ -7,7 +7,7 @@ import { siteShot, siteThumb } from "@/content/solutions";
 export const metadata: Metadata = {
   title: "Websites we've built",
   description:
-    "Twenty live websites by Rookiezz Solutions for fuel, food, fashion, healthcare, real estate, logistics and more.",
+    "A selection of the 50+ websites Rookiezz Solutions has launched, across fuel, food, fashion, healthcare, real estate, logistics and more.",
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -17,7 +17,7 @@ export default function Page() {
     <>
       <PageHeader
         label="Websites gallery"
-        title="Twenty live sites, twenty industries."
+        title="50+ sites launched. Here are some favourites."
         intro="From diesel delivery to heritage sarees. Every one designed, built and launched by our team, and every one still live."
       />
       <section aria-label="Websites" className={`${section} pt-0`}>
