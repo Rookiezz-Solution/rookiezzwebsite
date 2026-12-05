@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 const pages = [
   { path: "/", h1: "Build the software" },
   { path: "/services", h1: "Everything your business needs" },
+  { path: "/products", h1: "Software we built" },
   { path: "/work", h1: "Built with passion" },
   { path: "/about", h1: "From college freelancers" },
   { path: "/contact", h1: "Let's build something incredible" },
@@ -80,4 +81,10 @@ test("phone menu opens and closes", async ({ page, isMobile }) => {
   await expect(page.locator("#mobile-menu")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#mobile-menu")).toBeHidden();
+});
+
+test("products page links to the clinic app", async ({ page }) => {
+  await page.goto("/products");
+  await expect(page.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/login");
+  await expect(page.getByRole("link", { name: "Create a clinic account" })).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/signup");
 });
