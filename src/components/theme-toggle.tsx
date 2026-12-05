@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
 /** Runs in <head> before the page paints, so there is no flash of the wrong theme. */
-export const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+export const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"){t="light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
 const current = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
@@ -17,24 +17,11 @@ const subscribe = (cb: () => void) => {
 };
 
 /**
- * Sun/moon button. Follows the device setting until the visitor picks a theme,
- * then remembers their pick on this device.
+ * Sun/moon button. The site opens in the light theme (owner decision, 5 Dec 2026)
+ * until the visitor picks one, then remembers their pick on this device.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const theme = useSyncExternalStore<Theme | null>(subscribe, current, () => null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const onSystem = () => {
-      let saved: string | null = null;
-      try {
-        saved = localStorage.getItem("theme");
-      } catch {}
-      if (!saved) document.documentElement.dataset.theme = mq.matches ? "light" : "dark";
-    };
-    mq.addEventListener("change", onSystem);
-    return () => mq.removeEventListener("change", onSystem);
-  }, []);
 
   const toggle = () => {
     const next: Theme = current() === "light" ? "dark" : "light";
