@@ -319,26 +319,22 @@ export const caseStudies = [
 ];
 
 export const websites = [
-  { name: "RN Fuel", url: "https://rnfuel.co.in/", sector: "Fuel & energy", body: "Licensed doorstep diesel delivery across South India." },
-  { name: "Stain Dairy Touch", url: "https://staindairytouch.com/", sector: "Food & beverage", body: "Premium ice cream brand with distributor onboarding." },
-  { name: "Magizhan Auto Tech", url: "https://magizhanautotech.com/", sector: "Automobile", body: "Auto service booking and inventory management." },
-  { name: "D6 Designs", url: "https://d6designs.in/", sector: "Creative agency", body: "Portfolio for a brand identity studio." },
   { name: "Raji Fancy", url: "https://rajifancy.com/", sector: "Fashion & retail", body: "Fashion store with online ordering." },
-  { name: "Mobile Plus Store", url: "https://mobileplusstore.com/", sector: "Electronics", body: "Multi-brand store with product comparison." },
   { name: "L2S (Veer Vil)", url: "https://veervilprivatelimited.com/", sector: "Manufacturing", body: "B2B catalogue for an industrial manufacturer." },
-  { name: "Yathills", url: "https://yathills.com/", sector: "Real estate", body: "Property listings with virtual tours." },
+  { name: "Greysquare International", url: "https://greysquareinternational.com/", sector: "International trade", body: "Global trading and commodity management." },
   { name: "RK Constructions", url: "https://rkconstructionandinfra.in/", sector: "Construction", body: "Project showcase and lead generation." },
+  { name: "Magizhan Auto Tech", url: "https://magizhanautotech.com/", sector: "Automobile", body: "Auto service booking and inventory management." },
   { name: "Dr Karthika ENT Clinic", url: "https://drkarthikaentclinic.com/", sector: "Healthcare", body: "Appointment booking and patient portal." },
-  { name: "Victory Logistics", url: "https://victorylogisticss.com/", sector: "Logistics", body: "Shipment tracking and fleet management." },
-  { name: "Mylai Sree Mahalakshmi Caterers", url: "http://mylaisreemahalakshmicaterers.in/", sector: "Catering", body: "Menu showcase and event booking." },
-  { name: "Vantage Properties 101", url: "http://vantageproperties101.com/", sector: "Real estate", body: "International listings with buyer dashboard." },
   { name: "Gravity Fitness UAE", url: "https://gravityfitnessuae.com/", sector: "Fitness", body: "Memberships and class scheduling in the UAE." },
   { name: "Frexims India", url: "https://freximsindia.com/", sector: "Import & export", body: "Global trade catalogue and enquiries." },
-  { name: "Phoenix Furniture", url: "https://phoenixfurniture.co.in/", sector: "Furniture", body: "Custom furniture with 3D previews." },
-  { name: "Sheelz Stylzz", url: "https://sheelzstylzz.in/", sector: "Fashion", body: "Boutique collections and lookbook." },
-  { name: "Arputham Sarees", url: "https://arputhamsarees.com/", sector: "Textiles", body: "Heritage saree brand with online ordering." },
+  { name: "RN Fuel", url: "https://rnfuel.co.in/", sector: "Fuel & energy", body: "Licensed doorstep diesel delivery across South India." },
+  { name: "Stain Dairy Touch", url: "https://staindairytouch.com/", sector: "Food & beverage", body: "Premium ice cream brand with distributor onboarding." },
+  { name: "D6 Designs", url: "https://d6designs.in/", sector: "Creative agency", body: "Portfolio for a brand identity studio." },
+  { name: "Yathills", url: "https://yathills.com/", sector: "Real estate", body: "Property listings with virtual tours." },
+  { name: "Mobile Plus Store", url: "https://mobileplusstore.com/", sector: "Electronics", body: "Multi-brand store with product comparison." },
+  { name: "Victory Logistics", url: "https://victorylogisticss.com/", sector: "Logistics", body: "Shipment tracking and fleet management." },
+  { name: "Mylai Sree Mahalakshmi Caterers", url: "http://mylaisreemahalakshmicaterers.in/", sector: "Catering", body: "Menu showcase and event booking." },
   { name: "PK Digitals", url: "https://pkdigitals.com/", sector: "Digital services", body: "Portfolio and service catalogue." },
-  { name: "Greysquare International", url: "https://greysquareinternational.com/", sector: "International trade", body: "Global trading and commodity management." },
 ];
 
 export const apps = [
