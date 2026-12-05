@@ -5,7 +5,7 @@ name: Build site for Hostinger
 
 on:
   push:
-    branches: [claude/project-thread-ptu2k9]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
