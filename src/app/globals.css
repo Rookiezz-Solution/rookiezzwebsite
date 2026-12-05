@@ -1,21 +1,63 @@
 @import "tailwindcss";
 
-/* Brand tokens from design-taste/design-taste.md (dark set, Ember accent). */
+/* Brand tokens: violet-ink base, one accent taken from the Rookiezz logo purple ("glass control room" direction, 2026-11-30). */
 @theme static {
-  --color-bg: #050405;
-  --color-surface: #131011;
-  --color-raised: #221826;
-  --color-line: #2a2326;
-  --color-ink: #f5f3f2;
-  --color-muted: #a59a96;
-  --color-ember: #f8581f;
-  --color-ember-deep: #80331a;
-  --color-ember-soft: #f87838;
+  --color-bg: #07060f;
+  --color-surface: #110e1c;
+  --color-raised: #1c1630;
+  --color-line: #262038;
+  --color-ink: #f3f1f8;
+  --color-muted: #a39db8;
+  --color-brand: #a870b8;
+  --color-brand-deep: #4e2f5c;
+  --color-brand-soft: #c99ae0;
+  /* Theme-aware helpers for hairlines, tints and solid cards. */
+  --color-hair: rgb(255 255 255 / 0.08);
+  --color-hair-strong: rgb(255 255 255 / 0.18);
+  --color-tint: rgb(255 255 255 / 0.03);
+  --color-tint-strong: rgb(255 255 255 / 0.07);
+  --color-card: #130f20;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-urbanist), var(--font-inter), system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light theme. The choice is set on <html data-theme> by a tiny script before paint (see layout.tsx). */
+:root {
+  --glass-bg: rgb(17 14 28 / 0.78);
+  --glass-hi: rgb(255 255 255 / 0.055);
+  --glass-lo: rgb(255 255 255 / 0.015);
+  --glass-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.8);
+  --title-from: #ffffff;
+  --title-to: #b9b1cc;
+  --beam: rgb(168 112 184 / 0.16);
+  --glyph: rgb(201 154 224 / 0.12);
+}
+:root[data-theme="light"] {
+  --color-bg: #f6f3fa;
+  --color-surface: #ffffff;
+  --color-raised: #efe8f6;
+  --color-line: #e2d9ec;
+  --color-ink: #1b1430;
+  --color-muted: #5b5370;
+  --color-brand-deep: #d8c2e6;
+  --color-brand-soft: #7a3e92;
+  --color-hair: rgb(43 22 74 / 0.11);
+  --color-hair-strong: rgb(43 22 74 / 0.22);
+  --color-tint: rgb(43 22 74 / 0.035);
+  --color-tint-strong: rgb(43 22 74 / 0.07);
+  --color-card: #ffffff;
+  --glass-bg: rgb(255 255 255 / 0.8);
+  --glass-hi: rgb(255 255 255 / 0.7);
+  --glass-lo: rgb(255 255 255 / 0.35);
+  --glass-shadow: 0 24px 60px -30px rgb(74 38 110 / 0.28);
+  --title-from: #1b1430;
+  --title-to: #6a4f86;
+  --beam: rgb(168 112 184 / 0.18);
+  --glyph: rgb(122 62 146 / 0.13);
+  color-scheme: light;
 }
 
 html {
@@ -26,7 +68,7 @@ html {
 }
 
 body {
-  background: var(--color-bg);
+  background: transparent; /* the fixed .atmo layer sits between html and the page */
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -34,28 +76,54 @@ body {
 }
 
 ::selection {
-  background: rgb(248 88 31 / 0.35);
+  background: rgb(168 112 184 / 0.35);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ember-soft);
+  outline: 2px solid var(--color-brand-soft);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Problem solver: the answer panel fades up when you pick a new problem. */
+.pane-in {
+  animation: pane-in 0.45s var(--ease-out-soft) both;
+}
+.pane-in li {
+  animation: pane-in 0.45s var(--ease-out-soft) both;
+}
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane-in,
+  .pane-in li {
+    animation-name: fade-in;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Scroll reveal. Content is visible by default; JS opts in by adding .reveal-armed. */
 .reveal-armed [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
 }
+/* Quick and starting just before the element scrolls in, so nothing sits blank while you read. */
 .reveal-armed [data-reveal].is-in {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.7s var(--ease-out-soft),
-    transform 0.7s var(--ease-out-soft);
-  transition-delay: var(--d, 0ms);
+    opacity 0.45s var(--ease-out-soft),
+    transform 0.45s var(--ease-out-soft);
+  transition-delay: min(var(--d, 0ms), 240ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,3 +138,108 @@ body {
     transition: opacity 0.4s linear;
   }
 }
+
+/* Glass panels and the spotlight live in the components layer so Tailwind utilities (position etc.) can override them. */
+@layer components {
+.glass {
+  border: 1px solid var(--color-hair);
+  background:
+    linear-gradient(180deg, var(--glass-hi), var(--glass-lo)),
+    var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 var(--color-tint-strong),
+    var(--glass-shadow);
+}
+/* Speed: a frosted blur behind every panel had to be redrawn on each scroll frame (the light beams
+   behind it are fixed), which made scrolling stutter. Panels are now a touch more solid instead,
+   and only the hero, which barely scrolls, keeps the real blur on larger screens. */
+@media (min-width: 1024px) and (hover: hover) {
+  .hx-hero .glass {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+/* Cursor spotlight on glass, driven by --mx / --my set in JS. */
+.glass-spot {
+  position: relative;
+}
+.glass-spot::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(201 154 224 / 0.16), transparent 65%);
+}
+.glass-spot:hover::after {
+  opacity: 1;
+}
+
+}
+
+/* Site-wide atmosphere: a soft diagonal light beam and faint code glyphs. */
+.atmo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.atmo-beam {
+  position: absolute;
+  left: -20%;
+  top: -30%;
+  width: 90%;
+  height: 120%;
+  background: linear-gradient(115deg, transparent 38%, var(--beam) 50%, transparent 62%);
+  filter: blur(30px);
+  transform: rotate(-8deg);
+}
+.atmo-beam.b2 {
+  left: 40%;
+  top: -50%;
+  width: 70%;
+  opacity: 0.6;
+  transform: rotate(14deg);
+}
+.atmo-glyphs {
+  position: absolute;
+  inset: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  line-height: 20px;
+  letter-spacing: 0.55em;
+  color: var(--glyph);
+  white-space: pre;
+  word-break: break-all;
+  overflow: hidden;
+  mask-image: radial-gradient(70% 60% at 85% 20%, #000, transparent 70%), radial-gradient(50% 50% at 5% 60%, #000, transparent 70%);
+  mask-composite: add;
+}
+@media (max-width: 760px) {
+  .atmo-glyphs {
+    opacity: 0.6;
+  }
+}
+
+/* 3D pawn still frame (see pawn-3d.tsx). Sized by height, like the live camera, so the swap is seamless. */
+.pawn-poster {
+  position: absolute;
+  inset: 0;
+  background: url("/brand/pawn-dark.webp") center / auto 100% no-repeat;
+  transition: opacity 0.5s var(--ease-out-soft);
+  pointer-events: none;
+}
+:root[data-theme="light"] .pawn-poster {
+  background-image: url("/brand/pawn-light.webp");
+}
+[data-ready] > .pawn-poster:not(.is-kept) {
+  opacity: 0;
+}
+
+/* Theme toggle icon swap (CSS only, so the server and browser render the same markup). */
+.theme-sun { display: none; }
+:root[data-theme="light"] .theme-sun { display: block; }
+:root[data-theme="light"] .theme-moon { display: none; }

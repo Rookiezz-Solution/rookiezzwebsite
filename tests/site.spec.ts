@@ -1,0 +1,90 @@
+import { expect, test } from "@playwright/test";
+
+const pages = [
+  { path: "/", h1: "Build the software" },
+  { path: "/services", h1: "Everything your business needs" },
+  { path: "/products", h1: "Software we built" },
+  { path: "/work", h1: "Built with passion" },
+  { path: "/about", h1: "From college freelancers" },
+  { path: "/contact", h1: "Let's build something incredible" },
+  { path: "/privacy-policy", h1: "Privacy Policy" },
+  { path: "/terms-and-conditions", h1: "Terms & Conditions" },
+  { path: "/cancellation-refund-policy", h1: "Cancellation & Refund Policy" },
+  { path: "/delivery-policy", h1: "Delivery Policy" },
+];
+
+for (const p of pages) {
+  test(`${p.path} loads with one heading and no sideways scroll`, async ({ page }) => {
+    await page.goto(p.path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(p.h1);
+    await expect(page.getByRole("img", { name: "Rookiezz Solutions" }).first()).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+test("clicking to another page shows its content without a refresh", async ({ page, isMobile }) => {
+  test.skip(isMobile, "uses the desktop nav links");
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link", { name: "Work", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/work\/$/);
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText("Built with passion");
+  await expect(heading).toHaveCSS("opacity", "1");
+});
+
+test("homepage has its main sections and no Odoo", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["services", "case-studies", "process", "clients", "contact"]) {
+    await expect(page.locator(`#${id}`)).toBeAttached();
+  }
+  await expect(page.locator("body")).not.toContainText("Odoo");
+});
+
+test("reduced motion keeps hero cards still while scrolling", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(300);
+  const moved = await page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLElement>("[data-depth]")).some((c) => c.style.translate !== ""),
+  );
+  expect(moved).toBe(false);
+});
+
+test("contact form requires the key fields", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  const invalid = await page.evaluate(() => document.querySelectorAll("form :invalid").length);
+  expect(invalid).toBeGreaterThanOrEqual(5);
+  await expect(page.getByLabel("Your name")).toBeFocused();
+});
+
+test("contact form shows the email fallback if sending fails", async ({ page }) => {
+  await page.route("https://formsubmit.co/**", (r) => r.fulfill({ status: 500, body: "{}" }));
+  await page.goto("/contact");
+  await page.getByLabel("Your name").fill("Test Person");
+  await page.getByLabel("Email").fill("test@example.com");
+  await page.getByLabel("Phone or WhatsApp").fill("9999999999");
+  await page.getByLabel("What do you need?").selectOption("Website");
+  await page.getByLabel("Tell us about your project").fill("Testing the form");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "didn" })).toContainText("sales@rookiezzsolutions.com");
+});
+
+test("phone menu opens and closes", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone only");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator("#mobile-menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#mobile-menu")).toBeHidden();
+});
+
+test("products page links to the clinic app", async ({ page }) => {
+  await page.goto("/products");
+  await expect(page.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/login");
+  await expect(page.getByRole("link", { name: "Create a clinic account" })).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/signup");
+});
