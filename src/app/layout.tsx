@@ -17,11 +17,25 @@ const urbanist = Urbanist({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rookiezz Solutions | Websites, apps and custom software in Chennai",
+    default: "Rookiezz Solutions: Ignite the Growth | Websites, apps and software in Chennai",
     template: "%s | Rookiezz Solutions",
   },
   description:
-    "Rookiezz Solutions is a design-led digital agency in Chennai building websites, web and mobile apps, CRM and ERP software, and digital marketing for businesses in India and abroad.",
+    "Ignite the Growth with Rookiezz Solutions, a digital agency in Chennai building websites, web and mobile apps, CRM and ERP software, and digital marketing for businesses in India and abroad.",
+  openGraph: {
+    siteName: "Rookiezz Solutions",
+    title: "Rookiezz Solutions: Ignite the Growth",
+    description:
+      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai.",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary",
+    title: "Rookiezz Solutions: Ignite the Growth",
+    description:
+      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai.",
+  },
 };
 
 export const viewport: Viewport = {

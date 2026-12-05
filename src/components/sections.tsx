@@ -1,5 +1,5 @@
 import { serviceList } from "@/content/pages";
-import { clientNames, contact, footerCompany, footerWork, legal, services, testimonials } from "@/content/site";
+import { clientNames, contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
 import { Logo } from "./logo";
 import { Button, SectionHeading } from "./ui";
 
@@ -196,7 +196,8 @@ export function SiteFooter() {
       <div className={`${container} grid grid-cols-2 gap-10 py-12 md:grid-cols-3 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr_1fr]`}>
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Logo className="h-10 w-auto" />
-          <p className="mt-4 max-w-xs leading-relaxed text-muted">
+          <p className="mt-4 font-display text-lg font-medium tracking-tight text-brand-soft">{tagline}</p>
+          <p className="mt-2 max-w-xs leading-relaxed text-muted">
             We&rsquo;re not just an IT company. We&rsquo;re your technology partner in progress.
           </p>
           <a

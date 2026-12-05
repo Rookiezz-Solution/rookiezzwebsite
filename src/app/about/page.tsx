@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader, Stats, WhyUs, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
 import { SectionHeading } from "@/components/ui";
-import { about } from "@/content/site";
+import { about, tagline } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <section aria-labelledby="story-title" className={section}>
         <div className={`${container} grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.3fr]`}>
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHeading id="story-title" label="Our story" title="Ignite the growth." />
+            <SectionHeading id="story-title" label="Our story" title={`${tagline}.`} />
             {about.body.map((p, i) => (
               <p key={i} data-reveal style={d(120 + i * 60)} className="mt-5 max-w-md leading-relaxed text-muted">
                 {p}

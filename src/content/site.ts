@@ -45,8 +45,11 @@ export const footerCompany = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** The company tagline. Use this constant wherever the tagline appears. */
+export const tagline = "Ignite the Growth";
+
 export const hero = {
-  eyebrow: "Chennai’s design-led software studio",
+  eyebrow: tagline,
   title: ["Build the software", "your business runs on."],
   sub: "Websites, apps, CRM and ERP, planned and built by one senior team. Trusted by city halls and seafood shops alike.",
   primary: { label: "Start a project", href: "/contact" },
