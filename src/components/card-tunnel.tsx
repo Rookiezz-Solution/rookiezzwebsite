@@ -115,7 +115,7 @@ export function CardTunnel() {
       ref={section}
       aria-labelledby="tunnel-title"
       className="relative h-[var(--tunnel)] max-sm:h-[440vh]"
-      // About 4 to 5 screens of scrolling for all twenty cards (it was 13, which felt like empty space).
+      // About 4 to 5 screens of scrolling for all the cards (it was 13, which felt like empty space).
       style={{ "--tunnel": `${Math.round(DEPTH / 16 + 100)}vh` } as React.CSSProperties}
     >
       <div className="sticky top-0 h-dvh overflow-hidden [perspective:900px]">
@@ -174,7 +174,7 @@ function TunnelHeading({ center = false }: { center?: boolean }) {
         id="tunnel-title"
         className="mt-3 font-display text-[clamp(32px,4.4vw,54px)] font-medium leading-[1.05] tracking-[-0.03em] text-balance"
       >
-        Twenty brands, one team. Scroll through them.
+        50+ websites launched. Scroll through a few.
       </h2>
     </div>
   );
