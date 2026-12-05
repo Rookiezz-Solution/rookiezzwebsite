@@ -243,3 +243,7 @@ body {
 .theme-sun { display: none; }
 :root[data-theme="light"] .theme-sun { display: block; }
 :root[data-theme="light"] .theme-moon { display: none; }
+
+/* Google map on the Contact page: dimmed to sit inside the dark theme, natural colours in light. */
+.map-frame { filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.95); }
+:root[data-theme="light"] .map-frame { filter: none; }

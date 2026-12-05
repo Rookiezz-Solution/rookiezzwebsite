@@ -114,3 +114,12 @@ test("careers application posts to the HR inbox with the CV attached", async ({ 
   expect(posted!.url).toBe("https://formsubmit.co/hr@rookiezzsolutions.com");
   expect(posted!.body).toContain('filename="cv.pdf"');
 });
+
+test("contact page shows the office on a lazy-loaded Google map with directions", async ({ page }) => {
+  await page.goto("/contact");
+  const map = page.locator('iframe[title*="Rookiezz Solutions office"]');
+  await expect(map).toHaveAttribute("loading", "lazy");
+  await expect(map).toHaveAttribute("src", /maps\.google\.com\/maps\?.*output=embed/);
+  const directions = page.getByRole("link", { name: /Get directions/ }).first();
+  await expect(directions).toHaveAttribute("href", /google\.com\/maps\/dir\/\?api=1&destination=12\.8480702/);
+});
