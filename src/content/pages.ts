@@ -301,7 +301,7 @@ export const careers = {
     { title: "Video editor", type: "Full time or freelance", body: "Edit reels, shorts and ad films that people watch to the end." },
     { title: "Interns", type: "3 to 6 months", body: "Development, design and marketing internships for students and fresh graduates." },
   ],
-  email: "contact@rookiezzsolutions.com",
+  email: "hr@rookiezzsolutions.com",
 };
 
 // REVIEW: the city lines are our wording; the city list comes from the old site.

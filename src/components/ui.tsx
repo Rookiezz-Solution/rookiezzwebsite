@@ -11,6 +11,9 @@ const variants: Record<Variant, string> = {
   ghost: "glass text-ink hover:border-hair-strong hover:bg-tint-strong",
 };
 
+/** Button look for links that aren't plain <Button>s, such as client-side ones. */
+export const buttonClass = (variant: Variant = "primary") => `${base} ${variants[variant]}`;
+
 export function Button({
   variant = "primary",
   className = "",
