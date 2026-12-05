@@ -6,7 +6,7 @@
 // Most answers are built from content that already lives in site.ts, pages.ts and products.ts,
 // so changing a page's text also changes what the assistant says.
 
-import { clinic } from "./products";
+import { products } from "./products";
 import { serviceList } from "./pages";
 import { about, contact, faq, process } from "./site";
 
@@ -66,7 +66,9 @@ const pageFaqAnswers: ChatAnswer[] = [
     s.faqs.map((f, i) => ({ id: `faq-${s.slug}-${i}`, keywords: [], text: f.a, links: [{ label: s.title, href: `/services/${s.slug}` }], q: f.q })),
   ),
   ...faq.map((f, i) => ({ id: `faq-home-${i}`, keywords: [], text: f.a, q: f.q })),
-  ...clinic.faq.map((f, i) => ({ id: `faq-clinic-${i}`, keywords: [], text: f.a, links: [{ label: "Clinic Management", href: "/products" }], q: f.q })),
+  ...products.flatMap((pr) =>
+    pr.faq.map((f, i) => ({ id: `faq-${pr.slug}-${i}`, keywords: [], text: f.a, links: [{ label: pr.name, href: `/products/${pr.slug}` }], q: f.q })),
+  ),
 ].map(({ q, ...a }) => ({ ...a, question: q }));
 
 const curated: ChatAnswer[] = [
@@ -106,26 +108,6 @@ const curated: ChatAnswer[] = [
     text: "We have two ready-to-use products of our own. Clinic Management runs appointments, case sheets, prescriptions, GST bills and WhatsApp reminders for clinics. Retail ERP handles stock, billing and POS, purchases, customers and GST reports for shops.",
     links: [{ label: "See our products", href: "/products" }],
     next: ["Tell me about Clinic Management", "Tell me about Retail ERP"],
-  },
-  {
-    id: "clinic",
-    keywords: ["clinic", "hospital", "doctor", "doctors", "patient", "patients", "prescription", "appointment", "appointments", "case sheet", "dental", "clinic management", "cms"],
-    text: `${clinic.title} ${clinic.sub} It covers ${clinic.highlights.join("; ").toLowerCase()}. It runs in the browser, so there's nothing to install.`,
-    links: [
-      { label: "Clinic Management", href: "/products" },
-      { label: "Sign up", href: clinic.signUp, external: true },
-    ],
-    next: ["How much does it cost?", "Can more than one doctor use it?"],
-  },
-  {
-    id: "retail-erp",
-    keywords: ["retail", "retail erp", "shop", "store software", "pos", "point of sale", "stock", "barcode", "invoice", "saree", "textile", "boutique", "billing software"],
-    text: "Retail ERP runs a shop from one screen: items, stock, batches and barcodes; quick bills and POS; purchases from vendors; customer offers; and reports on profit, stock value and GST. It also connects to Shopify. You can try the live demo right now.",
-    links: [
-      { label: "Open the live demo", href: "https://erp-for-retail-business.netlify.app/", external: true },
-      { label: "See our products", href: "/products" },
-    ],
-    next: ["How much does Retail ERP cost?", "Talk to a person"],
   },
   {
     id: "contact",
@@ -206,23 +188,44 @@ const curated: ChatAnswer[] = [
   },
 ];
 
+const productKeywords: Record<string, string[]> = {
+  "clinic-management": ["clinic", "hospital", "doctor", "doctors", "patient", "patients", "prescription", "appointment", "appointments", "case sheet", "dental", "clinic management", "cms"],
+  "retail-erp": ["retail", "retail erp", "shop", "store software", "pos", "point of sale", "stock", "barcode", "invoice", "saree", "textile", "boutique", "billing software"],
+};
+
+const productAnswers: ChatAnswer[] = products.map((pr) => ({
+  id: pr.slug,
+  keywords: productKeywords[pr.slug] ?? [pr.name.toLowerCase()],
+  text: `${pr.name}: ${pr.title} ${pr.sub} It covers ${pr.highlights.join("; ").toLowerCase()}.`,
+  links: [
+    { label: pr.name, href: `/products/${pr.slug}` },
+    { label: pr.primary.label, href: pr.primary.href, external: pr.primary.href.startsWith("http") },
+  ],
+  next: [`How much does ${pr.name} cost?`, "Talk to a person"],
+}));
+
 export type BankEntry = ChatAnswer & { question?: string };
 
-export const answerBank: BankEntry[] = [...curated, ...serviceAnswers, ...pageFaqAnswers];
+export const answerBank: BankEntry[] = [...curated, ...productAnswers, ...serviceAnswers, ...pageFaqAnswers];
 
 // Chip labels that map straight to an answer, so tapping a chip never misses.
 export const chipTargets: Record<string, string> = {
   "What services do you offer?": "services",
   "How much does a website cost?": "pricing",
-  "How much does Retail ERP cost?": "pricing",
   "Tell me about your products": "products",
-  "Tell me about Clinic Management": "clinic",
+  "Tell me about Clinic Management": "clinic-management",
   "Tell me about Retail ERP": "retail-erp",
   "Talk to a person": "contact",
   "How long does a project take?": "timeline",
   "How do you work?": "process",
   "Do you support us after launch?": "support",
 };
+
+// "How much does <product> cost?" goes to that product's own pricing answer.
+for (const pr of products) {
+  const i = pr.faq.findIndex((f) => /cost|price/i.test(f.q));
+  chipTargets[`How much does ${pr.name} cost?`] = i >= 0 ? `faq-${pr.slug}-${i}` : "pricing";
+}
 
 export const fallbackLinks: ChatLink[] = [
   { label: "Chat on WhatsApp", href: whatsappLink(), external: true },
