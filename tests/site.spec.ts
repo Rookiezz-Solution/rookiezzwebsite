@@ -92,3 +92,25 @@ test("product pages link to the apps", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/login");
   await expect(page.getByRole("link", { name: "Create a clinic account" })).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/signup");
 });
+
+test("careers application posts to the HR inbox with the CV attached", async ({ page }) => {
+  let posted: { url: string; body: string } | null = null;
+  await page.route("https://formsubmit.co/**", async (r) => {
+    posted = { url: r.request().url(), body: (r.request().postDataBuffer() ?? Buffer.from("")).toString("latin1") };
+    await r.fulfill({ status: 302, headers: { location: "http://localhost:3000/careers/thanks/" } });
+  });
+  await page.goto("/careers");
+  await page.getByRole("link", { name: "Apply now" }).first().click();
+  await expect(page.getByLabel(/Role you/)).toHaveValue("Full-stack developer");
+  await page.getByLabel("Full name").fill("Test Person");
+  await page.getByLabel("Email").fill("test@example.com");
+  await page.getByLabel("Phone or WhatsApp").fill("9999999999");
+  await page
+    .locator("#apply input[type=file]")
+    .setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4") });
+  await page.getByLabel(/Tell us a little/).fill("Testing the form");
+  await page.getByRole("button", { name: "Send application" }).click();
+  await page.waitForURL("**/careers/thanks/");
+  expect(posted!.url).toBe("https://formsubmit.co/hr@rookiezzsolutions.com");
+  expect(posted!.body).toContain('filename="cv.pdf"');
+});
