@@ -4,6 +4,8 @@ const pages = [
   { path: "/", h1: "Build the software" },
   { path: "/services", h1: "Everything your business needs" },
   { path: "/products", h1: "Software we built" },
+  { path: "/products/clinic-management", h1: "Your clinic, patients" },
+  { path: "/products/retail-erp", h1: "Your shop's stock" },
   { path: "/work", h1: "Built with passion" },
   { path: "/about", h1: "From college freelancers" },
   { path: "/contact", h1: "Let's build something incredible" },
@@ -83,8 +85,10 @@ test("phone menu opens and closes", async ({ page, isMobile }) => {
   await expect(page.locator("#mobile-menu")).toBeHidden();
 });
 
-test("products page links to the clinic app", async ({ page }) => {
-  await page.goto("/products");
+test("product pages link to the apps", async ({ page }) => {
+  await page.goto("/products/retail-erp");
+  await expect(page.getByRole("link", { name: "Try the live demo" })).toHaveAttribute("href", "https://erp-for-retail-business.netlify.app/");
+  await page.goto("/products/clinic-management");
   await expect(page.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/login");
   await expect(page.getByRole("link", { name: "Create a clinic account" })).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/signup");
 });
