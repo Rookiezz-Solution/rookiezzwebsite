@@ -1,0 +1,387 @@
+/* FAQ chat assistant: floating launcher + panel, bottom right. Uses the site's theme tokens, so it follows light and dark. */
+.fc-root {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60; /* above the site header, so the open panel is never covered */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.fc-root > * {
+  pointer-events: auto;
+}
+
+/* Launcher */
+.fc-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #12081a;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 10px 36px -8px rgb(168 112 184 / 0.9);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s var(--ease-out-soft),
+    padding 0.3s var(--ease-out-soft);
+  cursor: pointer;
+}
+.fc-launcher:hover {
+  background: #bb88cc;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 12px 44px -6px rgb(168 112 184 / 1);
+}
+.fc-launcher:active {
+  transform: scale(0.96);
+}
+.fc-launcher:focus-visible {
+  outline: 2px solid var(--color-brand-soft);
+  outline-offset: 3px;
+}
+.fc-launcher-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease-out-soft);
+}
+.fc-i-close {
+  position: absolute;
+  left: 16px;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+}
+.fc-launcher[data-open="true"] {
+  padding: 0 16px;
+}
+.fc-launcher[data-open="true"] .fc-i-chat {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.fc-launcher[data-open="true"] .fc-i-close {
+  opacity: 1;
+  transform: none;
+}
+.fc-launcher[data-open="true"] .fc-launcher-label {
+  display: none;
+}
+
+/* Panel */
+.fc-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(392px, calc(100vw - 32px));
+  height: min(600px, calc(100dvh - 120px));
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--color-card); /* solid, so page text never shows through */
+  border: 1px solid var(--color-hair-strong);
+  box-shadow: inset 0 1px 0 var(--color-tint-strong), 0 30px 80px -24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(168 112 184 / 0.08);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.22s var(--ease-out-soft),
+    transform 0.32s var(--ease-out-soft),
+    visibility 0s linear 0.32s;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  visibility: hidden;
+}
+.fc-panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 0.22s var(--ease-out-soft),
+    transform 0.32s var(--ease-out-soft),
+    visibility 0s;
+}
+
+.fc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 14px 14px 16px;
+  border-bottom: 1px solid var(--color-hair);
+}
+.fc-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 12px;
+  color: #12081a;
+  background: linear-gradient(140deg, var(--color-brand), #8a52a0);
+  box-shadow: 0 6px 18px -6px rgb(168 112 184 / 0.8);
+}
+.fc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgb(74 222 128 / 0.18);
+}
+.fc-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.fc-icon-btn:hover {
+  background: var(--color-tint-strong);
+  color: var(--color-ink);
+}
+
+.fc-log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+.fc-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 88%;
+  animation: fc-in 0.32s var(--ease-out-soft) both;
+}
+.fc-bot {
+  align-self: flex-start;
+}
+.fc-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.fc-bubble {
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.fc-bot .fc-bubble {
+  background: var(--color-tint-strong);
+  border: 1px solid var(--color-hair);
+  color: var(--color-ink);
+  border-bottom-left-radius: 6px;
+}
+.fc-user .fc-bubble {
+  background: var(--color-brand);
+  color: #12081a;
+  border-bottom-right-radius: 6px;
+}
+
+.fc-links,
+.fc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-brand-soft);
+  border: 1px solid rgb(168 112 184 / 0.4);
+  background: rgb(168 112 184 / 0.08);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.fc-link:hover {
+  background: rgb(168 112 184 / 0.16);
+  border-color: rgb(168 112 184 / 0.6);
+}
+.fc-link::after {
+  content: "→";
+  font-size: 12px;
+}
+.fc-link-wa {
+  color: #12081a;
+  background: var(--color-brand);
+  border-color: transparent;
+}
+.fc-link-wa:hover {
+  background: #bb88cc;
+}
+.fc-chips {
+  margin-top: 2px;
+}
+.fc-chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--color-ink);
+  border: 1px solid var(--color-hair-strong);
+  background: var(--color-tint);
+  text-align: left;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.15s var(--ease-out-soft);
+}
+.fc-chip:hover {
+  border-color: var(--color-brand);
+  background: rgb(168 112 184 / 0.1);
+}
+.fc-chip:active {
+  transform: scale(0.97);
+}
+
+.fc-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 14px 16px;
+}
+.fc-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  animation: fc-dot 1.1s ease-in-out infinite;
+}
+.fc-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.fc-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.fc-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 6px;
+  border-top: 1px solid var(--color-hair);
+}
+.fc-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hair-strong);
+  background: var(--color-tint);
+  color: var(--color-ink);
+  font-size: 16px; /* 16px stops iPhones zooming in on focus */
+  outline: none;
+  transition: border-color 0.15s;
+}
+.fc-input:focus-visible {
+  outline: none;
+}
+.fc-input::placeholder {
+  color: var(--color-muted);
+}
+.fc-input:focus {
+  border-color: var(--color-brand);
+}
+.fc-send {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #12081a;
+  transition:
+    opacity 0.15s,
+    transform 0.15s var(--ease-out-soft);
+}
+.fc-send:disabled {
+  opacity: 0.4;
+}
+.fc-send:not(:disabled):active {
+  transform: scale(0.94);
+}
+.fc-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px 12px;
+  font-size: 12.5px;
+  color: var(--color-muted);
+  transition: color 0.15s;
+}
+.fc-wa:hover {
+  color: var(--color-brand-soft);
+}
+
+@keyframes fc-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes fc-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Phones: the panel becomes a sheet that fills the width. */
+@media (max-width: 520px) {
+  .fc-root {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .fc-panel {
+    width: 100%;
+    height: min(680px, calc(100dvh - 90px));
+  }
+  .fc-launcher {
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-panel,
+  .fc-panel[data-open="true"] {
+    transform: none;
+  }
+  .fc-msg {
+    animation: none;
+  }
+  .fc-typing span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
