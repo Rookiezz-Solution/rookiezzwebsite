@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { hero } from "@/content/site";
+import { googleReviews, hero } from "@/content/site";
 import { Pawn3D } from "./pawn-3d";
 import { Button, Eyebrow } from "./ui";
 import "./hero.css";
@@ -141,7 +141,7 @@ export function Hero() {
                   />
                 ))}
               </svg>
-              <b>4.9</b>
+              <b>{googleReviews.rating.toFixed(1)}</b>
               <span>Google rating</span>
             </div>
           </div>

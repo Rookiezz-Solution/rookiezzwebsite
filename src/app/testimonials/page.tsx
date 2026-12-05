@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { GoogleReviews, PageHeader } from "@/components/blocks";
+import { PageHeader } from "@/components/blocks";
+import { GoogleReviews } from "@/components/google-reviews";
 import { ContactCta, Testimonials } from "@/components/sections";
 
 export const metadata: Metadata = {

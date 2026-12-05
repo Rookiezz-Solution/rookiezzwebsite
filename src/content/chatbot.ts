@@ -8,7 +8,7 @@
 
 import { products } from "./products";
 import { serviceList } from "./pages";
-import { about, contact, faq, process, stats } from "./site";
+import { about, contact, faq, googleReviews, process, stats } from "./site";
 
 export type ChatLink = { label: string; href: string; external?: boolean };
 
@@ -169,8 +169,11 @@ const curated: ChatAnswer[] = [
   {
     id: "reviews",
     keywords: ["reviews", "review", "testimonials", "rating", "trust", "reliable", "feedback"],
-    text: "We're rated 4.9 on Google, and our clients include the Indian Navy's NWWA, K2V Seafood, Uolo and Kutty Nadar Jewellery. You can read what they say in their own words.",
-    links: [{ label: "Testimonials", href: "/testimonials" }],
+    text: `We're rated ${googleReviews.rating.toFixed(1)} from ${googleReviews.count} reviews on Google, and our clients include the Indian Navy's NWWA, K2V Seafood, Uolo and Kutty Nadar Jewellery. You can read what they say in their own words, or leave a review of your own.`,
+    links: [
+      { label: "Read our reviews", href: "/testimonials#google-reviews" },
+      { label: "Write a Google review", href: googleReviews.writeUrl, external: true },
+    ],
   },
   {
     id: "about",

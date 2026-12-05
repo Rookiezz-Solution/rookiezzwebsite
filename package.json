@@ -8,7 +8,8 @@
     "postbuild": "node scripts/build-chat-index.mjs",
     "start": "serve out -l 3000",
     "lint": "eslint",
-    "test": "playwright test"
+    "test": "playwright test",
+    "reviews:update": "node scripts/update-google-reviews.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

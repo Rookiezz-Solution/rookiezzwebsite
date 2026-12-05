@@ -1,3 +1,4 @@
+import googleReviewData from "./google-reviews.json";
 // All copy for the site lives here, so text can be changed without touching layout code.
 // Source: the old WordPress site (see /mnt/project-files/site-content/content-from-old-site.md).
 
@@ -353,15 +354,14 @@ export const apps = [
   { name: "Uolo Delivery", url: "https://play.google.com/store/apps/details?id=com.uolo.user", body: "Hyper-local delivery of essentials from nearby stores." },
 ];
 
+// Real reviews from the Google Maps listing, baked in at build time.
+// Refresh them with `APIFY_TOKEN=... npm run reviews:update` (see scripts/update-google-reviews.mjs).
 export const googleReviews = {
-  rating: "4.9",
-  count: 15,
-  items: [
-    { name: "Hari Prasad Ketha", role: "Director, Slimora Wellness", text: "Extremely happy with the website development done by Rookiezz Solutions. Their team delivered excellent service with great professionalism and attention to detail." },
-    { name: "Nithish", role: "Google review", text: "Their team delivered a fast, responsive, and SEO-friendly website that helped boost our online presence. The digital marketing strategies brought in more leads and improved customer engagement." },
-    { name: "Kannan Casuba", role: "Vismika Tech", text: "A great partner for Vismika Tech. The website is clean and modern, the logos capture our brand perfectly, and the stationery designs are excellent." },
-    { name: "Varsha", role: "Google review", text: "Content ideas and creatives were perfect in time and quality. Reels were catchy, captions engaging. Most importantly, audience response improved a lot!" },
-  ],
+  ...googleReviewData,
+  // Opens the listing's full review list on Google.
+  readUrl: `https://search.google.com/local/reviews?placeid=${googleReviewData.placeId}`,
+  // Opens Google's "rate and review" box for the listing.
+  writeUrl: `https://search.google.com/local/writereview?placeid=${googleReviewData.placeId}`,
 };
 
 export const faq = [
