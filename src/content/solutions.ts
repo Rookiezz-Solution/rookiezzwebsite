@@ -117,14 +117,14 @@ export const roofCompare = {
 /** Which real client sites to show on each service page. */
 export const serviceWork: Record<string, string[]> = {
   "ai-solutions": ["Victory Logistics", "Magizhan Auto Tech", "Dr Karthika ENT Clinic"],
-  "website-development": ["Yathills", "Stain Dairy Touch", "Arputham Sarees", "Gravity Fitness UAE"],
-  "web-app-development": ["Victory Logistics", "Magizhan Auto Tech", "Vantage Properties 101"],
+  "website-development": ["Yathills", "Stain Dairy Touch", "Raji Fancy", "Gravity Fitness UAE"],
+  "web-app-development": ["Victory Logistics", "Magizhan Auto Tech", "Greysquare International"],
   "mobile-app-development": [],
   "custom-software": ["Magizhan Auto Tech", "Victory Logistics", "Frexims India"],
-  branding: ["D6 Designs", "Stain Dairy Touch", "Sheelz Stylzz"],
+  branding: ["D6 Designs", "Stain Dairy Touch", "Raji Fancy"],
   seo: ["RN Fuel", "RK Constructions", "Dr Karthika ENT Clinic"],
   "google-meta-ads": ["Yathills", "Gravity Fitness UAE", "Raji Fancy"],
-  "video-production": ["Stain Dairy Touch", "Gravity Fitness UAE", "Phoenix Furniture"],
+  "video-production": ["Stain Dairy Touch", "Gravity Fitness UAE", "RN Fuel"],
 };
 
 /** A hero image for each case study, where we have a real one. */
