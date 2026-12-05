@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Urbanist } from "next/font/google";
 import { Atmosphere } from "@/components/atmosphere";
+import { FaqChat } from "@/components/faq-chat";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
 import { SiteHeader } from "@/components/site-header";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <FaqChat />
       </body>
     </html>
   );
