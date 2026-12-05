@@ -18,7 +18,7 @@ export default function Page() {
       <PageHeader
         label="Websites gallery"
         title="50+ sites launched. Here are some favourites."
-        intro="From diesel delivery to heritage sarees. Every one designed, built and launched by our team, and every one still live."
+        intro="From diesel delivery to ENT clinics. Every one designed, built and launched by our team, and every one still live."
       />
       <section aria-label="Websites" className={`${section} pt-0`}>
         <ul className={`${container} grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
