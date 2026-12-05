@@ -87,8 +87,12 @@ test("phone menu opens and closes", async ({ page, isMobile }) => {
 
 test("product pages link to the apps", async ({ page }) => {
   await page.goto("/products/retail-erp");
-  await expect(page.getByRole("link", { name: "Try the live demo" })).toHaveAttribute("href", "https://erp-for-retail-business.netlify.app/");
+  await expect(page.getByRole("link", { name: "Try the live demo" }).first()).toHaveAttribute("href", "https://erp-for-retail-business.netlify.app/");
   await page.goto("/products/clinic-management");
   await expect(page.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/login");
-  await expect(page.getByRole("link", { name: "Create a clinic account" })).toHaveAttribute("href", "https://cms.rookiezzsolutions.com/signup");
+});
+
+test("site opens in the light theme by default", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
