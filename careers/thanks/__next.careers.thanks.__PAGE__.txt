@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3qfy96eoyh-ek.js"
+4:"/_next/static/chunks/2_xz-z7_h0ri0.js"
+5:"/_next/static/chunks/2ma8-4-h_gfrc.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+e:I[97367,["$3","$4","$5"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4","$5"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4","$5"],"$14"]
+16:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"py-[clamp(56px,6.5vw,96px)] pt-[clamp(108px,11vw,148px)]","children":["$","div",null,{"className":"mx-auto max-w-[1280px] px-6","children":["$","div",null,{"role":"status","className":"glass max-w-2xl rounded-3xl border border-brand/50 p-10","children":[["$","p",null,{"className":"font-display text-4xl font-semibold tracking-[-0.03em]","children":"Thanks, your application is in."}],["$","p",null,{"className":"mt-4 leading-relaxed text-muted","children":"Our HR team has your details and CV. We read every application and reply within a week, usually by email or WhatsApp."}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":[["$","a",null,{"className":"inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full px-6 text-[15px] font-medium leading-none transition-[background-color,box-shadow,border-color,transform] duration-200 ease-out-soft active:scale-[0.97] motion-reduce:active:scale-100 bg-brand text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] hover:bg-[#bb88cc] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22),0_10px_44px_-6px_rgb(168_112_184/1)] ","href":"/work/","children":"See our work"}],["$","a",null,{"className":"inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full px-6 text-[15px] font-medium leading-none transition-[background-color,box-shadow,border-color,transform] duration-200 ease-out-soft active:scale-[0.97] motion-reduce:active:scale-100 glass text-ink hover:border-hair-strong hover:bg-tint-strong ","href":"/","children":"Back to home"}]]}]]}]}]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$a"}}]]
+b:[["children",{"s":"thanks","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$9","s":"$a"},"c":"$Qd"}]]
+1:[["children",{"s":"careers","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f3fa","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#07060f","media":"(prefers-color-scheme: dark)"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Application received | Rookiezz Solutions"}],["$","meta","1",{"name":"description","content":"Thanks for applying to Rookiezz Solutions."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","meta","3",{"property":"og:title","content":"Rookiezz Solutions: Ignite the Growth"}],["$","meta","4",{"property":"og:description","content":"Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai."}],["$","meta","5",{"property":"og:site_name","content":"Rookiezz Solutions"}],["$","meta","6",{"property":"og:locale","content":"en_IN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"Rookiezz Solutions: Ignite the Growth"}],["$","meta","10",{"name":"twitter:description","content":"Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai."}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.42e8n085ecwoq.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.png?icon.3oey84pmx4k-3.png","sizes":"512x512","type":"image/png"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1kt536-bx-a9w.png","sizes":"180x180","type":"image/png"}],["$","$L16","14",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$a"}},"a":"$@18","u":"$@19","b":"86hEWGjZGQTus6gHCeG3b"}
+10:null
+19:true
+a:300
+a:C
+18:0
+c:"$undefined"
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"
