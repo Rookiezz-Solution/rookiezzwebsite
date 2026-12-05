@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader, container, section } from "@/components/blocks";
-import { Button, SectionHeading } from "@/components/ui";
+import { ApplyButton, CareersForm } from "@/components/careers-form";
+import { SectionHeading, buttonClass } from "@/components/ui";
 import { careers } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -9,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const mail = (role: string) => `mailto:${careers.email}?subject=${encodeURIComponent(`Application: ${role}`)}`;
   return (
     <>
       <PageHeader label="Careers" title="Build things people actually use." intro={careers.intro} />
@@ -34,19 +34,28 @@ export default function Page() {
                   <p className="mt-1 text-sm text-brand-soft">{r.type}</p>
                   <p className="mt-3 max-w-xl leading-relaxed text-muted">{r.body}</p>
                 </div>
-                <Button href={mail(r.title)} variant="ghost" className="shrink-0">
-                  Apply by email
-                </Button>
+                <ApplyButton role={r.title} className={`${buttonClass("ghost")} shrink-0`} />
               </li>
             ))}
           </ul>
           <p className="mt-10 text-muted">
-            Don&rsquo;t see your role? Send your CV and work samples to{" "}
-            <a className="text-brand-soft underline underline-offset-4" href={`mailto:${careers.email}`}>
-              {careers.email}
-            </a>
-            .
+            Don&rsquo;t see your role? Apply anyway and pick &ldquo;Other / open application&rdquo; below.
           </p>
+        </div>
+      </section>
+      <section aria-labelledby="apply-title" className={`${section} pt-0`}>
+        <div className={container}>
+          <div className="max-w-3xl">
+            <SectionHeading
+              id="apply-title"
+              label="Apply"
+              title="Send us your application."
+              intro="Fill this in and attach your CV. It goes straight to our HR team, and we reply to every applicant within a week."
+            />
+            <div className="mt-12">
+              <CareersForm />
+            </div>
+          </div>
         </div>
       </section>
     </>
