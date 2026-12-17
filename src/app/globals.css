@@ -19,9 +19,15 @@
   --color-card: #130f20;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-urbanist), var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Clay-style restyle (2026-12-17): crisp, nearly square corners on cards and media. Pills stay round. */
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
 }
 
 /* Light theme. The choice is set on <html data-theme> by a tiny script before paint (see layout.tsx). */
@@ -141,14 +147,10 @@ body {
 
 /* Glass panels and the spotlight live in the components layer so Tailwind utilities (position etc.) can override them. */
 @layer components {
+/* Clay-style: panels are flat, solid and quiet. No gradient sheen, no drop shadow, one hairline. */
 .glass {
   border: 1px solid var(--color-hair);
-  background:
-    linear-gradient(180deg, var(--glass-hi), var(--glass-lo)),
-    var(--glass-bg);
-  box-shadow:
-    inset 0 1px 0 var(--color-tint-strong),
-    var(--glass-shadow);
+  background: var(--color-card);
 }
 /* Speed: a frosted blur behind every panel had to be redrawn on each scroll frame (the light beams
    behind it are fixed), which made scrolling stutter. Panels are now a touch more solid instead,
@@ -177,51 +179,121 @@ body {
   opacity: 1;
 }
 
+/* Underlined text link with an arrow, the main "secondary action" on the Clay-style pages. */
+.ulink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.ulink > span:first-child {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--ease-out-soft);
+}
+.ulink:hover > span:first-child {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+.ulink > svg {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 0.25s var(--ease-out-soft);
+}
+.ulink:hover > svg {
+  transform: translateX(4px);
+}
 }
 
-/* Site-wide atmosphere: a soft diagonal light beam and faint code glyphs. */
-.atmo {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
+/* Headlines rise in word by word (data-words, see split-title.tsx). */
+.reveal-armed [data-words] .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
 }
-.atmo-beam {
-  position: absolute;
-  left: -20%;
-  top: -30%;
-  width: 90%;
-  height: 120%;
-  background: linear-gradient(115deg, transparent 38%, var(--beam) 50%, transparent 62%);
-  filter: blur(30px);
-  transform: rotate(-8deg);
+.reveal-armed [data-words].is-in .w {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 55ms);
 }
-.atmo-beam.b2 {
-  left: 40%;
-  top: -50%;
-  width: 70%;
-  opacity: 0.6;
-  transform: rotate(14deg);
-}
-.atmo-glyphs {
-  position: absolute;
-  inset: 0;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 11px;
-  line-height: 20px;
-  letter-spacing: 0.55em;
-  color: var(--glyph);
-  white-space: pre;
-  word-break: break-all;
-  overflow: hidden;
-  mask-image: radial-gradient(70% 60% at 85% 20%, #000, transparent 70%), radial-gradient(50% 50% at 5% 60%, #000, transparent 70%);
-  mask-composite: add;
-}
-@media (max-width: 760px) {
-  .atmo-glyphs {
-    opacity: 0.6;
+@media (prefers-reduced-motion: reduce) {
+  .reveal-armed [data-words] .w {
+    transform: none;
   }
+  .reveal-armed [data-words].is-in .w {
+    transition: opacity 0.4s linear;
+    transition-delay: 0ms;
+  }
+}
+
+/* Work cards: the picture zooms a touch and a "View case study" label follows the cursor. */
+.work-card .work-media img,
+.work-card .work-media .work-fill {
+  transition: transform 0.9s var(--ease-out-soft);
+}
+.work-card:hover .work-media img,
+.work-card:hover .work-media .work-fill {
+  transform: scale(1.04);
+}
+.work-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #12081a;
+  background: var(--color-brand-soft);
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 0.2s,
+    scale 0.25s var(--ease-out-soft);
+}
+:root[data-theme="light"] .work-cursor {
+  color: #fff;
+  background: #1b1430;
+}
+.work-card:hover .work-cursor {
+  opacity: 1;
+  scale: 1;
+}
+.work-tags {
+  opacity: 0.0001;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s var(--ease-out-soft);
+}
+.work-card:hover .work-tags,
+.work-card:focus-visible .work-tags {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .work-tags {
+    opacity: 1;
+    transform: none;
+  }
+  .work-cursor {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-card:hover .work-media img,
+  .work-card:hover .work-media .work-fill {
+    transform: none;
+  }
+}
+@layer components {
+
 }
 
 /* 3D pawn still frame (see pawn-3d.tsx). Sized by height, like the live camera, so the swap is seamless. */

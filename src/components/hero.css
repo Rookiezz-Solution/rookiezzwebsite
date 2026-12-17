@@ -1,267 +1,68 @@
-/* Home hero, "glass control room". Global classes with an hx- prefix (CSS Modules break under the Tailwind turbopack rule). */
-
+/* Home hero, Clay-style (2026-12-17). Plain global classes: CSS Modules clash with the Tailwind turbopack rule. */
 .hx-hero {
-  position: relative;
-  padding: clamp(116px, 11vw, 148px) 16px 0;
-  overflow: hidden;
+  padding-top: clamp(124px, 13vw, 184px);
+  padding-bottom: clamp(40px, 5vw, 72px);
 }
-.hx-hero::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 1200px;
-  height: 760px;
-  translate: -50% 0;
-  background: radial-gradient(45% 50% at 50% 30%, rgb(168 112 184 / 0.2), transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.hx-copy {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  max-width: 980px;
+.hx-wrap {
+  max-width: 1280px;
   margin: 0 auto;
+  padding: 0 24px;
+}
+.hx-eyebrow {
+  font-size: 15px;
+  color: var(--color-muted);
 }
 .hx-title {
-  margin: 24px 0 18px;
+  margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(42px, 5.8vw, 84px);
-  line-height: 1.02;
+  font-size: clamp(48px, 8.4vw, 128px);
+  line-height: 0.98;
   letter-spacing: -0.035em;
-  background: linear-gradient(180deg, var(--title-from) 30%, var(--title-to) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .hx-line {
   display: block;
-  padding-bottom: 0.04em;
+}
+.hx-row {
+  margin-top: clamp(40px, 5vw, 72px);
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .hx-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 48px;
+  }
+}
+.hx-copy {
+  padding-bottom: 8px;
 }
 .hx-sub {
-  max-width: 34em;
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.6;
-  color: var(--color-muted);
+  max-width: 30ch;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
   text-wrap: pretty;
 }
 .hx-cta {
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-/* The room of cards */
-.hx-room {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr minmax(360px, 1.1fr) 1fr;
-  gap: 18px;
-  align-items: start;
-  max-width: 1320px;
-  margin: clamp(44px, 4.5vw, 64px) auto 0;
-  padding-bottom: 72px;
-}
-.hx-room::after {
-  content: "";
-  position: absolute;
-  inset: auto -16px 0;
-  height: 160px;
-  background: linear-gradient(transparent, var(--color-bg));
-  pointer-events: none;
-}
-.hx-col {
-  display: grid;
-  gap: 18px;
-}
-.hx-left {
-  padding-top: 24px;
-}
-.hx-right {
-  padding-top: 56px;
-}
-.hx-row {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-}
-.hx-card {
-  border-radius: 22px;
-  padding: 18px;
-  font-size: 12px;
-  color: var(--color-muted);
-  will-change: translate;
-}
-.hx-card h3 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  margin-bottom: 14px;
-}
-
-.hx-score {
-  width: 92px;
-  flex: none;
-}
-.hx-score b {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--color-ink);
-}
-.hx-stack {
-  display: grid;
-  gap: 4px;
-  margin-top: 12px;
-}
-.hx-stack i {
-  height: 5px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--color-brand), var(--color-brand-soft));
-  opacity: 0.85;
-}
-.hx-flow {
-  flex: 1;
-}
-.hx-flow-grid {
-  display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px 28px;
 }
-.hx-flow ul {
-  flex: 1;
-  display: grid;
-  gap: 8px;
-  padding: 0;
-  list-style: none;
+.hx-stage {
   position: relative;
-}
-.hx-flow li {
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--color-hair);
-  background: var(--color-tint);
-  text-align: center;
-}
-.hx-pill {
-  padding: 7px 12px;
-  border-radius: 8px;
-  background: var(--color-brand);
-  color: #12081a;
-  font-weight: 600;
-  box-shadow: 0 0 24px rgb(168 112 184 / 0.6);
-  white-space: nowrap;
-}
-.hx-pill.sm {
-  position: absolute;
-  right: 16px;
-  top: 14px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-}
-
-.hx-tile {
-  display: grid;
-  place-items: center;
-  width: 68px;
-  height: 68px;
-  flex: none;
-  border-radius: 20px;
-  color: #fff;
-  background: linear-gradient(145deg, #c99ae0, #7d48a0 60%, #4e2f5c);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    0 18px 40px -12px rgb(168 112 184 / 0.7);
-  will-change: translate;
-}
-.hx-tile svg {
-  width: 30px;
-  height: 30px;
-}
-.hx-t1 {
-  margin-left: 12px;
-}
-
-.hx-track {
-  flex: 1;
-}
-.hx-bar {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  padding: 7px 10px 10px;
-  margin-top: 6px;
-  border-radius: 8px;
-  background: var(--color-tint);
-  border: 1px solid var(--color-hair);
-}
-.hx-bar i {
-  position: absolute;
-  left: 10px;
-  bottom: 4px;
-  max-width: calc(100% - 20px);
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-brand-soft);
-}
-.hx-dial {
-  position: relative;
-  width: 132px;
-  height: 132px;
-  flex: none;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  padding: 0;
-}
-.hx-dial svg {
-  position: absolute;
-  inset: 12px;
-}
-.hx-dial b {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 34px;
-  color: var(--color-ink);
-  line-height: 1;
-}
-.hx-dial span {
-  font-size: 10px;
-  margin-top: 4px;
-}
-
-.hx-centre {
-  position: relative;
-  height: clamp(420px, 36vw, 520px);
-  padding: 0;
+  height: clamp(340px, 38vw, 540px);
+  border-radius: var(--radius-3xl);
   overflow: hidden;
-  background:
-    radial-gradient(90% 60% at 50% 110%, rgb(168 112 184 / 0.55), transparent 70%),
-    linear-gradient(180deg, var(--glass-hi), var(--glass-lo)),
-    var(--glass-bg);
-  border-color: rgb(201 154 224 / 0.22);
-  box-shadow:
-    inset 0 1px 0 var(--color-tint-strong),
-    0 40px 120px -30px rgb(168 112 184 / 0.55);
+  background: radial-gradient(60% 55% at 50% 100%, rgb(168 112 184 / 0.32), transparent 72%), var(--color-card);
+  border: 1px solid var(--color-hair);
 }
-.hx-centre h3 {
-  position: absolute;
-  top: 22px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: 19px;
-  z-index: 1;
-  pointer-events: none;
+:root[data-theme="light"] .hx-stage {
+  background: radial-gradient(60% 55% at 50% 100%, rgb(168 112 184 / 0.22), transparent 72%), #efe8f6;
 }
 .hx-pawn {
   position: absolute;
@@ -269,119 +70,9 @@
 }
 .hx-drag {
   position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  text-align: center;
+  right: 18px;
+  bottom: 14px;
   font-size: 12px;
   color: var(--color-muted);
   pointer-events: none;
-}
-
-.hx-chart {
-  position: relative;
-  flex: 1;
-  height: 132px;
-  padding: 0;
-  overflow: hidden;
-}
-.hx-chart svg {
-  position: absolute;
-  inset: 44px 0 0;
-  width: 100%;
-  height: calc(100% - 44px);
-}
-.hx-secure {
-  text-align: center;
-}
-.hx-shield {
-  width: 72px;
-  margin: 4px auto 2px;
-  filter: drop-shadow(0 10px 24px rgb(168 112 184 / 0.45));
-}
-.hx-t3 {
-  margin-top: 12px;
-}
-.hx-feed {
-  flex: 1;
-  display: grid;
-  gap: 8px;
-}
-.hx-feed div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--color-tint);
-  border: 1px solid var(--color-hair);
-}
-.hx-feed i {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  flex: none;
-  background: linear-gradient(135deg, var(--color-brand-soft), var(--color-brand-deep));
-}
-.hx-feed span {
-  color: var(--color-ink);
-  font-size: 12px;
-}
-.hx-feed small {
-  display: block;
-  color: var(--color-muted);
-  font-size: 10px;
-}
-
-/* Entrance: content is visible by default; JS opts in with .hx-armed, then .hx-ready plays it once. */
-.hx-armed [data-in] {
-  opacity: 0;
-  transform: translateY(22px);
-}
-.hx-armed.hx-ready [data-in] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.9s var(--ease-out-soft),
-    transform 0.9s var(--ease-out-soft);
-  transition-delay: var(--d, 0ms);
-}
-
-@media (max-width: 1100px) {
-  .hx-room {
-    grid-template-columns: 1fr 1fr;
-  }
-  .hx-centre {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-  .hx-left,
-  .hx-right {
-    padding-top: 0;
-  }
-}
-@media (max-width: 640px) {
-  .hx-room {
-    grid-template-columns: 1fr;
-    margin-top: 44px;
-  }
-  .hx-centre {
-    height: 360px;
-  }
-  /* Phones: the pawn and one supporting card are enough; the rest pushed the content a screen down. */
-  .hx-left .hx-row:last-child,
-  .hx-right,
-  .hx-t1,
-  .hx-score {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hx-armed [data-in] {
-    transform: none;
-  }
-  .hx-armed.hx-ready [data-in] {
-    transition: opacity 0.4s linear;
-  }
 }
