@@ -27,7 +27,7 @@ export function RevealRoot() {
       { rootMargin: "0px 0px 10% 0px", threshold: 0 },
     );
     const scan = () =>
-      document.querySelectorAll("[data-reveal]:not(.is-in), [data-words]:not(.is-in)").forEach((el) => io.observe(el));
+      document.querySelectorAll("[data-reveal]:not(.is-in), [data-words]:not(.is-in), [data-img]:not(.is-in), [data-letters]:not(.is-in)").forEach((el) => io.observe(el));
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });

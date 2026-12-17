@@ -1,6 +1,6 @@
 import { serviceList } from "@/content/pages";
-import { clientNames, contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
-import { Arrow, Button, SectionHeading, SplitWords, TextLink } from "./ui";
+import { clients, contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
+import { Arrow, Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const container = "mx-auto max-w-[1280px] px-6";
@@ -14,14 +14,23 @@ export function ClientStrip() {
           Trusted by teams at
         </p>
         <ul className="mt-8 grid grid-cols-2 border-l border-t border-hair sm:grid-cols-4">
-          {clientNames.map((n, i) => (
+          {clients.map((c, i) => (
             <li
-              key={n}
+              key={c.name}
               data-reveal
               style={d(40 * i)}
-              className="grid min-h-28 place-items-center border-b border-r border-hair px-4 text-center font-display text-[clamp(16px,1.6vw,20px)] font-semibold tracking-[-0.01em] text-muted transition-colors duration-200 hover:text-ink sm:min-h-36"
+              className="client-cell grid min-h-28 place-items-center border-b border-r border-hair px-4 text-center font-display text-[clamp(16px,1.6vw,20px)] font-semibold tracking-[-0.01em] text-muted transition-colors duration-200 hover:text-ink sm:min-h-36"
             >
-              {n}
+              {c.logo ? (
+                <span
+                  role="img"
+                  aria-label={c.name}
+                  className="client-logo"
+                  style={{ "--logo": `url(${c.logo})`, width: `clamp(${Math.round((c.w ?? 100) * 0.75)}px, ${((c.w ?? 100) / 12).toFixed(1)}vw, ${c.w ?? 100}px)` } as React.CSSProperties}
+                />
+              ) : (
+                c.name
+              )}
             </li>
           ))}
         </ul>
@@ -199,7 +208,9 @@ export function SiteFooter() {
     <footer className="bg-[#0d0a15] text-[#f3f1f8] in-data-[theme=light]:bg-[#1b1430]">
       <div className={`${container} grid gap-14 pb-12 pt-[clamp(64px,8vw,120px)] lg:grid-cols-2`}>
         <div>
-          <p className="font-display text-[clamp(52px,7vw,104px)] font-medium leading-none tracking-[-0.035em]">Let&rsquo;s talk</p>
+          <p data-letters className="font-display text-[clamp(52px,7vw,104px)] font-medium leading-none tracking-[-0.035em]">
+            <SplitLetters text="Let’s talk" />
+          </p>
           <ul className="mt-8 space-y-2 text-[clamp(20px,2vw,28px)] tracking-[-0.01em]">
             <li>
               <a href={`mailto:${contact.emails[0]}`} className={bigLink}>
