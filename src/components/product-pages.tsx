@@ -293,14 +293,14 @@ export function ProductSections({ product: p }: { product: Product }) {
       <section aria-labelledby="product-faq-title" className={section}>
         <div className={`${container} grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.4fr]`}>
           <SectionHeading id="product-faq-title" label="FAQ" title="Questions we hear a lot." />
-          <div className="grid gap-3">
+          <div>
             {p.faq.map((f, i) => (
               <details key={f.q} name="product-faq" open={i === 0} className={glowItem}>
                 <summary className={glowSummary}>
                   {f.q}
                   <PlusMinus />
                 </summary>
-                <p className="max-w-2xl pb-5 leading-relaxed text-ink/80">{f.a}</p>
+                <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted">{f.a}</p>
               </details>
             ))}
           </div>

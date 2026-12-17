@@ -18,7 +18,7 @@ import {
   section,
 } from "./blocks";
 import { ContactCta } from "./sections";
-import { Button, SectionHeading } from "./ui";
+import { Button, SectionHeading, SplitWords } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
@@ -180,7 +180,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             label="FAQ"
             title="Good questions to ask."
           />
-          <div className="grid gap-3">
+          <div>
             {service.faqs.map((f, i) => (
               <details
                 key={f.q}
@@ -192,7 +192,7 @@ export function ServiceDetail({ service }: { service: Service }) {
                   {f.q}
                   <PlusMinus />
                 </summary>
-                <p className="max-w-2xl pb-5 leading-relaxed text-ink/80">
+                <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted">
                   {f.a}
                 </p>
               </details>
@@ -233,136 +233,117 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
   const detail = caseStudyDetails[i];
   const card = caseStudies.find((c) => c.client === detail.client)!;
   const next = caseStudyDetails[(i + 1) % caseStudyDetails.length];
+  const img = caseStudyImage[slug];
+  const h2 = "font-display text-[clamp(30px,3.6vw,48px)] font-medium leading-[1.05] tracking-[-0.035em]";
+  const row = `${container} grid gap-6 border-t border-hair py-[clamp(48px,6vw,88px)] lg:grid-cols-[1fr_1.4fr] lg:gap-16`;
 
   return (
     <>
-      <PageHeader
-        label={`${detail.sector} case study`}
-        title={detail.client}
-        intro={card.body}
-      />
+      {/* Clay-style case study top: the client's name on a solid colour band, then the work full width. */}
+      <section className="bg-[#2a1a36] pb-[clamp(48px,6vw,88px)] pt-[clamp(132px,13vw,184px)] text-[#f3f1f8]">
+        <div className={container}>
+          <p data-reveal className="text-[15px] text-[#c9b8d8]">
+            {detail.sector} case study
+          </p>
+          <h1 data-words className="mt-5 font-display text-[clamp(48px,8vw,120px)] font-medium leading-[0.98] tracking-[-0.035em] text-balance">
+            <SplitWords text={detail.client} />
+          </h1>
+          <p data-reveal style={d(200)} className="mt-6 max-w-3xl text-[clamp(20px,2vw,28px)] leading-snug tracking-[-0.01em]">
+            {card.type}: {card.metric} {card.metricLabel}.
+          </p>
+        </div>
+      </section>
 
-      {caseStudyImage[slug] && (
-        <div data-reveal className={`${container} -mt-4 mb-12 max-w-5xl`}>
-          <TiltShot
-            src={caseStudyImage[slug].src}
-            alt={caseStudyImage[slug].alt}
-            label={detail.client}
-            priority
-              whole={caseStudyImage[slug].src.includes("mockup")}
-          />
+      {img ? (
+        <div data-reveal className="bg-[linear-gradient(#2a1a36_50%,transparent_50%)]">
+          <div className={container}>
+            <div className="overflow-hidden rounded-3xl bg-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img.src} alt={img.alt} className="block w-full" />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div data-reveal className="bg-[linear-gradient(#2a1a36_50%,transparent_50%)]">
+          <div className={container}>
+            <div className="flex min-h-[clamp(280px,32vw,440px)] flex-col justify-end rounded-3xl bg-[#c9a8dc] p-[clamp(28px,5vw,64px)] text-[#1b1430]">
+              <p className="font-display text-[clamp(96px,16vw,220px)] font-medium leading-[0.85] tracking-[-0.04em] tabular-nums">
+                {card.metric}
+              </p>
+              <p className="mt-4 text-[clamp(18px,1.8vw,24px)]">{card.metricLabel}</p>
+            </div>
+          </div>
         </div>
       )}
 
-      <section aria-label="Results" className={`${section} pt-0`}>
-        <div className={`${container} grid gap-4 md:grid-cols-[1fr_1.4fr]`}>
-          <div
-            data-reveal
-            className="glass relative overflow-hidden rounded-3xl p-8 sm:p-10"
-          >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(168_112_184/0.4),transparent)]"
-            />
-            <p className="font-display text-[clamp(64px,8vw,104px)] font-medium leading-none tracking-[-0.045em] text-brand-soft">
-              {card.metric}
-            </p>
-            <p className="mt-3 text-lg text-muted">{card.metricLabel}</p>
-            <ul className="relative mt-8 flex flex-wrap gap-2">
-              {detail.services.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-full border border-hair bg-tint px-3.5 py-1.5 text-sm"
-                >
-                  {s}
-                </li>
+      <section aria-label="Overview" className={`${container} grid gap-10 py-[clamp(56px,7vw,104px)] lg:grid-cols-[1.4fr_1fr] lg:gap-20`}>
+        <p data-reveal className="text-[clamp(20px,2vw,28px)] leading-snug tracking-[-0.01em] text-pretty">
+          {card.body}
+        </p>
+        <div data-reveal style={d(80)} className="grid content-start gap-8 sm:grid-cols-2 lg:grid-cols-1">
+          <div>
+            <p className="text-[15px] text-muted">What we did</p>
+            <ul className="mt-3 space-y-1.5 text-lg">
+              {detail.services.map((sv) => (
+                <li key={sv}>{sv}</li>
               ))}
             </ul>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-            {card.points.map((p, j) => (
-              <li
-                key={p}
-                data-reveal
-                style={d(60 * j)}
-                className="glass flex items-end rounded-3xl p-6 font-display text-xl font-medium leading-snug tracking-[-0.01em]"
-              >
-                {p}
+          <div>
+            <p className="text-[15px] text-muted">Highlights</p>
+            <ul className="mt-3 space-y-1.5 text-lg">
+              {card.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="The story">
+        <div data-reveal className={row}>
+          <h2 className={h2}>The challenge</h2>
+          <p className="text-lg leading-relaxed text-muted lg:text-xl">{detail.challenge}</p>
+        </div>
+        <div data-reveal className={row}>
+          <h2 className={h2}>What we built</h2>
+          <ul className="grid gap-4">
+            {detail.solution.map((sv) => (
+              <li key={sv} className="flex gap-3 text-lg leading-relaxed lg:text-xl">
+                <Check />
+                {sv}
               </li>
             ))}
           </ul>
         </div>
-      </section>
-
-      <section aria-label="The story" className={`${section} pt-0`}>
-        <div className={`${container} grid max-w-4xl gap-10`}>
-          <div data-reveal>
-            <h2 className="font-display text-[clamp(28px,3.4vw,42px)] font-medium tracking-[-0.03em]">
-              The challenge
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              {detail.challenge}
-            </p>
-          </div>
-          <div data-reveal>
-            <h2 className="font-display text-[clamp(28px,3.4vw,42px)] font-medium tracking-[-0.03em]">
-              What we built
-            </h2>
-            <ul className="mt-6 grid gap-3">
-              {detail.solution.map((s) => (
-                <li
-                  key={s}
-                  className="glass flex gap-3 rounded-2xl px-5 py-4 leading-relaxed"
-                >
-                  <Check />
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div data-reveal>
-            <h2 className="font-display text-[clamp(28px,3.4vw,42px)] font-medium tracking-[-0.03em]">
-              The result
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              {detail.result}
-            </p>
-          </div>
-          {card.quote && (
-            <figure data-reveal className="glass rounded-3xl p-8 sm:p-10">
-              <blockquote className="font-display text-[clamp(22px,2.6vw,30px)] font-medium leading-snug tracking-[-0.015em]">
-                &ldquo;{card.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-5 text-muted">
-                {detail.client}
-              </figcaption>
-            </figure>
-          )}
+        <div data-reveal className={row}>
+          <h2 className={h2}>The result</h2>
+          <p className="text-lg leading-relaxed text-muted lg:text-xl">{detail.result}</p>
         </div>
+        {card.quote && (
+          <figure data-reveal className={`${container} border-t border-hair py-[clamp(56px,7vw,104px)]`}>
+            <blockquote className="max-w-4xl font-display text-[clamp(28px,3.6vw,52px)] font-medium leading-[1.1] tracking-[-0.03em] text-balance">
+              &ldquo;{card.quote}&rdquo;
+            </blockquote>
+            <figcaption className="mt-6 text-lg text-muted">{detail.client}</figcaption>
+          </figure>
+        )}
       </section>
 
-      <nav aria-label="Next case study" className={`${section} pt-0`}>
-        <div className={container}>
-          <Link
-            href={`/work/${next.slug}`}
-            className="glass group flex items-center justify-between gap-6 rounded-3xl p-8 transition-colors hover:border-brand-soft/50"
-          >
+      <nav aria-label="Next case study">
+        <Link href={`/work/${next.slug}`} className="group block bg-[#140d1e] text-[#f3f1f8]">
+          <span className={`${container} flex items-end justify-between gap-6 py-[clamp(56px,7vw,112px)]`}>
             <span>
-              <span className="block text-sm text-brand-soft">
-                Next case study
-              </span>
-              <span className="mt-2 block font-display text-[clamp(24px,3vw,36px)] font-medium tracking-[-0.02em]">
+              <span className="block text-[15px] text-[#b8aec9]">Next case study</span>
+              <span className="mt-3 block font-display text-[clamp(40px,6vw,88px)] font-medium leading-none tracking-[-0.035em] transition-colors group-hover:text-brand-soft">
                 {next.client}
               </span>
             </span>
-            <span
-              aria-hidden
-              className="text-2xl transition-transform group-hover:translate-x-1"
-            >
+            <span aria-hidden className="pb-2 text-[clamp(28px,3vw,44px)] transition-transform duration-300 group-hover:translate-x-2">
               &rarr;
             </span>
-          </Link>
-        </div>
+          </span>
+        </Link>
       </nav>
       <ContactCta />
     </>

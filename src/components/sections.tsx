@@ -1,7 +1,6 @@
 import { serviceList } from "@/content/pages";
 import { clientNames, contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
-import { Logo } from "./logo";
-import { Button, SectionHeading } from "./ui";
+import { Arrow, Button, SectionHeading, SplitWords, TextLink } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const container = "mx-auto max-w-[1280px] px-6";
@@ -9,14 +8,64 @@ const section = "py-[clamp(56px,6.5vw,96px)]";
 
 export function ClientStrip() {
   return (
-    <section aria-label="Some of our clients" className="border-y border-line/70">
-      <div className={`${container} flex flex-col gap-5 py-10 md:flex-row md:items-center md:gap-12`}>
-        <p className="shrink-0 text-[13px] font-medium text-muted">Trusted by teams at</p>
-        <ul className="flex flex-wrap gap-x-10 gap-y-3 font-display text-[17px] font-semibold tracking-[-0.01em] text-muted/70">
-          {clientNames.map((n) => (
-            <li key={n}>{n}</li>
+    <section aria-labelledby="clients-strip-title" className={section}>
+      <div className={container}>
+        <p id="clients-strip-title" data-reveal className="text-[15px] text-muted">
+          Trusted by teams at
+        </p>
+        <ul className="mt-8 grid grid-cols-2 border-l border-t border-hair sm:grid-cols-4">
+          {clientNames.map((n, i) => (
+            <li
+              key={n}
+              data-reveal
+              style={d(40 * i)}
+              className="grid min-h-28 place-items-center border-b border-r border-hair px-4 text-center font-display text-[clamp(16px,1.6vw,20px)] font-semibold tracking-[-0.01em] text-muted transition-colors duration-200 hover:text-ink sm:min-h-36"
+            >
+              {n}
+            </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/** A full-width dark band that points to one thing, Clay-style: small label, big headline, one text link. */
+export function FeatureBand({
+  label,
+  title,
+  body,
+  link,
+}: {
+  label: string;
+  title: string;
+  body?: string;
+  link: { label: string; href: string };
+}) {
+  return (
+    <section aria-label={label} className={`${section} pt-0`}>
+      <div className={container}>
+        <a
+          href={link.href}
+          data-reveal
+          className="group relative flex min-h-[clamp(360px,36vw,500px)] flex-col justify-between overflow-hidden rounded-3xl bg-[#140d1e] p-[clamp(28px,5vw,72px)] text-[#f3f1f8]"
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -bottom-1/3 -right-[10%] h-[120%] w-[60%] bg-[radial-gradient(closest-side,rgb(168_112_184/0.55),transparent)] transition-transform duration-[1.2s] ease-out-soft group-hover:scale-110 motion-reduce:transition-none"
+          />
+          <div className="relative">
+            <p className="text-[15px] text-[#b8aec9]">{label}</p>
+            <h2 className="mt-4 max-w-3xl font-display text-[clamp(36px,5.4vw,76px)] font-medium leading-[1.02] tracking-[-0.04em] text-balance">
+              {title}
+            </h2>
+            {body && <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#b8aec9]">{body}</p>}
+          </div>
+          <span className="ulink relative mt-12 self-start !text-[#f3f1f8] text-lg">
+            <span>{link.label}</span>
+            <Arrow />
+          </span>
+        </a>
       </div>
     </section>
   );
@@ -117,143 +166,119 @@ export function Testimonials({ limit = 3 }: { limit?: number }) {
 
 export function ContactCta() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="px-3 pb-[clamp(48px,6vw,88px)] sm:px-6">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] glass px-6 py-[clamp(48px,6vw,88px)] text-center sm:px-12">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(168_112_184/0.28),transparent_70%)]"
-        />
-        <div className="relative mx-auto max-w-2xl">
-          <h2
-            id="contact-title"
-            data-reveal
-            className="font-display text-[clamp(38px,5.4vw,64px)] font-medium leading-[1.02] tracking-[-0.035em] text-balance"
-          >
-            Let&rsquo;s build something exceptional.
-          </h2>
-          <p data-reveal style={d(80)} className="mt-5 text-lg leading-relaxed text-muted">
+    <section id="contact" aria-labelledby="contact-title" className={`${section} border-t border-hair`}>
+      <div className={`${container} grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:items-end`}>
+        <h2
+          id="contact-title"
+          data-words
+          className="font-display text-[clamp(40px,5.6vw,84px)] font-medium leading-[0.98] tracking-[-0.035em] text-balance"
+        >
+          <SplitWords text="Let’s build something exceptional." />
+        </h2>
+        <div data-reveal>
+          <p className="max-w-md text-lg leading-relaxed text-muted">
             Tell us what you&rsquo;re working on. We reply within one working day.
           </p>
-          <div data-reveal style={d(160)} className="mt-10 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button href="/contact">Start a project</Button>
-            <Button href={`tel:${contact.phones[0].replace(/\s/g, "")}`} variant="ghost">
-              Call {contact.phones[0]}
-            </Button>
+            <TextLink href={`tel:${contact.phones[0].replace(/\s/g, "")}`}>Call {contact.phones[0]}</TextLink>
           </div>
         </div>
-        <dl className="relative mx-auto mt-16 grid max-w-4xl gap-px overflow-hidden rounded-2xl border border-line bg-line text-left sm:grid-cols-3">
-          <div className="bg-bg/80 p-6">
-            <dt className="text-[13px] font-medium text-muted">Phone</dt>
-            <dd className="mt-2 space-y-1">
-              {contact.phones.map((p) => (
-                <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="block hover:text-brand-soft">
-                  {p}
-                </a>
-              ))}
-            </dd>
-          </div>
-          <div className="bg-bg/80 p-6">
-            <dt className="text-[13px] font-medium text-muted">Email</dt>
-            <dd className="mt-2 space-y-1">
-              {contact.emails.map((e) => (
-                <a key={e} href={`mailto:${e}`} className="block break-all hover:text-brand-soft">
-                  {e}
-                </a>
-              ))}
-            </dd>
-          </div>
-          <div className="bg-bg/80 p-6">
-            <dt className="text-[13px] font-medium text-muted">Office</dt>
-            <dd className="mt-2 leading-relaxed">
-              <a
-                href={contact.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-brand-soft"
-              >
-                {contact.address}
-                <span className="sr-only"> (opens Google Maps in a new tab)</span>
-              </a>
-              <a
-                href={contact.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 block text-sm text-brand-soft underline-offset-4 hover:underline"
-              >
-                Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
-              </a>
-            </dd>
-          </div>
-        </dl>
       </div>
     </section>
   );
 }
 
+const bigLink =
+  "bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size,color] duration-300 ease-out-soft hover:bg-[length:0%_1px] hover:bg-[position:100%_100%]";
+
+/** Clay-style footer: a huge "Let's talk" with big email and phone, big underlined links, then the office. */
 export function SiteFooter() {
+  const links = [...footerCompany.filter((l) => l.href !== "/contact"), ...footerWork.slice(0, 2), { label: "Contact", href: "/contact" }];
   return (
-    <footer className="border-t border-line">
-      <div className={`${container} grid grid-cols-2 gap-10 py-12 md:grid-cols-3 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr_1fr]`}>
-        <div className="col-span-2 md:col-span-3 lg:col-span-1">
-          <Logo className="h-10 w-auto" />
-          <p className="mt-4 font-display text-lg font-medium tracking-tight text-brand-soft">{tagline}</p>
-          <p className="mt-2 max-w-xs leading-relaxed text-muted">
-            We&rsquo;re not just an IT company. We&rsquo;re your technology partner in progress.
-          </p>
-          <a
-            href={contact.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 block max-w-xs text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-brand-soft"
-          >
-            {contact.address}
-            <span className="sr-only"> (opens Google Maps in a new tab)</span>
-          </a>
-          <a
-            href={contact.directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm text-brand-soft underline-offset-4 hover:underline"
-          >
-            Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
-          </a>
+    <footer className="bg-[#0d0a15] text-[#f3f1f8] in-data-[theme=light]:bg-[#1b1430]">
+      <div className={`${container} grid gap-14 pb-12 pt-[clamp(64px,8vw,120px)] lg:grid-cols-2`}>
+        <div>
+          <p className="font-display text-[clamp(52px,7vw,104px)] font-medium leading-none tracking-[-0.035em]">Let&rsquo;s talk</p>
+          <ul className="mt-8 space-y-2 text-[clamp(20px,2vw,28px)] tracking-[-0.01em]">
+            <li>
+              <a href={`mailto:${contact.emails[0]}`} className={bigLink}>
+                {contact.emails[0]}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${contact.phones[0].replace(/\s/g, "")}`} className={bigLink}>
+                {contact.phones[0]}
+              </a>
+            </li>
+          </ul>
+          <p className="mt-10 font-display text-lg font-medium text-[#c99ae0]">{tagline}</p>
         </div>
-        <FooterList title="Services" items={serviceList.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))} />
-        <FooterList title="Work" items={footerWork} />
-        <FooterList title="Company" items={footerCompany} />
-        <div className="grid content-start gap-10">
-          <FooterList title="Legal" items={legal} />
-          <FooterList title="Follow" items={contact.socials} external />
+        <div className="grid gap-12">
+          <nav aria-label="Footer">
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-2.5 whitespace-nowrap text-[clamp(18px,1.5vw,22px)] sm:grid-cols-3">
+              {links.map((it) => (
+                <li key={it.label}>
+                  <a href={it.href} className={bigLink}>
+                    {it.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="grid gap-8 sm:grid-cols-[1.3fr_1fr]">
+            <div>
+              <p className="font-medium">Chennai office</p>
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-2 inline text-[15px] leading-relaxed text-[#b8aec9] ${bigLink}`}
+              >
+                {contact.address}
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+              <p className="mt-3">
+                <a href={contact.directionsUrl} target="_blank" rel="noopener noreferrer" className={`text-[15px] text-[#c99ae0] ${bigLink}`}>
+                  Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+                </a>
+              </p>
+            </div>
+            <FooterList title="Services" items={serviceList.slice(0, 5).map((sv) => ({ label: sv.title, href: `/services/${sv.slug}` }))} />
+          </div>
         </div>
       </div>
-      <div className={`${container} flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between`}>
-        <p>© 2026 Rookiezz Solutions. Chennai, India.</p>
-        <p>MSME &amp; GST registered · Made in India</p>
+      <div className={`${container} grid gap-6 border-t border-white/10 py-8 text-[14px] text-[#b8aec9] lg:grid-cols-2 lg:items-center`}>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {contact.socials.map((it) => (
+            <li key={it.href}>
+              <a href={it.href} target="_blank" rel="noopener noreferrer" className="text-[#f3f1f8] transition-colors hover:text-brand-soft">
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <p>© 2026 Rookiezz Solutions. MSME &amp; GST registered.</p>
+          {legal.map((l) => (
+            <a key={l.href} href={l.href} className={bigLink}>
+              {l.label}
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   );
 }
 
-function FooterList({
-  title,
-  items,
-  external,
-}: {
-  title: string;
-  items: readonly { label: string; href: string }[];
-  external?: boolean;
-}) {
+function FooterList({ title, items }: { title: string; items: readonly { label: string; href: string }[] }) {
   return (
     <nav aria-label={title}>
-      <p className="text-[13px] font-medium text-muted">{title}</p>
-      <ul className="mt-4 space-y-3">
+      <p className="font-medium">{title}</p>
+      <ul className="mt-2 space-y-1.5 text-[15px] text-[#b8aec9]">
         {items.map((it) => (
           <li key={it.href}>
-            <a
-              href={it.href}
-              className="transition-colors duration-150 hover:text-brand-soft"
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
+            <a href={it.href} className="transition-colors duration-150 hover:text-[#f3f1f8]">
               {it.label}
             </a>
           </li>

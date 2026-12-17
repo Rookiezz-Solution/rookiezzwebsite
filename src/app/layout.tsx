@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Urbanist } from "next/font/google";
-import { Atmosphere } from "@/components/atmosphere";
+import { Inter, Inter_Tight } from "next/font/google";
 import { FaqChat } from "@/components/faq-chat";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
 import { SiteHeader } from "@/components/site-header";
 import { themeScript } from "@/components/theme-toggle";
+import { WorkCursorRoot } from "@/components/work-cursor";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const urbanist = Urbanist({
-  variable: "--font-urbanist",
+// Display face: a tight grotesk for the big, calm Clay-style headlines (brand taste file, pairing 1).
+const interTight = Inter_Tight({
+  variable: "--font-display-face",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
@@ -47,13 +48,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${urbanist.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${interTight.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
         <RevealRoot />
-        <Atmosphere />
+        <WorkCursorRoot />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
