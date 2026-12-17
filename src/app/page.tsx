@@ -4,6 +4,9 @@ import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
+import { LitStatement, PhotoStrip } from "@/components/motion-blocks";
+import { container, section } from "@/components/blocks";
+import { stripPhotos, statement } from "@/content/site";
 import { ClientStrip, ContactCta, FeatureBand, Process, Testimonials } from "@/components/sections";
 
 export default function Home() {
@@ -12,6 +15,17 @@ export default function Home() {
       <Hero />
       <Stats />
       <ClientStrip />
+      <section aria-label="About Rookiezz" className={`${section} pt-0`}>
+        <div className={container}>
+          <LitStatement
+            text={statement}
+            className="max-w-[24ch] font-display text-[clamp(32px,4.6vw,64px)] font-medium leading-[1.08] tracking-[-0.03em] sm:max-w-[30ch]"
+          />
+        </div>
+        <div className="mt-[clamp(48px,6vw,96px)]">
+          <PhotoStrip photos={stripPhotos} />
+        </div>
+      </section>
       <ProblemSolver />
       <OneRoof />
       <CaseStudies limit={4} />

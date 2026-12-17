@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { caseStudyDetails } from "@/content/pages";
+import { WorkGrid, type WorkItem } from "@/components/work-grid";
 import { caseStudies, faq, stats, whyUs } from "@/content/site";
 import { caseStudyImage } from "@/content/solutions";
 import { Eyebrow, SectionHeading, SplitWords, TextLink } from "./ui";
@@ -134,14 +134,18 @@ export function WhyUs() {
 /** Tints for case studies that have no screenshot yet: shades of the one brand purple. */
 const workTints = ["#2a1a36", "#c9a8dc", "#4e2f5c", "#e9def2", "#1d1428"];
 
+const workItems: WorkItem[] = caseStudies.map((c, i) => {
+  const slug = caseStudyDetails.find((x) => x.client === c.client)?.slug ?? "";
+  return { ...c, slug, img: caseStudyImage[slug], tint: workTints[i % workTints.length] };
+});
+
 export function CaseStudies({ limit, showLink = true }: { limit?: number; showLink?: boolean }) {
-  const items = limit ? caseStudies.slice(0, limit) : caseStudies;
   return (
     <section id="case-studies" aria-labelledby="cases-title" className={`${section} ${showLink ? "" : "pt-0"}`}>
       <div className={container}>
         {showLink ? (
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
-            <SectionHeading id="cases-title" label="Case studies" title="Real results, from city halls to seafood shops." />
+            <SectionHeading id="cases-title" label="Case studies" title="Real results, from city halls to jewellery stores." />
             <div data-reveal className="pb-2">
               <TextLink href="/work">Explore all work</TextLink>
             </div>
@@ -151,51 +155,9 @@ export function CaseStudies({ limit, showLink = true }: { limit?: number; showLi
             Case studies
           </h2>
         )}
-        <ul className="grid gap-x-[clamp(32px,6vw,96px)] gap-y-16 md:grid-cols-2 md:gap-y-24">
-          {items.map((c, i) => {
-            const slug = caseStudyDetails.find((x) => x.client === c.client)?.slug;
-            const img = slug ? caseStudyImage[slug] : undefined;
-            const tint = workTints[i % workTints.length];
-            const lightTint = tint === "#c9a8dc" || tint === "#e9def2";
-            return (
-              <li key={c.client} data-reveal className={i % 2 === 1 ? "md:mt-32" : ""}>
-                <Link href={`/work/${slug}`} className="work-card group relative block">
-                  <div className={`work-media relative overflow-hidden rounded-3xl ${i % 4 === 0 || i % 4 === 3 ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
-                    {img ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={img.src} alt="" loading="lazy" className="size-full object-cover object-top" />
-                    ) : (
-                      <div
-                        className="work-fill flex size-full flex-col justify-between p-[clamp(24px,3vw,40px)]"
-                        style={{ background: tint, color: lightTint ? "#1b1430" : "#f3f1f8" }}
-                      >
-                        <p className="max-w-[16ch] font-display text-[clamp(22px,2.4vw,32px)] font-medium leading-tight tracking-[-0.02em]">
-                          {c.type}
-                        </p>
-                        <p>
-                          <span className="block font-display text-[clamp(72px,10vw,140px)] font-medium leading-none tracking-[-0.05em] tabular-nums">
-                            {c.metric}
-                          </span>
-                          <span className="mt-2 block text-lg opacity-75">{c.metricLabel}</span>
-                        </p>
-                      </div>
-                    )}
-                    <span aria-hidden className="work-cursor rounded-full">
-                      View case study
-                    </span>
-                  </div>
-                  <h3 className="mt-6 font-display text-[clamp(24px,2.4vw,32px)] font-medium tracking-[-0.025em]">{c.client}</h3>
-                  <p className="mt-2 max-w-lg text-lg leading-relaxed text-muted">
-                    {c.metric} {c.metricLabel}. {c.body.split(". ")[0].replace(/\.$/, "")}.
-                  </p>
-                  <p className="work-tags mt-3 text-[15px] text-muted">
-                    {[c.type, ...c.points.slice(0, 2)].join("  \u00b7  ")}
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div data-reveal>
+          <WorkGrid items={workItems} limit={limit} cols={limit ? 4 : 3} />
+        </div>
       </div>
     </section>
   );

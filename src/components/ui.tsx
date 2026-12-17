@@ -19,7 +19,12 @@ export function Button({
   className = "",
   ...props
 }: ComponentProps<"a"> & { variant?: Variant }) {
-  return <a className={`${base} ${variants[variant]} ${className}`} {...props} />;
+  const { children, ...rest } = props;
+  return (
+    <a className={`${base} ${variants[variant]} ${className}`} {...rest}>
+      {typeof children === "string" ? <RollText>{children}</RollText> : children}
+    </a>
+  );
 }
 
 export function Arrow() {
@@ -53,12 +58,42 @@ export function SplitWords({ text }: { text: string }) {
       {words.map((w, i) => (
         <Fragment key={i}>
           <span className="w" style={{ "--i": i } as React.CSSProperties}>
-            {w}
+            <span className="wi">{w}</span>
           </span>
           {i < words.length - 1 ? " " : null}
         </Fragment>
       ))}
     </>
+  );
+}
+
+/** Splits a short heading into letters that drop in one by one (pair with data-letters on the parent). */
+export function SplitLetters({ text }: { text: string }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {Array.from(text).map((ch, i) =>
+          ch === " " ? (
+            " "
+          ) : (
+            <span key={i} className="l" style={{ "--i": i } as React.CSSProperties}>
+              {ch}
+            </span>
+          ),
+        )}
+      </span>
+    </>
+  );
+}
+
+/** A label that rolls up on hover and is replaced by a copy rolling in from below (Clay and Instrument both do this). */
+export function RollText({ children }: { children: string }) {
+  return (
+    <span className="roll">
+      <span>{children}</span>
+      <span aria-hidden>{children}</span>
+    </span>
   );
 }
 
