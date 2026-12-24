@@ -1,75 +1,178 @@
 import type { Metadata } from "next";
-import { PageHeader, Stats, WhyUs, container, section } from "@/components/blocks";
+import { Kristi, Marcellus } from "next/font/google";
+import { WhyUs, container } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
-import { SectionHeading } from "@/components/ui";
-import { about, tagline } from "@/content/site";
+import { Arrow, TextLink } from "@/components/ui";
+import { about, clientNames, googleReviews, stats } from "@/content/site";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "About us",
   description: "Rookiezz Solutions is an MSME and GST registered IT company in Chennai building websites, apps and custom software since 2024.",
 };
 
+// This page has its own pair: a flared serif for headlines and a handwritten script for one accent phrase in each.
+const serif = Marcellus({ variable: "--font-ab-serif", subsets: ["latin"], weight: "400" });
+const script = Kristi({ variable: "--font-ab-script", subsets: ["latin"], weight: "400" });
+
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
+type Person = (typeof about.leaders)[number];
+
+/** A cut-out photo standing in its frame, or a marked outline until the real photo is added. */
+function Portrait({ person, priority = false }: { person: Person; priority?: boolean }) {
+  if (person.photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img className="ab-person" src={person.photo} alt={`${person.name}, ${person.role}`} loading={priority ? "eager" : "lazy"} />
+    );
+  }
+  return (
+    <div className="ab-person ab-person-empty">
+      <svg aria-hidden viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet">
+        <path d="M200 28c42 0 70 32 70 80 0 38-15 71-36 88v26c0 13 8 20 22 25l66 22c44 15 66 46 66 92v79H12v-79c0-46 22-77 66-92l66-22c14-5 22-12 22-25v-26c-21-17-36-50-36-88 0-48 28-80 70-80Z" />
+      </svg>
+      <p>Photo coming soon</p>
+    </div>
+  );
+}
+
+const [ceo, ...team] = about.leaders;
+
+// Three written reviews, led by the one that mentions Ram and the team by name.
+const reviews = ["Kannan Casuba (KC)", "Prince C", "Ham Orge"].flatMap((n) => googleReviews.reviews.filter((r) => r.name === n));
 
 export default function AboutPage() {
   return (
-    <>
-      <PageHeader label="About us" title="From college freelancers to your technology partner." intro={about.intro} />
-      <Stats />
-
-      <section aria-labelledby="story-title" className={section}>
-        <div className={`${container} grid gap-10 lg:gap-14 lg:grid-cols-[1fr_1.3fr]`}>
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHeading id="story-title" label="Our story" title={`${tagline}.`} />
-            {about.body.map((p, i) => (
-              <p key={i} data-reveal style={d(120 + i * 60)} className="mt-5 max-w-md leading-relaxed text-muted">
-                {p}
-              </p>
-            ))}
+    <div className={`ab ${serif.variable} ${script.variable}`}>
+      <section className="ab-hero" aria-labelledby="about-title">
+        <div className={`${container} ab-hero-grid`}>
+          <div className="ab-hero-copy">
+            <h1 id="about-title" className="ab-h1">
+              From college freelancers to your <em>technology partner</em>
+            </h1>
+            <p className="ab-lede">{about.intro}</p>
+            <a href="/contact" className="ab-btn">
+              Connect with us today
+              <Arrow />
+            </a>
           </div>
-          <ol className="relative">
-            <span aria-hidden className="absolute bottom-6 left-[7px] top-2 w-px bg-gradient-to-b from-brand via-line to-line" />
+          <div className="ab-ceo">
+            <span aria-hidden className="ab-shape ab-shape-back" />
+            <span aria-hidden className="ab-shape ab-shape-hook" />
+            <Portrait person={ceo} priority />
+            <p className="ab-ceo-name">
+              <strong>{ceo.name}</strong>
+              {ceo.role}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Rookiezz in numbers" className={`${container} ab-stats-wrap`}>
+        <dl className="ab-stats">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="team-title" className="ab-team">
+        <span aria-hidden className="ab-shape ab-shape-pill" />
+        <div className={container}>
+          <h2 id="team-title" data-reveal className="ab-h2 ab-center">
+            The people who plan, design, build and <em>ship</em> your work
+          </h2>
+          <ul className="ab-team-grid">
+            {team.map((p, i) => (
+              <li key={p.name} data-reveal style={d(60 * (i % 3))}>
+                <div className="ab-card">
+                  <Portrait person={p} />
+                  <span className="ab-tag">{p.tag}</span>
+                </div>
+                <h3>{p.name}</h3>
+                <p>{p.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="growth-title" className="ab-growth">
+        <div className={`${container} ab-growth-in`}>
+          <span aria-hidden className="ab-shape ab-shape-left" />
+          <span aria-hidden className="ab-shape ab-shape-right" />
+          <span aria-hidden className="ab-outline ab-outline-top">ignite</span>
+          <span aria-hidden className="ab-outline ab-outline-side">growth</span>
+          <div data-reveal className="ab-panel">
+            <div>
+              <h2 id="growth-title" className="ab-h2">
+                Ignite the <em>Growth</em>
+              </h2>
+              {about.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/pawn-dark.webp" alt="" loading="lazy" width={1118} height={858} />
+          </div>
+        </div>
+        <div className={container}>
+          <h2 className="ab-clients-title">Trusted by teams including</h2>
+          <ul className="ab-clients">
+            {clientNames.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="story-title" className="ab-story">
+        <div className={container}>
+          <h2 id="story-title" data-reveal className="ab-h2 ab-center">
+            How we got <em>here</em>
+          </h2>
+          <ol>
             {about.timeline.map((t, i) => (
-              <li key={t.title} data-reveal style={d(70 * i)} className="relative pb-12 pl-10 last:pb-0">
-                <span
-                  aria-hidden
-                  className={`absolute left-0 top-1.5 size-[15px] rounded-full border-2 ${i === about.timeline.length - 1 ? "border-brand bg-brand" : "border-line bg-bg"}`}
-                />
-                <p className="text-sm text-brand-soft tabular-nums">{t.date}</p>
-                <h3 className="mt-1 font-display text-2xl font-medium tracking-[-0.02em]">{t.title}</h3>
-                <p className="mt-2 max-w-lg leading-relaxed text-muted">{t.body}</p>
+              <li key={t.title} data-reveal style={d(60 * i)}>
+                <p className="ab-date">{t.date}</p>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section aria-labelledby="leaders-title" className={`${section} pt-0`}>
+      <section aria-labelledby="hear-title" className="ab-hear">
         <div className={container}>
-          <SectionHeading id="leaders-title" label="The team" title="The people who plan, design, build and ship your work." />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {about.leaders.map((l, i) => (
-              <li key={l.name} data-reveal style={d(60 * i)} className={`group glass rounded-3xl p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-brand-soft/50 motion-reduce:hover:translate-y-0 ${i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
-                <span
-                  aria-hidden
-                  className="grid size-16 place-items-center rounded-2xl bg-[linear-gradient(145deg,#c99ae0,#7d48a0_60%,#4e2f5c)] font-display text-xl font-medium text-white shadow-[0_18px_40px_-14px_rgb(168_112_184/0.8)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none"
-                >
-                  {l.name
-                    .split(" ")
-                    .filter((w) => w.length > 1)
-                    .slice(0, 2)
-                    .map((w) => w[0])
-                    .join("")}
-                </span>
-                <p className="mt-6 font-display text-xl font-medium tracking-[-0.02em]">{l.name}</p>
-                <p className="mt-1 text-muted">{l.role}</p>
+          <h2 id="hear-title" data-reveal className="ab-h2 ab-center">
+            Hear from the <em>businesses</em> we&rsquo;ve worked with
+          </h2>
+          <ul>
+            {reviews.map((r, i) => (
+              <li key={r.name} data-reveal style={d(60 * i)}>
+                <figure>
+                  <blockquote>{r.text}</blockquote>
+                  <figcaption>
+                    <strong>{r.name}</strong>
+                    {r.stars} out of 5 on Google
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>
+          <p className="ab-center ab-hear-more">
+            <TextLink href="/testimonials">Read all our reviews</TextLink>
+          </p>
         </div>
       </section>
+
       <WhyUs />
       <ContactCta />
-    </>
+    </div>
   );
 }

@@ -29,6 +29,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-at-top={!scrolled && !open ? "" : undefined}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
         scrolled || open ? "border-hair bg-bg/85 backdrop-blur-xl" : "border-transparent"
       }`}
