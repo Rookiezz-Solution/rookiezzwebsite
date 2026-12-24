@@ -58,7 +58,7 @@ export function Process() {
               onClick={() => off !== 0 && go(i)}
               className={`glass !bg-card/90 absolute left-1/2 top-0 flex h-[460px] w-[min(340px,78vw)] flex-col overflow-hidden rounded-[28px] p-7 text-left transition-[transform,opacity,box-shadow,border-color] duration-700 ease-out-soft motion-reduce:transition-none ${
                 off === 0
-                  ? "border-brand-soft/40 shadow-[0_0_0_1px_rgb(201_154_224/0.15),0_40px_120px_-30px_rgb(168_112_184/0.75)]"
+                  ? "border-brand-soft/40 shadow-[0_0_0_1px_rgb(201_154_224/0.15),0_40px_120px_-30px_rgb(127_58_161/0.75)]"
                   : "cursor-pointer"
               }`}
               style={{
@@ -68,7 +68,7 @@ export function Process() {
                 zIndex: 10 - abs,
               }}
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#c99ae0,#7d48a0)] font-display text-base font-medium text-white shadow-[0_10px_30px_-8px_rgb(168_112_184/0.8)]">
+              <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#7f3aa1,#5416b5)] font-display text-base font-medium text-white shadow-[0_10px_30px_-8px_rgb(127_58_161/0.8)]">
                 {i + 1}
               </span>
               <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em]">{p.title}</h3>
@@ -83,7 +83,7 @@ export function Process() {
                 ))}
               </ul>
               {off === 0 && (
-                <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(168_112_184/0.4),transparent)]" />
+                <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(127_58_161/0.4),transparent)]" />
               )}
             </article>
           );

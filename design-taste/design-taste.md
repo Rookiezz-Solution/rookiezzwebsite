@@ -37,6 +37,12 @@ nearly white canvas with one strong colour moment.
 > `#C99AE0`, deep `#4E2F5C`. Use dark text `#12081A` on accent buttons. The
 > Ember values below are kept for history only. Still one accent per page.
 
+> **Update, 24 Dec 2026:** the owner supplied a four-colour palette, now the
+> live tokens in `src/app/globals.css`: orchid `#7F3AA1` (accent), violet
+> `#5416B5` (gradient partner and hover), navy `#0F083B` (surfaces) and
+> near-black `#0C0516` (background). Use white text on accent buttons. The home
+> page is glass throughout (`src/components/home-glass.css`).
+
 Build pages on a **dark base with one accent**. Use the light set for
 content-heavy or product-UI pages. Don't mix the two accents on one page.
 
