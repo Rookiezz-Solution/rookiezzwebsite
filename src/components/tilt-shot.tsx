@@ -56,7 +56,7 @@ export function TiltShot({
       onPointerLeave={onLeave}
       className={`group/shot relative [perspective:1200px] ${className}`}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-hair-strong bg-card shadow-[0_30px_80px_-30px_rgb(78_47_92/0.55)] transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none">
+      <div className="relative overflow-hidden rounded-2xl border border-hair-strong bg-card shadow-[0_30px_80px_-30px_rgb(84_22_181/0.55)] transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transition-none">
         <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-hair bg-tint px-3">
           <span className="size-2 rounded-full bg-hair-strong" />
           <span className="size-2 rounded-full bg-hair-strong" />

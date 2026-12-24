@@ -4,11 +4,12 @@ import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
+import "@/components/home-glass.css";
 import { ClientStrip, ContactCta, FeatureBand, Process, Testimonials } from "@/components/sections";
 
 export default function Home() {
   return (
-    <>
+    <div className="home-glass">
       <Hero />
       <Stats />
       <ClientStrip />
@@ -28,6 +29,6 @@ export default function Home() {
       <GoogleReviews limit={6} />
       <Faq />
       <ContactCta />
-    </>
+    </div>
   );
 }

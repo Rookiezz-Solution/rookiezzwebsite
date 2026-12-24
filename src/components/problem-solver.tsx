@@ -67,7 +67,7 @@ export function ProblemSolver() {
                   onClick={() => setActive(i)}
                   className={`group relative shrink-0 snap-start rounded-2xl border px-4 py-3 text-left text-[15px] transition-[background,border-color,color] duration-200 lg:px-5 lg:py-4 ${
                     on
-                      ? "border-brand-soft/40 bg-[radial-gradient(120%_120%_at_0%_50%,rgb(168_112_184/0.28),transparent_70%)] text-ink"
+                      ? "border-brand-soft/40 bg-[radial-gradient(120%_120%_at_0%_50%,rgb(127_58_161/0.28),transparent_70%)] text-ink"
                       : "border-hair text-muted hover:border-hair-strong hover:text-ink"
                   }`}
                 >
@@ -75,7 +75,7 @@ export function ProblemSolver() {
                     <span
                       aria-hidden
                       className={`grid size-6 shrink-0 place-items-center rounded-full text-[11px] tabular-nums transition-colors ${
-                        on ? "bg-brand text-[#12081a]" : "bg-tint text-muted"
+                        on ? "bg-brand text-white" : "bg-tint text-muted"
                       }`}
                     >
                       {i + 1}
@@ -88,7 +88,7 @@ export function ProblemSolver() {
           </div>
 
           <div id="solve-panel" role="tabpanel" aria-labelledby={`tab-${p.id}`} className="glass relative overflow-hidden rounded-[28px] p-6 sm:p-8">
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(70%_100%_at_50%_100%,rgb(168_112_184/0.3),transparent)]" />
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(70%_100%_at_50%_100%,rgb(127_58_161/0.3),transparent)]" />
             <div key={p.id} className="pane-in relative grid gap-8 xl:grid-cols-[1fr_1.15fr] xl:items-center">
               <div>
                 <p className="text-sm text-muted">{p.pain}</p>
@@ -166,9 +166,9 @@ function Visual({ p }: { p: Problem }) {
         <span aria-hidden className="size-2 rounded-full bg-[#3ecf8e]" /> Shop assistant, online now
       </div>
       <div className="mt-4 grid gap-2.5">
-        <p className="max-w-[80%] justify-self-end rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-[#12081a]">Do you deliver to Navalur on Sunday?</p>
+        <p className="max-w-[80%] justify-self-end rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-white">Do you deliver to Navalur on Sunday?</p>
         <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-tint px-3.5 py-2">Yes! Sunday slots are 9 am to 1 pm. Shall I book one for you?</p>
-        <p className="max-w-[80%] justify-self-end rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-[#12081a]">11 am please</p>
+        <p className="max-w-[80%] justify-self-end rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-white">11 am please</p>
         <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-tint px-3.5 py-2">Booked for 11 am Sunday. You&rsquo;ll get a WhatsApp reminder. 👍</p>
       </div>
       <figcaption className="mt-4 text-[13px] text-muted">An example of the kind of assistant we build</figcaption>

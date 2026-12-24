@@ -7,7 +7,7 @@ const base =
 
 // Clay-style: one solid pill for the main action, no glow. The secondary pill is a plain outline.
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-[#12081a] hover:bg-brand-soft in-data-[theme=light]:bg-[#1b1430] in-data-[theme=light]:text-white in-data-[theme=light]:hover:bg-[#3a2a55]",
+  primary: "bg-brand text-white hover:bg-brand-deep in-data-[theme=light]:bg-[#0f083b] in-data-[theme=light]:text-white in-data-[theme=light]:hover:bg-[#5416b5]",
   ghost: "border border-hair-strong text-ink hover:border-ink",
 };
 

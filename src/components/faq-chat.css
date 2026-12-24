@@ -24,12 +24,12 @@
   padding: 0 20px 0 16px;
   border-radius: 999px;
   background: var(--color-brand);
-  color: #12081a;
+  color: #ffffff;
   font-size: 15px;
   font-weight: 500;
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.18),
-    0 10px 36px -8px rgb(168 112 184 / 0.9);
+    0 10px 36px -8px rgb(127 58 161 / 0.9);
   transition:
     background-color 0.2s,
     box-shadow 0.2s,
@@ -38,10 +38,10 @@
   cursor: pointer;
 }
 .fc-launcher:hover {
-  background: #bb88cc;
+  background: #5416b5;
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.22),
-    0 12px 44px -6px rgb(168 112 184 / 1);
+    0 12px 44px -6px rgb(127 58 161 / 1);
 }
 .fc-launcher:active {
   transform: scale(0.96);
@@ -90,7 +90,7 @@
   overflow: hidden;
   background: var(--color-card); /* solid, so page text never shows through */
   border: 1px solid var(--color-hair-strong);
-  box-shadow: inset 0 1px 0 var(--color-tint-strong), 0 30px 80px -24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(168 112 184 / 0.08);
+  box-shadow: inset 0 1px 0 var(--color-tint-strong), 0 30px 80px -24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(127 58 161 / 0.08);
   transform-origin: bottom right;
   transition:
     opacity 0.22s var(--ease-out-soft),
@@ -124,9 +124,9 @@
   height: 38px;
   flex: none;
   border-radius: 12px;
-  color: #12081a;
-  background: linear-gradient(140deg, var(--color-brand), #8a52a0);
-  box-shadow: 0 6px 18px -6px rgb(168 112 184 / 0.8);
+  color: #ffffff;
+  background: linear-gradient(140deg, var(--color-brand), var(--color-brand-deep));
+  box-shadow: 0 6px 18px -6px rgb(127 58 161 / 0.8);
 }
 .fc-avatar {
   font-family: var(--font-display);
@@ -200,7 +200,7 @@
 }
 .fc-user .fc-bubble {
   background: var(--color-brand);
-  color: #12081a;
+  color: #ffffff;
   border-bottom-right-radius: 6px;
 }
 
@@ -220,27 +220,27 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--color-brand-soft);
-  border: 1px solid rgb(168 112 184 / 0.4);
-  background: rgb(168 112 184 / 0.08);
+  border: 1px solid rgb(127 58 161 / 0.4);
+  background: rgb(127 58 161 / 0.08);
   transition:
     background-color 0.15s,
     border-color 0.15s;
 }
 .fc-link:hover {
-  background: rgb(168 112 184 / 0.16);
-  border-color: rgb(168 112 184 / 0.6);
+  background: rgb(127 58 161 / 0.16);
+  border-color: rgb(127 58 161 / 0.6);
 }
 .fc-link::after {
   content: "→";
   font-size: 12px;
 }
 .fc-link-wa {
-  color: #12081a;
+  color: #ffffff;
   background: var(--color-brand);
   border-color: transparent;
 }
 .fc-link-wa:hover {
-  background: #bb88cc;
+  background: #5416b5;
 }
 .fc-chips {
   margin-top: 2px;
@@ -261,7 +261,7 @@
 }
 .fc-chip:hover {
   border-color: var(--color-brand);
-  background: rgb(168 112 184 / 0.1);
+  background: rgb(127 58 161 / 0.1);
 }
 .fc-chip:active {
   transform: scale(0.97);
@@ -322,7 +322,7 @@
   flex: none;
   border-radius: 999px;
   background: var(--color-brand);
-  color: #12081a;
+  color: #ffffff;
   transition:
     opacity 0.15s,
     transform 0.15s var(--ease-out-soft);

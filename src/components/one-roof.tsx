@@ -110,7 +110,7 @@ export function OneRoof() {
                 aria-checked={together === o.v}
                 onClick={() => flip(o.v)}
                 className={`rounded-full px-4 py-2 transition-[background,color] duration-200 ${
-                  together === o.v ? (o.v ? "bg-brand text-[#12081a]" : "bg-card text-ink shadow-sm") : "text-muted hover:text-ink"
+                  together === o.v ? (o.v ? "bg-brand text-white" : "bg-card text-ink shadow-sm") : "text-muted hover:text-ink"
                 }`}
               >
                 {o.label}
