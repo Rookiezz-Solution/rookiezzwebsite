@@ -233,16 +233,18 @@ export const about = {
       body: "Platforms for the Municipal Corporation of Ooty and NWWA, and clients from Chennai to the UAE.",
     },
   ],
-  // From the team section of the owner's Netlify build (1 Dec 2026). No photos yet, so initials are shown.
+  // From the team section of the owner's Netlify build (1 Dec 2026). To add a photo, put a cut-out picture
+  // (transparent background, head and shoulders) in public/team/ and set photo: "/team/name.webp".
+  // Anyone without a photo gets a marked placeholder.
   leaders: [
-    { name: "Ram Kishore", role: "Founder & CEO" },
-    { name: "Arthy Prenisha P", role: "Operations Head" },
-    { name: "Aiswarya RK", role: "Developer" },
-    { name: "Ayisha Banu", role: "Developer" },
-    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive" },
-    { name: "Praveen Kumar J", role: "Video Editor" },
-    { name: "Shahrukh Khan", role: "Video Editor" },
-  ],
+    { name: "Ram Kishore", role: "Founder & CEO", tag: "Founder & CEO" },
+    { name: "Arthy Prenisha P", role: "Operations Head", tag: "Runs operations" },
+    { name: "Aiswarya RK", role: "Developer", tag: "Writes the code" },
+    { name: "Ayisha Banu", role: "Developer", tag: "Builds the sites" },
+    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive", tag: "Grows the brands" },
+    { name: "Praveen Kumar J", role: "Video Editor", tag: "Cuts the videos" },
+    { name: "Shahrukh Khan", role: "Video Editor", tag: "Edits the stories" },
+  ] as { name: string; role: string; tag: string; photo?: string }[],
 };
 
 export const serviceOptions = [
