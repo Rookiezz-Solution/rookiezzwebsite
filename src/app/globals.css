@@ -153,14 +153,7 @@ body {
   background: var(--color-card);
 }
 /* Speed: a frosted blur behind every panel had to be redrawn on each scroll frame (the light beams
-   behind it are fixed), which made scrolling stutter. Panels are now a touch more solid instead,
-   and only the hero, which barely scrolls, keeps the real blur on larger screens. */
-@media (min-width: 1024px) and (hover: hover) {
-  .hx-hero .glass {
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-  }
-}
+   behind it are fixed), which made scrolling stutter. Panels are now a touch more solid instead. */
 /* Cursor spotlight on glass, driven by --mx / --my set in JS. */
 .glass-spot {
   position: relative;
@@ -294,21 +287,6 @@ body {
 }
 @layer components {
 
-}
-
-/* 3D pawn still frame (see pawn-3d.tsx). Sized by height, like the live camera, so the swap is seamless. */
-.pawn-poster {
-  position: absolute;
-  inset: 0;
-  background: url("/brand/pawn-dark.webp") center / auto 100% no-repeat;
-  transition: opacity 0.5s var(--ease-out-soft);
-  pointer-events: none;
-}
-:root[data-theme="light"] .pawn-poster {
-  background-image: url("/brand/pawn-light.webp");
-}
-[data-ready] > .pawn-poster:not(.is-kept) {
-  opacity: 0;
 }
 
 /* Theme toggle icon swap (CSS only, so the server and browser render the same markup). */
@@ -515,14 +493,4 @@ a:focus-visible > .roll > span + span {
   .site-header[data-hidden="true"] {
     transform: none;
   }
-}
-
-/* Header sitting on a dark colour band (case study pages, light theme): light text, light button. */
-.site-header[data-on-dark] nav a,
-.site-header[data-on-dark] button {
-  color: #f3f1f8;
-}
-:root[data-theme="light"] .site-header[data-on-dark] a[href="/contact"] {
-  color: #1b1430;
-  background: #f3f1f8;
 }

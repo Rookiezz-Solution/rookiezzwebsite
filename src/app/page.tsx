@@ -13,6 +13,7 @@ export default function Home() {
   return (
     <div className="home-glass">
       <Hero />
+      <OneRoof />
       <Stats />
       <ClientStrip />
       <section aria-label="About Rookiezz" className={`${section} pt-0`}>
@@ -27,7 +28,6 @@ export default function Home() {
         </div>
       </section>
       <ProblemSolver />
-      <OneRoof />
       <CaseStudies limit={4} />
       <FeatureBand
         label="Our own products"

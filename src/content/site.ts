@@ -52,9 +52,8 @@ export const tagline = "Ignite the Growth";
 export const hero = {
   eyebrow: tagline,
   title: ["Build the software", "your business runs on."],
-  sub: "Websites, apps, CRM and ERP, planned and built by one senior team. Trusted by city halls and seafood shops alike.",
-  primary: { label: "Start a project", href: "/contact" },
-  secondary: { label: "See our work", href: "/work" },
+  sub: "Websites, apps, CRM and ERP, planned and built by one senior team in Chennai.",
+  primary: { label: "See our work", href: "/work" },
 };
 
 export const services = [

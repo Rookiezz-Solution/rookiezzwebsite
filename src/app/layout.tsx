@@ -15,8 +15,8 @@ const interTight = Inter_Tight({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
-// Rounded face for the Dexiko-inspired sections. Not preloaded while only the home page's lower half uses it.
-const quicksand = Quicksand({ variable: "--font-round", subsets: ["latin"], preload: false });
+// Rounded face for the menu and the Dexiko-inspired sections.
+const quicksand = Quicksand({ variable: "--font-round", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {

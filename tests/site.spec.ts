@@ -173,6 +173,28 @@ test("the pawn section names nine services and lets keyboard users reach them", 
   await expect(roof.locator(".or-note")).not.toContainText("Pick one");
 });
 
+test("the hero's 3D starts, follows the theme, and hands over to the next section", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator("#top"), roof = page.locator("#services");
+  await expect(hero.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /wa\.me\/919894501379/);
+  await expect(hero).toHaveClass(/is-live|is-still/, { timeout: 20_000 });
+  await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "0"); // the next section is still hidden, so the hero can be clicked
+  await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
+  await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await hero.getByRole("link", { name: "See our work" }).click({ trial: true });
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2.25, behavior: "instant" as ScrollBehavior }));
+  await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "1");
+  await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
+});
+
+test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const [hero, roof] = await Promise.all(["#top", "#services"].map((s) => page.locator(s).boundingBox()));
+  expect(hero!.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+  expect(roof!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height - 1);
+});
+
 test("reduced motion shows the pawn section as a still picture with all nine links", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

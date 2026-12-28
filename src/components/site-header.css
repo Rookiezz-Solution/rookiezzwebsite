@@ -1,0 +1,132 @@
+/* Site menu, Dexiko-style: logo, a dark pill of links and a white button, floating over the page.
+   Dark glass in the dark theme, white glass in the light one. */
+.site-header {
+  --sh-pill: rgb(21 10 46 / 0.88);
+  --sh-hover: rgb(255 255 255 / 0.14);
+  --sh-ink: #fff;
+  --sh-line: rgb(255 255 255 / 0.15);
+  --sh-panel: #150a2e;
+  --sh-on: #fff;
+  --sh-on-ink: #0c0516;
+}
+:root[data-theme="light"] .site-header {
+  --sh-pill: rgb(255 255 255 / 0.9);
+  --sh-hover: rgb(84 22 181 / 0.09);
+  --sh-ink: #170a2e;
+  --sh-line: rgb(84 22 181 / 0.18);
+  --sh-panel: #fff;
+  --sh-on: #5416b5;
+  --sh-on-ink: #fff;
+}
+:root[data-theme="light"] .site-header .st-btn {
+  background: #5416b5;
+  color: #fff;
+}
+:root[data-theme="light"] .site-header .st-btn span {
+  background: #fff;
+  color: #5416b5;
+}
+.sh-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px clamp(20px, 4vw, 58px) 0;
+  font-family: var(--font-round), var(--font-sans);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.sh-logo {
+  justify-self: start;
+}
+:root:not([data-theme="light"]) .sh-logo img {
+  filter: brightness(1.45);
+}
+.sh-pill ul {
+  display: flex;
+  padding: 5px;
+  border: 1px solid var(--sh-line);
+  border-radius: 99px;
+  background: var(--sh-pill);
+}
+.sh-pill a {
+  display: block;
+  padding: 11px clamp(10px, 1.35vw, 19px);
+  border-radius: 99px;
+  color: var(--sh-ink);
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sh-pill a[aria-current="page"] {
+  background: var(--sh-on);
+  color: var(--sh-on-ink);
+}
+@media (hover: hover) {
+  .sh-pill a:not([aria-current="page"]):hover {
+    background: var(--sh-hover);
+  }
+}
+.sh-side {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 10px;
+}
+.sh-round {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--sh-line);
+  border-radius: 50%;
+  background: var(--sh-pill);
+  color: var(--sh-ink);
+}
+@media (hover: hover) {
+  .sh-round:hover {
+    background-image: linear-gradient(var(--sh-hover), var(--sh-hover));
+  }
+}
+.site-header .st-btn {
+  font-size: 16px;
+  padding-left: 20px;
+  box-shadow: 0 8px 24px -12px rgb(12 5 22 / 0.5);
+}
+.sh-menu,
+.sh-panel {
+  display: none;
+}
+@media (max-width: 899px) {
+  .sh-bar {
+    grid-template-columns: 1fr auto;
+    padding-top: 14px;
+  }
+  .sh-pill,
+  .site-header .sh-talk {
+    display: none;
+  }
+  .sh-menu {
+    display: grid;
+  }
+  .sh-panel:not([hidden]) {
+    display: block;
+    margin: 10px 12px 0;
+    padding: 10px 22px 22px;
+    border: 1px solid var(--sh-line);
+    border-radius: 24px;
+    background: var(--sh-panel);
+    color: var(--sh-ink);
+    font-family: var(--font-round), var(--font-sans);
+  }
+}
+.sh-link {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sh-line);
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
