@@ -120,7 +120,6 @@ body:has(.home-glass)::before {
 
 /* The glass itself. */
 .home-glass .glass,
-.home-glass .acc-item,
 .home-glass .work-card,
 .home-glass #contact > div,
 body:has(.home-glass) > footer > div:first-child {
@@ -181,12 +180,6 @@ body:has(.home-glass) > footer > div:first-child {
 }
 
 /* Accordions: each question is its own strip of glass. */
-.home-glass .acc-item {
-  margin-bottom: 10px;
-  padding-inline: clamp(18px, 2vw, 28px);
-  border-radius: 20px;
-}
-
 /* Closing call to action. */
 .home-glass #contact {
   border: 0;

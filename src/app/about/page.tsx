@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Kristi, Marcellus } from "next/font/google";
-import { Faq, WhyUs, container } from "@/components/blocks";
+import { Faq, container } from "@/components/blocks";
 import { PhotoStrip } from "@/components/motion-blocks";
 import { ContactCta } from "@/components/sections";
 import { Arrow, TextLink } from "@/components/ui";
+import { WhyUs } from "@/components/why-us";
 import { about, clients, googleReviews, stats, stripPhotos } from "@/content/site";
 import "./about.css";
 
