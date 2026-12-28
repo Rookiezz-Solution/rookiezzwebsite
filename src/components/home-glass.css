@@ -122,7 +122,6 @@ body:has(.home-glass)::before {
 .home-glass .glass,
 .home-glass .acc-item,
 .home-glass .work-card,
-.home-glass .site-card,
 .home-glass #contact > div,
 body:has(.home-glass) > footer > div:first-child {
   border: 1px solid var(--hg-edge);
@@ -177,7 +176,6 @@ body:has(.home-glass) > footer > div:first-child {
 }
 
 /* These overlap each other in 3D, so they are a denser glass to keep the words readable. */
-.home-glass .site-card,
 .home-glass #process article.glass {
   background: var(--hg-fill), color-mix(in srgb, var(--hg-solid) 82%, transparent) !important;
 }

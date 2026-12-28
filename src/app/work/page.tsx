@@ -45,7 +45,7 @@ export default function WorkPage() {
           ))}
         </ul>
       </section>
-      <CardTunnel />
+      <CardTunnel more={{ label: "See all websites", href: "/work/websites" }} />
       <ContactCta />
     </>
   );

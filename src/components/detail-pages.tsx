@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { caseStudies, websites } from "@/content/site";
+import { PlusMinus, glowItem, glowSummary } from "./accordion";
 import {
   appIcons,
   caseStudyImage,
@@ -11,10 +12,7 @@ import { TiltShot } from "./tilt-shot";
 import { caseStudyDetails, serviceList, type Service } from "@/content/pages";
 import {
   PageHeader,
-  PlusMinus,
   container,
-  glowItem,
-  glowSummary,
   section,
 } from "./blocks";
 import { ContactCta } from "./sections";
