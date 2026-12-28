@@ -1,17 +1,20 @@
 import * as THREE from "three";
-import { ramp } from "./scroll-story";
+import { ramp, type Gate } from "./scroll-story";
 
 /**
- * The 3D half of the home hero: a sculpted head with two rings of curved service cards around it, over
- * flowing colour. Nothing runs by itself: render(t) draws one moment, t going from 0 to 1 with the scroll.
- * The page's still pictures (hero-light/dark.webp) are this scene at t = 0.
+ * The 3D half of the home hero: a sculpted head that turns to look, two rings of curved service cards around it, over
+ * flowing colour. Nothing runs by itself: render(t, drift) draws one moment, t going from 0 to 1 with the scroll.
+ * The page's still pictures (hero-light/dark.webp) are this scene at t = 0 with no drift.
  */
 export type HeroScene = {
   resize: (w: number, h: number) => void;
   /** Swaps to the other theme's head and colours, then calls `done` so it can be redrawn. */
   setTheme: (light: boolean, done?: () => void) => void;
-  /** `turn` (0 to 1) moves every card on by one place, `px`/`py` (-1 to 1) lean the view towards the pointer. */
-  render: (t: number, turn: number, px: number, py: number) => void;
+  /**
+   * `drift` is how many cards the rings have moved on by themselves, `px`/`py` (-1 to 1) is where the head looks.
+   * Returns where on the screen the gate card is, for the next section to grow out of.
+   */
+  render: (t: number, drift: number, px: number, py: number) => Gate;
   dispose: () => void;
 };
 
@@ -19,11 +22,19 @@ const TAU = Math.PI * 2;
 const VIEW = 6.98; // world units from top to bottom of the screen at the start
 const RADIUS = 3.05;
 const CARD = { w: 1.72, h: 1.075, corner: 0.139 };
-/** Where the pictures in hero-cards.webp (3 by 3) sit: ring height, how many share the ring, and the first one's angle. */
+/**
+ * Five cards a ring: the nine services from hero-cards.webp (3 by 3), then the gate, which grows into the next section.
+ * The rings are half a step apart, so with the gate in front there is a gap above it and the face shows.
+ */
 const RINGS = [
   { y: 0.62, from: 0, count: 5, start: 0.63 },
-  { y: -0.72, from: 5, count: 4, start: 1.02 },
+  { y: -0.72, from: 5, count: 5, start: 1.258 + TAU / 5 },
 ];
+const GATE = 9;
+/** The moment in the scroll when the gate reaches the front. The next section takes over from there. */
+const GATE_AT = 0.33;
+/** How far the rings have turned when the gate is in front. */
+const GATE_FRONT = 1.258;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const FLOW = /* glsl */ `
@@ -59,9 +70,33 @@ function bentCard(slot: number) {
     const x = pos.getX(i), a = x / RADIUS;
     local.set([x, pos.getY(i)], i * 2);
     pos.setXYZ(i, Math.sin(a) * RADIUS, pos.getY(i), Math.cos(a) * RADIUS - RADIUS);
-    uv.setXY(i, ((slot % 3) + uv.getX(i)) / 3, 1 - (Math.floor(slot / 3) + 1 - uv.getY(i)) / 3);
+    if (slot !== GATE) uv.setXY(i, ((slot % 3) + uv.getX(i)) / 3, 1 - (Math.floor(slot / 3) + 1 - uv.getY(i)) / 3);
   }
   g.setAttribute("local", new THREE.BufferAttribute(local, 2));
+  return g;
+}
+
+/**
+ * The head, as a closed shape the picture is wrapped round. hero-head.bin holds HEAD.rows rings of HEAD.cols points,
+ * each x, y, depth and the picture position, in picture pixels (1100 by 1150).
+ */
+const HEAD = { rows: 88, cols: 96, x: 555, y: 560 };
+function headShape(raw: Int16Array, unit: number) {
+  const n = HEAD.rows * HEAD.cols, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), index: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const [x, y, z, u, v] = raw.subarray(i * 5, i * 5 + 5);
+    pos.set([(x - HEAD.x) * unit, (HEAD.y - y) * unit, z * unit], i * 3);
+    uv.set([u / 1100, 1 - v / 1150], i * 2);
+  }
+  for (let r = 0; r < HEAD.rows - 1; r++)
+    for (let c = 0; c < HEAD.cols; c++) {
+      const a = r * HEAD.cols + c, b = r * HEAD.cols + ((c + 1) % HEAD.cols);
+      index.push(a, a + HEAD.cols, b, b, a + HEAD.cols, b + HEAD.cols);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setIndex(index);
   return g;
 }
 
@@ -124,15 +159,44 @@ export async function createHeroScene(canvas: HTMLCanvasElement, coarse: boolean
   backdrop.renderOrder = -10;
   scene.add(backdrop);
 
-  const [face, sheet] = await Promise.all([head(light), picture("/brand/hero-cards.webp")]);
+  const [face, sheet, gatePicture, shape] = await Promise.all([
+    head(light),
+    picture("/brand/hero-cards.webp"),
+    picture("/brand/hero-gate.webp"),
+    fetch("/brand/hero-head.bin").then((r) => {
+      if (!r.ok) throw new Error("hero head missing");
+      return r.arrayBuffer();
+    }),
+  ]);
 
   const world = new THREE.Group();
   scene.add(world);
-  // The head is a cut-out picture standing in the middle of the rings.
-  const px = VIEW / 810, size = { w: 1100 * 0.405 * px, h: 1150 * 0.405 * px };
-  const skin = new THREE.MeshBasicMaterial({ map: face, transparent: true, alphaTest: 0.03 });
-  const bust = new THREE.Mesh(new THREE.PlaneGeometry(size.w, size.h), skin);
+  // The jumper is a flat cut-out picture; the head stands in its collar and turns.
+  const px = VIEW / 810, unit = 0.405 * px, size = { w: 1100 * unit, h: 1150 * unit };
   const crown = VIEW / 2 - 434 * px; // the top of the head, just under the buttons
+  const bust = new THREE.Group();
+  const skin = new THREE.MeshBasicMaterial({ map: face, side: THREE.DoubleSide });
+  const skull = new THREE.Mesh(headShape(new Int16Array(shape), unit), skin);
+  skull.position.set((HEAD.x - 550) * unit, (575 - HEAD.y) * unit, 0);
+  const cloth = new THREE.ShaderMaterial({
+    transparent: true,
+    depthTest: false,
+    uniforms: { map: { value: face } },
+    vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    // Only what is below the curved top edge of the collar.
+    fragmentShader: /* glsl */ `
+      uniform sampler2D map;
+      varying vec2 vUv;
+      void main() {
+        vec2 p = vec2(vUv.x * 1100.0, (1.0 - vUv.y) * 1150.0);
+        float q = (p.x - 531.0) / 117.0;
+        vec4 c = texture2D(map, vUv);
+        gl_FragColor = vec4(c.rgb, c.a * smoothstep(-1.0, 1.0, p.y - 674.0 - 13.0 * (1.0 - q * q)));
+      }`,
+  });
+  const jumper = new THREE.Mesh(new THREE.PlaneGeometry(size.w, size.h), cloth);
+  jumper.renderOrder = 1;
+  bust.add(skull, jumper);
   scene.add(bust);
 
   const rings = new THREE.Group();
@@ -140,11 +204,11 @@ export async function createHeroScene(canvas: HTMLCanvasElement, coarse: boolean
   world.add(rings);
   const cards = RINGS.flatMap((r) =>
     Array.from({ length: r.count }, (_, i) => {
-      const uniforms = { map: { value: sheet }, alpha: { value: 1 } };
+      const slot = r.from + i, uniforms = { map: { value: slot === GATE ? gatePicture : sheet }, alpha: { value: 1 } };
       const m = new THREE.ShaderMaterial({ ...CARD_SHADER, uniforms, transparent: true, side: THREE.DoubleSide });
-      const mesh = new THREE.Mesh(bentCard(r.from + i), m);
+      const mesh = new THREE.Mesh(bentCard(slot), m);
       rings.add(mesh);
-      return { mesh, alpha: uniforms.alpha, angle: (i / r.count) * TAU + r.start, step: TAU / r.count, y: r.y };
+      return { mesh, gate: slot === GATE, alpha: uniforms.alpha, angle: (i / r.count) * TAU + r.start, y: r.y };
     }),
   );
   const orbits = RINGS.map((r, i) => {
@@ -157,9 +221,19 @@ export async function createHeroScene(canvas: HTMLCanvasElement, coarse: boolean
   const tint = (l: boolean) => orbits.forEach((o) => o.m.color.set(l ? 0x7f3aa1 : 0xf0dcff));
   tint(light);
 
+  const gate = cards.find((c) => c.gate)!.mesh, corner = new THREE.Vector3();
+  const onScreen = (x: number) => {
+    corner.set(Math.sin(x / RADIUS) * RADIUS, 0, Math.cos(x / RADIUS) * RADIUS - RADIUS);
+    gate.localToWorld(corner).project(camera);
+    return { x: ((corner.x + 1) / 2) * view.w, y: ((1 - corner.y) / 2) * view.h };
+  };
+
   let dead = false, wanted = light;
+  const view = { w: 1, h: 1 };
   return {
     resize(w, h) {
+      view.w = w;
+      view.h = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -174,28 +248,37 @@ export async function createHeroScene(canvas: HTMLCanvasElement, coarse: boolean
       void head(l).then((map) => {
         if (dead || wanted !== l) return;
         skin.map = map;
+        cloth.uniforms.map.value = map;
         flow.uniforms.light.value = l ? 1 : 0;
         tint(l);
         done?.();
       });
     },
-    render(t, turn, lookX, lookY) {
-      const near = ramp(0.22, 0.5, t), fade = 1 - ramp(0.6, 0.74, t);
-      flow.uniforms.t.value = t * 2.2;
+    render(t, drift, lookX, lookY) {
+      const near = ramp(0.16, 0.5, t), fade = 1 - ramp(0.5, 0.66, t);
+      flow.uniforms.t.value = t * 2.2 + drift * 0.35;
+      // The rings move on one card at a time, resting where no card is in front of the face,
+      // until the scroll takes over and brings the gate round to the front by the shorter way.
+      const step = Math.floor(drift), from = GATE_FRONT + ((step - 1 + ramp(0.5, 1, drift - step)) * TAU) / 5;
+      const turn = mix(from, GATE_FRONT + Math.round((from - GATE_FRONT) / TAU) * TAU, ramp(0, GATE_AT, t));
       for (const c of cards) {
-        const a = c.angle - t * 2.1 - turn * c.step;
+        const a = c.angle - turn;
         c.mesh.position.set(Math.sin(a) * RADIUS, c.y, Math.cos(a) * RADIUS);
         c.mesh.rotation.y = a;
         c.mesh.renderOrder = Math.cos(a) > 0 ? 5 + Math.cos(a) : -2 + Math.cos(a); // behind or in front of the head
-        c.alpha.value = fade;
+        c.alpha.value = c.gate ? 1 : fade;
       }
       orbits.forEach((o) => (o.m.opacity = o.strength * fade));
       world.rotation.set(lookY * 0.03, lookX * 0.07, 0);
-      bust.position.set((550 - 533) * 0.405 * px + lookX * 0.03, crown - size.h / 2 + 20 * 0.405 * px, 0);
+      // The picture was taken with the face turned a little to the right, so straight ahead is a little to the left.
+      skull.rotation.set(THREE.MathUtils.clamp(lookY - 0.3, -1, 0.7) * 0.24, -0.22 + lookX * (lookX < 0 ? 0.6 : 0.78), 0, "YXZ");
+      bust.position.set((550 - 533) * unit + lookX * 0.03, crown - size.h / 2 + 20 * unit, 0);
       const y = mix(0, -1.35, near);
       camera.position.set(0, y, mix(14, 10.6, near));
       camera.lookAt(0, y, 0);
       renderer.render(scene, camera);
+      const l = onScreen(-CARD.w / 2), r = onScreen(CARD.w / 2), m = onScreen(0);
+      return { x: m.x, y: m.y, w: Math.hypot(r.x - l.x, r.y - l.y), tilt: Math.atan2(r.y - l.y, r.x - l.x) };
     },
     dispose() {
       dead = true;
@@ -206,6 +289,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement, coarse: boolean
         }
       });
       sheet.dispose();
+      gatePicture.dispose();
       Object.values(heads).forEach((p) => void p.then((x) => x.dispose()));
       renderer.dispose();
     },
