@@ -402,3 +402,28 @@ test.describe("services page", () => {
     for (const link of await page.locator(".sv-list article a").all()) await expect(link).toHaveCSS("opacity", "1");
   });
 });
+
+test("the home page ends on its own footer, and other pages keep the shared one", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await expect(footer).toHaveCount(1);
+  await expect(footer.locator('a[href^="tel:"]').nth(0)).toHaveAttribute("href", "tel:+919894501379");
+  await expect(footer.locator('a[href^="tel:"]').nth(1)).toHaveAttribute("href", "tel:+919894112826");
+  await expect(footer.getByRole("link", { name: "Careers" })).toHaveAttribute("href", "/careers/");
+  await expect(footer.getByRole("link", { name: "Refunds" })).toHaveAttribute("href", "/cancellation-refund-policy/");
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "/contact/");
+  await expect(contact.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+  await footer.getByRole("link", { name: "Careers" }).click();
+  await expect(page).toHaveURL(/\/careers\/$/);
+  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(page.locator("footer")).not.toHaveClass(/cl-foot/);
+});
+
+test("with reduced motion the rocket at the end of the home page is already standing", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await expect(page.locator(".cl-rocket")).toBeVisible();
+  await expect(page.locator("#contact")).not.toHaveClass(/is-/);
+});
