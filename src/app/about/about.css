@@ -47,11 +47,13 @@
 }
 
 .ab #why-title,
+.ab #faq-title,
 .ab #contact-title,
 .ab summary {
   letter-spacing: -0.015em;
 }
 .ab #why-title,
+.ab #faq-title,
 .ab #contact-title {
   line-height: 1.12;
 }

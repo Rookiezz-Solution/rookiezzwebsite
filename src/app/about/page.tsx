@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Kristi, Marcellus } from "next/font/google";
-import { WhyUs, container } from "@/components/blocks";
+import { Faq, WhyUs, container } from "@/components/blocks";
 import { PhotoStrip } from "@/components/motion-blocks";
 import { ContactCta } from "@/components/sections";
 import { Arrow, TextLink } from "@/components/ui";
@@ -187,6 +187,7 @@ export default function AboutPage() {
       </section>
 
       <WhyUs />
+      <Faq />
       <ContactCta />
     </div>
   );

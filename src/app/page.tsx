@@ -1,4 +1,4 @@
-import { Faq, WhyUs } from "@/components/blocks";
+import { WhyUs } from "@/components/blocks";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
@@ -24,7 +24,6 @@ export default function Home() {
       <Process />
       <Testimonials />
       <GoogleReviews limit={6} />
-      <Faq />
       <ContactCta />
     </div>
   );

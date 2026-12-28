@@ -1,0 +1,199 @@
+/* The websites we launched, flying past the headline, in the Dexiko-inspired look. Follows the theme.
+   Plain global classes with a tw- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.tw {
+  --tw-muted: #cbb9e0;
+  --tw-ray: #c99ae0;
+  --tw-glow: radial-gradient(closest-side, #5416b5, rgb(58 18 135 / 0.55) 48%, rgb(42 15 102 / 0));
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .tw {
+  --tw-muted: #5d4f78;
+  --tw-ray: #5416b5;
+  --tw-glow: radial-gradient(closest-side, #c4a6f5, rgb(212 190 250 / 0.6) 48%, rgb(226 211 250 / 0));
+}
+.tw-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.tw-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tw-glow);
+}
+.tw-rays {
+  display: none;
+}
+.tw-head {
+  padding-inline: 20px;
+  text-align: center;
+}
+.tw-eye {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 620;
+}
+.tw-eye::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a45ad0;
+}
+.tw h2 {
+  margin: 16px 0 18px;
+  font-family: inherit;
+  font-size: clamp(48px, 7.2vw, 104px);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.tw h2 span {
+  display: block;
+  font-weight: 500;
+}
+.tw-hint {
+  color: var(--tw-muted);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 560;
+}
+.tw-cards a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 30px 60px -24px rgb(12 5 22 / 0.55);
+}
+.tw-cards a:focus-visible {
+  outline: 3px solid #a45ad0;
+  outline-offset: 4px;
+}
+.tw-cards img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+.tw-cards a > span {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: #fff;
+  color: #170a2e;
+  font-size: 16px;
+  font-weight: 660;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Reduced motion: a plain grid. */
+@media (prefers-reduced-motion: reduce) {
+  .tw-stage {
+    padding: clamp(56px, 6.5vw, 96px) 24px;
+  }
+  .tw-hint {
+    display: none;
+  }
+  .tw-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    max-width: 1280px;
+    margin: 40px auto;
+  }
+  .tw-more {
+    text-align: center;
+  }
+}
+
+/* The section sticks and scrolling flies you through. Must match MOVING in card-tunnel.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .tw {
+    height: 480svh;
+  }
+  .tw-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .tw-rays {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: var(--tw-ray);
+    will-change: transform, opacity;
+  }
+  .tw-head,
+  .tw-more {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 100; /* in front of every website */
+    pointer-events: none;
+  }
+  .tw-head {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .tw h2 {
+    font-size: calc(104px * var(--k, 1));
+  }
+  .is-tall.tw h2 {
+    font-size: calc(56px * var(--k, 1));
+  }
+  .tw-more {
+    top: calc(50% + 78px * var(--k, 1) + 34px);
+    text-align: center;
+    opacity: 0;
+    translate: 0 16px;
+  }
+  .is-tall .tw-more {
+    top: calc(50% + 46px * var(--k, 1) + 34px);
+  }
+  .tw-more,
+  .tw-hint {
+    transition:
+      opacity 0.35s var(--ease-out-soft),
+      translate 0.45s var(--ease-out-soft);
+  }
+  .is-end .tw-more {
+    opacity: 1;
+    translate: none;
+  }
+  .is-end .tw-more a {
+    pointer-events: auto;
+  }
+  .is-end .tw-hint {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+  .tw-cards {
+    position: absolute;
+    inset: 0;
+    perspective: calc(900px * var(--k, 1));
+  }
+  .tw-cards li {
+    --w: calc(520px * var(--k, 1));
+    position: absolute;
+    left: calc(50% - var(--w) / 2);
+    top: calc(50% - var(--w) * 0.3125);
+    width: var(--w);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .is-tall .tw-cards li {
+    --w: calc(300px * var(--k, 1));
+  }
+}
