@@ -211,6 +211,21 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
 });
 
+test("the latest work row moves sideways and reaches every case study", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const row = page.locator(".cs-row");
+  const last = row.getByRole("link", { name: /Healthy Grow/ });
+  await expect(row.getByRole("link")).toHaveCount(6);
+  await expect(last).toHaveAttribute("href", /\/work\/healthy-grow/);
+  await page.locator("#case-studies").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  await expect(row.getByRole("link").first()).toBeInViewport({ ratio: 0.5 });
+  await expect(last).not.toBeInViewport();
+  if (isMobile) await row.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+  else await page.locator("#case-studies").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
+  await expect(page.locator(".cs-note")).toBeInViewport({ ratio: 0.9 });
+  await expect(page.locator(".cs-bar i")).toHaveCSS("transform", /matrix\((1|0\.99\d*), 0, 0, 1, 0, 0\)/);
+});
+
 test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

@@ -76,7 +76,7 @@ export function ProblemSolver() {
 
 function Fix({ p }: { p: Problem }) {
   // A number sits on the picture only when both are about the same client.
-  const client = p.image?.caption.split(",")[0];
+  const client = p.image?.caption?.split(",")[0];
   const onPicture = !!client && !!p.result?.label.includes(client);
   return (
     <div className="pp-fix">
@@ -114,8 +114,8 @@ function Picture({ p, children }: { p: Problem; children: React.ReactNode }) {
     return (
       <figure className="pp-pic">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" className={p.image.url ? undefined : "pp-whole"} />
-        <figcaption>{children}</figcaption>
+        <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" className={p.image.url ? undefined : p.image.caption ? "pp-whole" : "pp-drawn"} />
+        {p.image.caption && <figcaption>{children}</figcaption>}
       </figure>
     );
   if (p.mock === "apps")

@@ -1,7 +1,8 @@
-import { CaseStudies, Faq, WhyUs } from "@/components/blocks";
+import { Faq, WhyUs } from "@/components/blocks";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
+import { LatestWork } from "@/components/latest-work";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
 import { TeamNumbers } from "@/components/team-numbers";
@@ -15,7 +16,7 @@ export default function Home() {
       <OneRoof />
       <TeamNumbers />
       <ProblemSolver />
-      <CaseStudies limit={4} />
+      <LatestWork />
       <FeatureBand
         label="Our own products"
         title="Clinic and retail software, ready to run this week."

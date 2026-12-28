@@ -12,7 +12,7 @@ export type Problem = {
   pain: string;
   fix: string[];
   services: { label: string; slug: string }[];
-  image?: { src: string; alt: string; caption: string; url?: string };
+  image?: { src: string; alt: string; /** Under the picture. Leave out when the picture speaks for itself. */ caption?: string; url?: string };
   /** Shown instead of an image when there's no client screenshot for this one. */
   mock?: "chat" | "apps";
   result?: { value: string; label: string; href?: string };
@@ -28,7 +28,7 @@ export const problems: Problem[] = [
       { label: "Website development", slug: "website-development" },
       { label: "SEO", slug: "seo" },
     ],
-    image: { src: siteShot("Yathills"), alt: "Yathills real estate website home page", caption: "Yathills, real estate", url: "https://yathills.com/" },
+    image: { src: "/work/covers/found-first.webp", alt: "A search for the best shop near me, with your business as the first result" },
     result: { value: "3x", label: "lead growth for Yathills", href: "/work/yathills" },
   },
   {
@@ -76,7 +76,8 @@ export const problems: Problem[] = [
       { label: "Branding & identity", slug: "branding" },
       { label: "Video production", slug: "video-production" },
     ],
-    image: { src: "/work/wooden-trolley-brand.jpg", alt: "Wooden Trolley logo on a round brand tag", caption: "Wooden Trolley, brand identity" },
+    // Another designer's work for the brand Lonyr. The owner confirmed permission to show it here (2026-12-28); never caption it as ours.
+    image: { src: "/work/covers/brand-board.webp", alt: "A brand board: one logo and colour set across packaging, a bag, a label and a card" },
   },
   {
     id: "repetitive",

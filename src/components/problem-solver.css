@@ -271,6 +271,9 @@
 .pp-pic > img.pp-whole {
   object-position: 50% 50%;
 }
+.pp-pic > img.pp-drawn {
+  object-position: 50% 0;
+}
 .pp-pic figcaption {
   position: relative;
   margin-top: auto;
