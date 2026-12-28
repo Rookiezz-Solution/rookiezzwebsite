@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PlusMinus, container, glowItem, glowSummary, section } from "./blocks";
+import { PlusMinus, glowItem, glowSummary } from "./accordion";
+import { container, section } from "./blocks";
 import { Button, SectionHeading } from "./ui";
 import { products, type Product, type ProductLink } from "@/content/products";
 

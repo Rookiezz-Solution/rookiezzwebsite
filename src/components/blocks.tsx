@@ -1,8 +1,10 @@
 import { caseStudyDetails } from "@/content/pages";
 import { WorkGrid, type WorkItem } from "@/components/work-grid";
-import { caseStudies, faq, stats, whyUs } from "@/content/site";
+import { caseStudies, faq, stats } from "@/content/site";
 import { caseStudyImage } from "@/content/solutions";
+import { PlusMinus, glowItem, glowSummary } from "./accordion";
 import { Eyebrow, SectionHeading, SplitWords } from "./ui";
+import { WhyRows } from "./why-rows";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export const container = "mx-auto max-w-[1280px] px-6";
@@ -84,26 +86,6 @@ export function Stats() {
   );
 }
 
-/** Clay-style accordion: flat rows on hairlines, big type, a chevron that turns when open. */
-export const glowItem = "acc-item group border-b border-hair first:border-t";
-export const glowSummary =
-  "flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-[clamp(20px,2vw,26px)] font-medium leading-snug tracking-[-0.02em] transition-colors hover:text-brand-soft [&::-webkit-details-marker]:hidden";
-
-export function PlusMinus() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 20 20"
-      className="size-5 shrink-0 text-muted transition-transform duration-300 ease-out-soft group-open:rotate-180 motion-reduce:transition-none"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function WhyUs() {
   return (
     <section aria-labelledby="why-title" className={section}>
@@ -115,17 +97,7 @@ export function WhyUs() {
             title="The people who plan it are the people who build it."
           />
         </div>
-        <div data-reveal>
-          {whyUs.map((w, i) => (
-            <details key={w.title} name="why" open={i === 0} className={glowItem}>
-              <summary className={glowSummary}>
-                {w.title}
-                <PlusMinus />
-              </summary>
-              <p className="max-w-xl pb-7 text-lg leading-relaxed text-muted">{w.body}</p>
-            </details>
-          ))}
-        </div>
+        <WhyRows />
       </div>
     </section>
   );

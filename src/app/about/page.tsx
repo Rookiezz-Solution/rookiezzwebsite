@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader, Stats, WhyUs, container, section } from "@/components/blocks";
+import { Faq, PageHeader, Stats, WhyUs, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
 import { SectionHeading } from "@/components/ui";
 import { PhotoStrip } from "@/components/motion-blocks";
@@ -73,6 +73,7 @@ export default function AboutPage() {
         </div>
       </section>
       <WhyUs />
+      <Faq />
       <ContactCta />
     </>
   );
