@@ -348,7 +348,7 @@ export const caseStudies = [
   },
 ];
 
-/** Home page: who we are, above the numbers, client logos and work pictures. */
+/** Home page: who we are, above the numbers and client logos. */
 export const team = {
   label: "About Rookiezz",
   title: ["One Chennai team.", "From idea to growth."],
@@ -357,7 +357,7 @@ export const team = {
 };
 
 /**
- * Pictures for the drifting photo strip (home and About). For now these are client websites we built.
+ * Pictures for the drifting photo strip (About page). For now these are client websites we built.
  * REVIEW: swap in real team and office photos when the owner sends them (public/team/*.webp).
  */
 export const stripPhotos = [

@@ -1,11 +1,11 @@
-import { clients, stats, stripPhotos, team } from "@/content/site";
+import { clients, stats, team } from "@/content/site";
 import { ArrowButton } from "./story-parts";
 import "./team-numbers.css";
 
-/** A row that drifts sideways forever: the list twice, the second copy hidden from screen readers. */
-function Drift({ className, children }: { className: string; children: (copy: boolean) => React.ReactNode }) {
+/** The client logos: a row that drifts sideways forever: the list twice, the second copy hidden from screen readers. */
+function Drift({ children }: { children: (copy: boolean) => React.ReactNode }) {
   return (
-    <div className={`tn-drift ${className}`}>
+    <div className="tn-logos">
       <ul>
         {children(false)}
         {children(true)}
@@ -14,7 +14,7 @@ function Drift({ className, children }: { className: string; children: (copy: bo
   );
 }
 
-/** Home page, after "All under one roof": who we are, the numbers, client logos and pictures of the work. */
+/** Home page, after "All under one roof": who we are, the numbers and client logos. */
 export function TeamNumbers() {
   return (
     <section aria-labelledby="team-title" className="tn">
@@ -43,7 +43,7 @@ export function TeamNumbers() {
 
       <div className="tn-clients">
         <p>Trusted by</p>
-        <Drift className="tn-logos">
+        <Drift>
           {(copy) =>
             clients.map((c) => (
               <li key={`${copy}-${c.name}`} aria-hidden={copy || undefined}>
@@ -57,18 +57,6 @@ export function TeamNumbers() {
           }
         </Drift>
       </div>
-
-      <Drift className="tn-work">
-        {(copy) =>
-          stripPhotos.map((p) => (
-            <li key={`${copy}-${p.src}`} aria-hidden={copy || undefined}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={copy ? "" : p.alt} loading="lazy" />
-              <span aria-hidden>{p.name}</span>
-            </li>
-          ))
-        }
-      </Drift>
     </section>
   );
 }
