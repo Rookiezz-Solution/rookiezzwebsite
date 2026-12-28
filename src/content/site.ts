@@ -161,6 +161,28 @@ export const legal = [
   { label: "Delivery Policy", href: "/delivery-policy", slug: "delivery-policy", title: "Delivery Policy" },
 ] as const;
 
+/** The Services page. One picture each, in public/services/<slug>.webp (and -sm). The app screens in them show sample data. */
+export const servicesStory = {
+  title: ["Everything your", "business needs", "to grow online."],
+  /** Buttons under the headline: the first service of each kind. */
+  jumps: [
+    { label: "Build", slug: "website-development" },
+    { label: "Brand", slug: "branding" },
+    { label: "Grow", slug: "seo" },
+  ],
+  items: [
+    { slug: "ai-solutions", title: ["AI products", "& solutions"], tags: ["Chatbots", "Document reading", "Automation"] },
+    { slug: "website-development", title: ["Website", "development"], tags: ["Business sites", "Online stores", "Speed"] },
+    { slug: "web-app-development", title: ["Web app", "development"], tags: ["Portals", "Booking systems", "Dashboards"] },
+    { slug: "mobile-app-development", title: ["Mobile apps", "for Android & iOS"], tags: ["Delivery", "Booking", "Field teams"] },
+    { slug: "custom-software", title: ["Custom software", "ERP & CRM"], tags: ["Stock", "Billing", "Accounts"] },
+    { slug: "branding", title: ["Branding", "& identity"], tags: ["Logo", "Brand guide", "Packaging"] },
+    { slug: "seo", title: ["SEO", "& Google Maps"], tags: ["Local search", "Business Profile", "Content"] },
+    { slug: "google-meta-ads", title: ["Google", "& Meta ads"], tags: ["Search ads", "Instagram", "Lead tracking"] },
+    { slug: "video-production", title: ["Video", "production"], tags: ["Reels", "Ad films", "Brand stories"] },
+  ],
+};
+
 export const servicesPage = {
   intro:
     "We help businesses grow through smart technology, creative solutions and modern digital strategy. Pick one service or let us run the whole stack.",

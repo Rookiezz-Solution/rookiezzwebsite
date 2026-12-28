@@ -315,3 +315,46 @@ test.describe("theme", () => {
     await expect(html).toHaveAttribute("data-theme", "dark");
   });
 });
+
+test.describe("services page", () => {
+  test("lists nine services, each with a picture and a link to its own page", async ({ page }) => {
+    await page.goto("/services");
+    const cards = page.locator(".sv-list article");
+    await expect(cards).toHaveCount(9);
+    const links = await cards.locator("a").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+    expect(new Set(links).size).toBe(9);
+    for (const href of [...links, ...(await cards.locator("img").evaluateAll((all) => all.map((i) => i.getAttribute("src")!)))]) {
+      expect((await page.request.get(href)).status(), href).toBe(200);
+    }
+  });
+
+  test("the jump buttons and links with a # bring up their service", async ({ page }) => {
+    await page.goto("/services");
+    await page.getByRole("navigation", { name: "Jump to a service" }).getByRole("link", { name: "Brand" }).click();
+    const seen = (slug: string) => page.locator(`#${slug}`).getByRole("link", { name: "Explore service" });
+    await expect(seen("branding")).toBeInViewport({ timeout: 10_000 });
+    await expect(seen("branding")).toHaveCSS("opacity", "1");
+    await page.goto("/services#seo");
+    await page.reload();
+    await expect(seen("seo")).toBeInViewport({ timeout: 10_000 });
+    await expect(seen("seo")).toHaveCSS("opacity", "1");
+  });
+
+  test("keyboard users see the service they have reached", async ({ page, isMobile }) => {
+    test.skip(isMobile, "the services are not pinned on phones");
+    await page.goto("/services");
+    const links = page.locator(".sv-list article a");
+    await links.nth(4).focus();
+    await page.keyboard.press("Tab");
+    await expect(links.nth(5)).toBeFocused();
+    await expect(links.nth(5)).toHaveCSS("opacity", "1");
+    await expect(links.nth(4)).toHaveCSS("opacity", "0");
+  });
+
+  test("reduced motion shows everything at once, without the long scroll", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/services");
+    for (const step of await page.locator(".sv-steps li").all()) await expect(step).toHaveCSS("opacity", "1");
+    for (const link of await page.locator(".sv-list article a").all()) await expect(link).toHaveCSS("opacity", "1");
+  });
+});
