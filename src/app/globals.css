@@ -71,6 +71,12 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  /* A slim scroll bar in the page's own colours, not a white strip down the right side. */
+  scrollbar-width: thin;
+  scrollbar-color: #7f3aa1 #150a2e;
+}
+:root[data-theme="light"] {
+  scrollbar-color: #a98fd6 #e9dffa;
 }
 
 body {
