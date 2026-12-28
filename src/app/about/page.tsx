@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { PageHeader, Stats, WhyUs, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
 import { SectionHeading } from "@/components/ui";
-import { about, tagline } from "@/content/site";
+import { PhotoStrip } from "@/components/motion-blocks";
+import { about, stripPhotos, tagline } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -15,6 +16,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader label="About us" title="From college freelancers to your technology partner." intro={about.intro} />
+      <div className="pb-[clamp(32px,4vw,64px)]">
+        <PhotoStrip photos={stripPhotos} />
+      </div>
       <Stats />
 
       <section aria-labelledby="story-title" className={section}>

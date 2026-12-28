@@ -139,15 +139,20 @@ export const testimonials = [
   },
 ];
 
-export const clientNames = [
-  "Indian Navy NWWA",
-  "K2V",
-  "Uolo",
-  "Victory Logistics",
-  "Brainways Tech",
-  "Assault Winery",
-  "Kutty Nadar Jewellery",
-  "PK Digitals",
+/** Clients for the "Trusted by" grid. `logo` is a white mask in public/clients/logos (tinted in CSS); no logo shows the name. */
+export const clients: { name: string; logo?: string; w?: number }[] = [
+  { name: "Raji Fancy", logo: "/clients/logos/raji-fancy.png", w: 150 },
+  { name: "Victory Logistics", logo: "/clients/logos/victory-logistics.png", w: 64 },
+  { name: "Blutyga", logo: "/clients/logos/blutyga.png", w: 124 },
+  { name: "Vanavi", logo: "/clients/logos/vanavi.png", w: 116 },
+  { name: "Uolo", logo: "/clients/logos/uolo.png", w: 46 },
+  { name: "HK Foods", logo: "/clients/logos/hk-foods.png", w: 120 },
+  { name: "PK Digitals", logo: "/clients/logos/pk-digitals.png", w: 132 },
+  { name: "Indian Navy NWWA" },
+  { name: "K2V" },
+  { name: "Brainways Tech" },
+  { name: "Assault Winery" },
+  { name: "Kutty Nadar Jewellery" },
 ];
 
 export const legal = [
@@ -284,6 +289,7 @@ export const processDetail = [
 export const caseStudies = [
   {
     client: "Municipal Corporation of Ooty",
+    category: "Software",
     type: "Citizen service portal",
     metric: "3x",
     metricLabel: "faster complaint resolution",
@@ -293,6 +299,7 @@ export const caseStudies = [
   },
   {
     client: "NWWA",
+    category: "Software",
     type: "Workflow automation",
     metric: "80%",
     metricLabel: "less manual work",
@@ -301,16 +308,26 @@ export const caseStudies = [
     quote: "Rookiezz replaced months of manual coordination with automated workflows.",
   },
   {
-    client: "K2V Seafood",
-    type: "eCommerce platform",
-    metric: "340%",
-    metricLabel: "revenue growth",
-    body: "Took a traditional seafood business online with variable weight pricing, online ordering and automated order management.",
-    points: ["Variable weight and cleaning pricing", "Mobile-first ordering", "Automated orders"],
-    quote: "Turned our traditional seafood business into a thriving online store.",
+    client: "Raji Fancy",
+    type: "Jewellery online store",
+    category: "eCommerce",
+    metric: "78,000+",
+    metricLabel: "happy customers",
+    body: "A Chennai jewellery shop selling temple, bridal and daily-wear pieces online and in store. Shoppers browse by category or budget and order in a few taps.",
+    points: ["Shop by category and by budget", "One store online and offline", "4.8\u2605 customer rating"],
+  },
+  {
+    client: "HK Foods",
+    type: "Homemade food online store",
+    category: "eCommerce",
+    metric: "5.0\u2605",
+    metricLabel: "product ratings",
+    body: "Hema's Kitchen Foods sells homemade health mixes, podis, masalas and postpartum foods from Chennai. The new store lets families order traditional recipes online.",
+    points: ["Shop by category", "Combos and limited-time offers", "Customer reviews on every product"],
   },
   {
     client: "Yathills",
+    category: "Marketing",
     type: "Website + digital marketing",
     metric: "3x",
     metricLabel: "lead growth",
@@ -319,6 +336,7 @@ export const caseStudies = [
   },
   {
     client: "Healthy Grow",
+    category: "eCommerce",
     type: "eCommerce + CRM",
     metric: "60%",
     metricLabel: "more engagement",
@@ -328,8 +346,27 @@ export const caseStudies = [
   },
 ];
 
+/** Instrument-style statement on the home page; words light up as it scrolls. */
+export const statement =
+  "We’re a Chennai team of designers and engineers. We plan, build and grow websites, apps and software for 50+ businesses, so they can ignite the growth they’ve been waiting for.";
+
+/**
+ * Pictures for the drifting photo strip (home and About). For now these are client websites we built.
+ * REVIEW: swap in real team and office photos when the owner sends them (public/team/*.webp).
+ */
+export const stripPhotos = [
+  { src: "/work/raji-fancy.webp", alt: "Raji Fancy jewellery store website" },
+  { src: "/work/hk-foods.webp", alt: "Hema's Kitchen Foods online store" },
+  { src: "/work/yathills.webp", alt: "Yathills real estate website" },
+  { src: "/work/gravity-fitness-uae.webp", alt: "Gravity Fitness UAE website" },
+  { src: "/work/magizhan-auto-tech.webp", alt: "Magizhan Auto Tech website" },
+  { src: "/work/stain-dairy-touch.webp", alt: "Stain Dairy Touch website" },
+  { src: "/work/dr-karthika-ent-clinic.webp", alt: "Dr Karthika ENT Clinic website" },
+  { src: "/work/greysquare-international.webp", alt: "Greysquare International website" },
+];
+
 export const websites = [
-  { name: "Raji Fancy", url: "https://rajifancy.com/", sector: "Fashion & retail", body: "Fashion store with online ordering." },
+  { name: "Raji Fancy", url: "https://rajifancy.com/", sector: "Jewellery & retail", body: "Jewellery store selling online and in store." },
   { name: "L2S (Veer Vil)", url: "https://veervilprivatelimited.com/", sector: "Manufacturing", body: "B2B catalogue for an industrial manufacturer." },
   { name: "Greysquare International", url: "https://greysquareinternational.com/", sector: "International trade", body: "Global trading and commodity management." },
   { name: "RK Constructions", url: "https://rkconstructionandinfra.in/", sector: "Construction", body: "Project showcase and lead generation." },

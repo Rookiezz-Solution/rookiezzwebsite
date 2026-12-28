@@ -241,18 +241,34 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     result: "80% less manual work, processing five times faster, and more than 10,000 records managed securely.",
   },
   {
-    slug: "k2v-seafood",
-    client: "K2V Seafood",
-    sector: "Food retail",
-    services: ["eCommerce website", "Order automation"],
+    slug: "raji-fancy",
+    client: "Raji Fancy",
+    sector: "Jewellery retail",
+    services: ["eCommerce website", "Branding", "Google & Meta ads"],
+    // REVIEW: challenge and result wording is ours; the figures (78,000+ customers, 4.8 rating) are from rajifancy.com.
     challenge:
-      "A traditional Chennai seafood business sold only offline. Prices change by weight and cleaning type, which normal online stores can't handle.",
+      "A busy Chennai jewellery shop with hundreds of temple, bridal and daily-wear designs. Customers outside the area could only order by phone or WhatsApp.",
     solution: [
-      "A mobile-first online store with variable weight and cleaning pricing.",
-      "Simple online ordering and payments for regular customers.",
-      "Automated order management for the shop team.",
+      "An online store with collections for neckwear, jhumkas, hip belts, bangles and more.",
+      "Shop by category and by budget, plus celebrity and customer looks that link to products.",
+      "WhatsApp chat, partial cash on delivery and international cards at checkout.",
     ],
-    result: "Revenue grew 340% after going online, with strong customer response.",
+    result: "Raji Fancy now serves more than 78,000 happy customers online and in store, with a 4.8\u2605 rating.",
+  },
+  {
+    slug: "hk-foods",
+    client: "HK Foods",
+    sector: "Food and wellness",
+    services: ["eCommerce website", "Product catalogue"],
+    // REVIEW: challenge and result wording is ours; product facts are from hemaskitchenfoods.com.
+    challenge:
+      "Hema's Kitchen makes homemade health mixes, podis, masalas and postpartum foods. Orders came by phone and word of mouth, so new customers couldn't find or buy them.",
+    solution: [
+      "An online store with clear categories: health mix, instant mix, masalas, podis, postpartum and beauty.",
+      "Combos, limited-time offers and best-seller tabs so shoppers find favourites fast.",
+      "Customer reviews and ratings on every product, plus WhatsApp for quick questions.",
+    ],
+    result: "Families across Tamil Nadu and Bangalore now order Hema's Kitchen recipes online, with 5.0\u2605 product ratings.",
   },
   {
     slug: "yathills",

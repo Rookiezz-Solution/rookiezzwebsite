@@ -6,15 +6,25 @@ import { useEffect, useState } from "react";
 import { nav } from "@/content/site";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
-import { Button } from "./ui";
+import { Button, RollText } from "./ui";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Tuck the header away on the way down, bring it back on the way up (Clay does this).
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 160);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -27,9 +37,14 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Case study pages open on a dark colour band, so the header text turns light until you scroll.
+  const onDark = /^\/work\/(?!websites$|apps$)[^/]+\/?$/.test(pathname) && !scrolled && !open;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
+      data-hidden={hidden && !open}
+      data-on-dark={onDark || undefined}
+      className={`site-header fixed inset-x-0 top-0 z-50 border-b ${
         scrolled || open ? "border-hair bg-bg/85 backdrop-blur-xl" : "border-transparent"
       }`}
     >
@@ -53,7 +68,7 @@ export function SiteHeader() {
                   aria-current={pathname.startsWith(item.href) ? "page" : undefined}
                   className="relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
                 >
-                  {item.label}
+                  <RollText>{item.label}</RollText>
                 </Link>
               </li>
             ))}

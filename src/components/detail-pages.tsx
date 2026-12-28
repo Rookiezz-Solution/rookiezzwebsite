@@ -255,9 +255,9 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
       </section>
 
       {img ? (
-        <div data-reveal className="bg-[linear-gradient(#2a1a36_50%,transparent_50%)]">
+        <div className="bg-[linear-gradient(#2a1a36_50%,transparent_50%)]">
           <div className={container}>
-            <div className="overflow-hidden rounded-3xl bg-card">
+            <div data-img className="overflow-hidden rounded-3xl bg-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img.src} alt={img.alt} className="block w-full" />
             </div>

@@ -40,8 +40,8 @@ export const problems: Problem[] = [
       { label: "Website development", slug: "website-development" },
       { label: "Web app development", slug: "web-app-development" },
     ],
-    image: { src: siteShot("Raji Fancy"), alt: "Raji Fancy fashion store website home page", caption: "Raji Fancy, online store", url: "https://rajifancy.com/" },
-    result: { value: "340%", label: "revenue growth for K2V Seafood", href: "/work/k2v-seafood" },
+    image: { src: siteShot("Raji Fancy"), alt: "Raji Fancy jewellery store website home page", caption: "Raji Fancy, online store", url: "https://rajifancy.com/" },
+    result: { value: "78,000+", label: "happy customers for Raji Fancy", href: "/work/raji-fancy" },
   },
   {
     id: "spreadsheets",
@@ -129,6 +129,7 @@ export const serviceWork: Record<string, string[]> = {
 
 /** A hero image for each case study, where we have a real one. */
 export const caseStudyImage: Record<string, { src: string; alt: string }> = {
-  "k2v-seafood": { src: "/work/k2v-mockup.jpg", alt: "K2V Seafood online store on desktop, tablet and phone" },
+  "raji-fancy": { src: siteShot("Raji Fancy"), alt: "Raji Fancy jewellery store home page" },
+  "hk-foods": { src: "/work/hk-foods.webp", alt: "Hema's Kitchen Foods online store home page" },
   yathills: { src: siteShot("Yathills"), alt: "Yathills website home page" },
 };

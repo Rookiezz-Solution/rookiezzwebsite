@@ -319,3 +319,210 @@ body {
 /* Google map on the Contact page: dimmed to sit inside the dark theme, natural colours in light. */
 .map-frame { filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.95); }
 :root[data-theme="light"] .map-frame { filter: none; }
+
+/* ---------- Client logos: white masks tinted with the text colour, so every logo matches in both themes. ---------- */
+.client-logo {
+  display: block;
+  height: clamp(36px, 3.4vw, 48px);
+  background-color: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+/* ---------- Instrument-style filter pills and work row ---------- */
+.pill-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+  transition:
+    background-color 0.25s var(--ease-out-soft),
+    color 0.25s var(--ease-out-soft),
+    scale 0.15s;
+}
+.pill-btn:hover {
+  background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+.pill-btn:active {
+  scale: 0.96;
+}
+.pill-btn[aria-pressed="true"] {
+  color: var(--color-bg);
+  background: var(--color-ink);
+}
+.work-row .work-card {
+  transition: opacity 0.4s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .work-row:has(.work-card:hover) .work-card:not(:hover) {
+    opacity: 0.38;
+  }
+}
+.work-pop {
+  animation: work-pop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes work-pop {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* ---------- Clay-style motion ---------- */
+/* Headlines: each word slides up from behind a mask (see SplitWords). Overrides the simpler fade above. */
+.reveal-armed [data-words] .w {
+  opacity: 1;
+  transform: none;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.reveal-armed [data-words] .w > .wi {
+  display: inline-block;
+  transform: translateY(110%);
+}
+.reveal-armed [data-words].is-in .w {
+  transition: none;
+}
+.reveal-armed [data-words].is-in .w > .wi {
+  transform: none;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Pictures open up from a smaller window while the image settles from a slight zoom. */
+.reveal-armed [data-img] {
+  clip-path: inset(10% 8% 10% 8% round 24px);
+}
+.reveal-armed [data-img] img {
+  scale: 1.18;
+}
+.reveal-armed [data-img].is-in {
+  clip-path: inset(0 0 0 0 round 0px);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-armed [data-img].is-in img {
+  scale: 1;
+  transition: scale 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Links and buttons: the label rolls up and a copy rolls in from below (see RollText). */
+.roll {
+  display: inline-grid;
+  overflow: clip;
+  vertical-align: top;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.roll > span + span {
+  transform: translateY(105%);
+}
+a:hover > .roll > span:first-child,
+button:hover > .roll > span:first-child,
+a:focus-visible > .roll > span:first-child {
+  transform: translateY(-105%);
+}
+a:hover > .roll > span + span,
+button:hover > .roll > span + span,
+a:focus-visible > .roll > span + span {
+  transform: none;
+}
+
+/* Header tucks away while you scroll down and comes back as soon as you scroll up. */
+.site-header {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.site-header[data-hidden="true"] {
+  transform: translateY(-100%);
+}
+
+/* Instrument-style statement: words light up one by one as the paragraph scrolls through (--p from JS). */
+.lit .lw {
+  opacity: clamp(0.16, calc(var(--p, 1) * var(--n) - var(--i) + 1), 1);
+  transition: opacity 0.15s linear;
+}
+
+/* Big letters drop in one at a time (data-letters). */
+.reveal-armed [data-letters] .l {
+  display: inline-block;
+  transform: translateY(0.6em) rotate(6deg);
+  opacity: 0;
+}
+.reveal-armed [data-letters].is-in .l {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s;
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+/* Clay "studio photos" strip: an endless, slow drift of staggered pictures. Pauses on hover. */
+.photo-strip {
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.photo-track {
+  display: flex;
+  width: max-content;
+  animation: strip 60s linear infinite;
+}
+.photo-strip:hover .photo-track {
+  animation-play-state: paused;
+}
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-pop,
+  .photo-track {
+    animation: none;
+  }
+  .reveal-armed [data-words] .w > .wi,
+  .reveal-armed [data-img],
+  .reveal-armed [data-img] img,
+  .reveal-armed [data-letters] .l {
+    transform: none;
+    clip-path: none;
+    scale: none;
+    opacity: 1;
+  }
+  .roll > span + span {
+    display: none;
+  }
+  a:hover > .roll > span:first-child,
+  button:hover > .roll > span:first-child {
+    transform: none;
+  }
+  .lit .lw {
+    opacity: 1;
+  }
+  .site-header[data-hidden="true"] {
+    transform: none;
+  }
+}
+
+/* Header sitting on a dark colour band (case study pages, light theme): light text, light button. */
+.site-header[data-on-dark] nav a,
+.site-header[data-on-dark] button {
+  color: #f3f1f8;
+}
+:root[data-theme="light"] .site-header[data-on-dark] a[href="/contact"] {
+  color: #1b1430;
+  background: #f3f1f8;
+}
