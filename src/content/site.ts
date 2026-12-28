@@ -348,6 +348,31 @@ export const caseStudies = [
   },
 ];
 
+/**
+ * Home page "Latest work" row. `client` matches caseStudies above, which holds the type and the result.
+ * The two pictures in covers/ are free stock photos (Pexels 16442049 and 5966154).
+ * REVIEW: swap them for real project pictures when the owner sends them.
+ */
+export const latestWork: {
+  title: string;
+  link: { label: string; href: string };
+  /** The closing line; the odd parts are in the accent colour. */
+  note: string[];
+  items: { client: string; name?: string; img?: string; focus?: string }[];
+} = {
+  title: "Latest work",
+  link: { label: "All case studies", href: "/work" },
+  note: ["Real results, from ", "city halls", " to ", "jewellery stores."],
+  items: [
+    { client: "Raji Fancy", img: "/work/raji-fancy.webp" },
+    { client: "Municipal Corporation of Ooty", name: "Ooty Municipality", img: "/work/covers/ooty-hills.webp" },
+    { client: "HK Foods", img: "/work/hk-foods.webp" },
+    { client: "NWWA" },
+    { client: "Yathills", img: "/work/yathills.webp", focus: "60% 100%" },
+    { client: "Healthy Grow", img: "/work/covers/healthy-grow.webp" },
+  ],
+};
+
 /** Home page: who we are, above the numbers and client logos. */
 export const team = {
   label: "About Rookiezz",

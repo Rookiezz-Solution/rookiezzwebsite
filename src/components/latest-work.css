@@ -1,0 +1,266 @@
+/* Home page: "Latest work", in the Dexiko-inspired look. Follows the theme.
+   Plain global classes with a cs- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.cs {
+  --cs-line: rgb(255 255 255 / 0.17);
+  --cs-muted: #cbb9e0;
+  --cs-page: #0c0516;
+  --cs-left: rgb(127 58 161 / 0.42);
+  --cs-right: rgb(84 22 181 / 0.5);
+  --cs-accent: #c99ae0;
+  --cs-side: clamp(20px, 4vw, 58px);
+  --cs-gap: 14px;
+  --cs-card: min(82vw, 420px);
+  color: var(--color-ink);
+  background: linear-gradient(transparent, var(--cs-page) 28vh, var(--cs-page) calc(100% - 28vh), transparent);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .cs {
+  --cs-line: rgb(84 22 181 / 0.18);
+  --cs-muted: #5d4f78;
+  --cs-page: #f6f3fa;
+  --cs-left: rgb(217 185 242 / 0.7);
+  --cs-right: rgb(196 175 247 / 0.75);
+  --cs-accent: #5416b5;
+}
+.cs-pin {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(64px, 7.6vw, 110px);
+}
+/* Two soft pools of colour that fade out before the edges. */
+.cs-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(44% 38% at 84% 40%, var(--cs-right), transparent),
+    radial-gradient(38% 34% at 6% 64%, var(--cs-left), transparent);
+}
+
+.cs-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding-inline: var(--cs-side);
+}
+.cs h2 {
+  font-family: inherit;
+  font-size: clamp(52px, 7.5vw, 124px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.cs h2 sup {
+  position: relative;
+  top: 0.12em;
+  left: 0.35em;
+  color: var(--cs-accent);
+  font-size: clamp(16px, 1.7vw, 26px);
+  font-weight: 680;
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: top;
+}
+
+.cs-row {
+  position: relative;
+  display: flex;
+  gap: var(--cs-gap);
+  margin-top: 28px;
+  padding-inline: var(--cs-side);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--cs-side);
+  scrollbar-width: none;
+}
+.cs-row::-webkit-scrollbar {
+  display: none;
+}
+.cs-row li {
+  flex: none;
+  width: var(--cs-card);
+  scroll-snap-align: start;
+}
+.cs-card {
+  display: block;
+  border-radius: 20px;
+}
+.cs-card:focus-visible {
+  outline: 3px solid var(--cs-accent);
+  outline-offset: -3px;
+}
+.cs-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(90% 90% at 80% 10%, #a45ad0, #5416b5 48%, #1d0f5c);
+}
+.cs-pic img {
+  justify-self: start;
+  width: 102.5%; /* pushes the scroll bar in the website screenshots out of view */
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.cs-logo {
+  height: 52%;
+  aspect-ratio: 0.8125;
+  background: #fff;
+  mask: var(--logo) center / contain no-repeat;
+}
+.cs-view {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: #fff;
+  color: #0c0516;
+  font-size: 15px;
+  font-weight: 660;
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 180ms ease-out,
+    translate 180ms ease-out;
+}
+.cs-card:focus-visible .cs-view {
+  opacity: 1;
+  translate: none;
+}
+@media (hover: hover) {
+  .cs-card:hover .cs-view {
+    opacity: 1;
+    translate: none;
+  }
+}
+/* Name and result on one line, what they are on the next. */
+.cs-text {
+  display: block;
+  margin-top: 14px;
+}
+.cs-text > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cs-text small + small {
+  text-align: right;
+  text-wrap: balance;
+}
+.cs-text :is(strong, b) {
+  display: block;
+  font-size: clamp(25px, 3.1vw, 48px);
+  font-weight: 660;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.cs-text b {
+  color: var(--cs-accent);
+  font-weight: 500;
+}
+.cs-text small {
+  display: block;
+  margin-top: 6px;
+  color: var(--cs-muted);
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 580;
+  letter-spacing: -0.01em;
+}
+.cs-row .cs-note {
+  align-self: center;
+}
+.cs-note p {
+  font-size: clamp(38px, 5.4vw, 90px);
+  font-weight: 660;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.cs-note em {
+  color: var(--cs-accent);
+  font-style: normal;
+}
+.cs-bar {
+  height: 2px;
+  margin: 30px var(--cs-side) 0;
+  background: var(--cs-line);
+}
+.cs-bar i {
+  display: block;
+  height: 100%;
+  background: var(--cs-accent);
+  transform: scaleX(0.08);
+  transform-origin: left;
+}
+
+@media (max-width: 640px) {
+  .cs-pin {
+    display: flex;
+    flex-direction: column;
+  }
+  .cs-top {
+    display: contents;
+  }
+  .cs h2 {
+    padding-inline: var(--cs-side);
+  }
+  .cs-top .st-btn {
+    order: 1;
+    align-self: flex-start;
+    margin: 28px var(--cs-side) 0;
+  }
+}
+
+/* On a computer the section sticks and scrolling moves the row. Must match PINNED in latest-work.tsx. */
+@media (min-width: 900px) and (min-height: 560px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cs {
+    --cs-gap: 2.4vw;
+    --cs-card: min(43vw, 162svh - 640px); /* also fits short screens */
+    --cs-note: 53vw;
+    /* The page scrolls as far as the row is wide, so it moves at the speed of the wheel. */
+    height: calc(100svh + var(--n) * (var(--cs-card) + var(--cs-gap)) + 2.4vw + var(--cs-note) + 2 * var(--cs-side) - 100vw);
+  }
+  .cs-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+    padding-block: 84px 28px; /* the floating menu sits at the top */
+  }
+  .cs-top {
+    flex-wrap: nowrap;
+  }
+  .cs h2 {
+    font-size: min(7.5vw, 13svh);
+  }
+  .cs-row {
+    width: max-content;
+    margin-top: 3svh;
+    overflow: visible;
+    will-change: transform;
+  }
+  .cs-row li:nth-child(even):not(.cs-note) {
+    margin-top: 27px;
+  }
+  .cs-row .cs-note {
+    width: var(--cs-note);
+    margin-left: 2.4vw;
+  }
+  .cs-bar {
+    margin-top: clamp(16px, 4svh, 44px);
+  }
+}
