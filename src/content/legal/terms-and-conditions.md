@@ -128,4 +128,4 @@ We may update these Terms from time to time. The updated version will be posted 
 
 ## 21. Contact Us
 
-For any questions about these Terms, please contact Rookiezz Solutions, 2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130, India. Email: sales@rookiezzsolutions.com or contact@rookiezzsolutions.com. Phone: +91 98945 01379. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.
+For any questions about these Terms, please contact Rookiezz Solutions, 2/293, First Floor, Thazhambur Road, Navalur, Chennai - 600130, India. Email: sales@rookiezzsolutions.com or contact@rookiezzsolutions.com. Phone: +91 98945 01379 or +91 98941 12826. Working hours: Monday to Friday, 9:00 AM – 6:00 PM IST.

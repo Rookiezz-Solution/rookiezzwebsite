@@ -6,7 +6,7 @@ import { contact } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a project with Rookiezz Solutions. Call +91 98945 01379 or email sales@rookiezzsolutions.com. Office in Navalur, Chennai.",
+  description: "Start a project with Rookiezz Solutions. Call +91 98945 01379 or +91 98941 12826, or email sales@rookiezzsolutions.com. Office in Navalur, Chennai.",
 };
 
 export default function ContactPage() {

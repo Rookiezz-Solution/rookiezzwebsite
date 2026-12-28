@@ -116,7 +116,13 @@ export function ContactCta() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button href="/contact">Start a project</Button>
-            <TextLink href={`tel:${contact.phones[0].replace(/\s/g, "")}`}>Call {contact.phones[0]}</TextLink>
+            <div className="grid justify-items-start gap-3">
+              {contact.phones.slice(0, 2).map((p) => (
+                <TextLink key={p} href={`tel:${p.replace(/\s/g, "")}`}>
+                  Call {p}
+                </TextLink>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -143,11 +149,13 @@ export function SiteFooter() {
                 {contact.emails[0]}
               </a>
             </li>
-            <li>
-              <a href={`tel:${contact.phones[0].replace(/\s/g, "")}`} className={bigLink}>
-                {contact.phones[0]}
-              </a>
-            </li>
+            {contact.phones.slice(0, 2).map((p) => (
+              <li key={p}>
+                <a href={`tel:${p.replace(/\s/g, "")}`} className={bigLink}>
+                  {p}
+                </a>
+              </li>
+            ))}
           </ul>
           <p className="mt-10 font-display text-lg font-medium text-[#c99ae0]">{tagline}</p>
         </div>

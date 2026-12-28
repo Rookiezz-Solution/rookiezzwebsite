@@ -96,7 +96,7 @@ export function ContactForm() {
           <a className="text-brand-soft underline" href={`mailto:${contact.emails[0]}`}>
             {contact.emails[0]}
           </a>{" "}
-          or call {contact.phones[0]}.
+          or call {contact.phones[0]} or {contact.phones[1]}.
         </p>
       )}
 

@@ -270,3 +270,12 @@ test.describe("theme", () => {
     await expect(html).toHaveAttribute("data-theme", "dark");
   });
 });
+
+test("both phone numbers show in the footer and on the contact page, main number first", async ({ page }) => {
+  await page.goto("/contact");
+  for (const area of [page.locator("footer"), page.locator("main aside")]) {
+    const calls = area.locator('a[href^="tel:"]');
+    await expect(calls.nth(0)).toHaveAttribute("href", "tel:+919894501379");
+    await expect(calls.nth(1)).toHaveAttribute("href", "tel:+919894112826");
+  }
+});
