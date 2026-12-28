@@ -7,11 +7,6 @@ export type Rocket = {
   pose: (time: number, lift: number, lookX: number, lookY: number) => void;
   setTheme: (light: boolean) => void;
   dispose: () => void;
-  /** Its insides, for the "How we work" section, which takes it apart (launch-scene.ts). `tilt` holds the ship, the flame and the sparks. */
-  tilt: THREE.Group;
-  ship: THREE.Group;
-  parts: Record<"nose" | "upperRing" | "hull" | "pane" | "frame" | "letter" | "lowerRing" | "engine", THREE.Mesh> & { fins: THREE.Mesh[] };
-  fire: { flame: THREE.Mesh; sparks: THREE.Points; set: (time: number, power: number, length: number) => void };
 };
 
 /** Soft light panels in a dark violet room, seen only as reflections. */
@@ -60,7 +55,7 @@ function glossy(env: THREE.Texture, options: THREE.MeshPhysicalMaterialParameter
 }
 
 /** The R of the Rookiezz logo, in the logo picture's own pixels (512 by 512). */
-export function letterOutline() {
+function letterOutline() {
   const s = new THREE.Shape();
   s.moveTo(47, 33);
   s.lineTo(318, 33);
@@ -237,16 +232,15 @@ export function createRocket(renderer: THREE.WebGLRenderer, coarse: boolean, lig
   };
   const wide = (y: number) => 0.5 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(y - 0.05) / (y > 0.05 ? 1.62 : 2.3), 2.1)));
   const part = (a: number, b: number, grow = 0) => Array.from({ length: 40 }, (_, i) => a + ((b - a) * i) / 39).map((y) => [Math.max(0, wide(y) + grow), y]);
-  const body = lathe(part(-1.02, 0.86), hull, false);
-  const nose = lathe(part(0.88, 1.67), orchid, false);
-  const [upperRing, lowerRing] = [0.87, -0.72].map((y) => {
+  lathe(part(-1.02, 0.86), hull, false);
+  lathe(part(0.88, 1.67), orchid, false); // nose
+  for (const y of [0.87, -0.72]) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(wide(y) + 0.004, 0.022, 14, seg), metal);
     ring.rotation.x = Math.PI / 2;
     ring.position.y = y;
     ship.add(ring);
-    return ring;
-  });
-  const engine = lathe([[0.22, -0.98], [0.27, -1.08], [0.34, -1.3], [0.31, -1.3], [0.24, -1.1], [0.16, -1.0]], metal, false);
+  }
+  lathe([[0.22, -0.98], [0.27, -1.08], [0.34, -1.3], [0.31, -1.3], [0.24, -1.1], [0.16, -1.0]], metal, false); // engine
 
   // Window
   const pane = new THREE.Mesh(new THREE.SphereGeometry(0.2, 40, 24), glass);
@@ -269,14 +263,13 @@ export function createRocket(renderer: THREE.WebGLRenderer, coarse: boolean, lig
   f.bezierCurveTo(0.36, -0.36, 0.2, -0.3, 0, -0.28);
   const fin = new THREE.ExtrudeGeometry(f, { depth: 0.05, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 6, curveSegments: 24 });
   fin.translate(0, 0, -0.025);
-  const fins = [0, 1, 2, 3].map((a) => {
+  for (const a of [0, 1, 2, 3]) {
     const m = new THREE.Mesh(fin, orchid);
     const angle = (a * Math.PI) / 2 + Math.PI / 4;
     m.position.set(Math.cos(angle) * 0.36, -0.72, -Math.sin(angle) * 0.36);
     m.rotation.y = angle;
     ship.add(m);
-    return m;
-  });
+  }
 
   const flame = fire(2.4, 2.6), trail = sparks(coarse ? 40 : 90, 2.6, 0.9);
   flame.mesh.position.y = trail.points.position.y = -1.2;
@@ -303,18 +296,5 @@ export function createRocket(renderer: THREE.WebGLRenderer, coarse: boolean, lig
     },
     setTheme,
     dispose: finish(group, env),
-    tilt,
-    ship,
-    parts: { nose, upperRing, hull: body, pane, frame, letter: r, lowerRing, engine, fins },
-    fire: {
-      flame: flame.mesh,
-      sparks: trail.points,
-      set(time, power, length) {
-        flame.uniforms.time.value = trail.uniforms.time.value = time;
-        flame.uniforms.power.value = trail.uniforms.power.value = power;
-        flame.mesh.scale.y = length;
-        flame.mesh.visible = trail.points.visible = power > 0.01;
-      },
-    },
   };
 }
