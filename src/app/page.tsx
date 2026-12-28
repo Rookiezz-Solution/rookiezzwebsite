@@ -1,4 +1,3 @@
-import { Faq, WhyUs } from "@/components/blocks";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
@@ -9,6 +8,7 @@ import { ProductStage } from "@/components/product-stage";
 import { TeamNumbers } from "@/components/team-numbers";
 import "@/components/home-glass.css";
 import { ContactCta, Process, Testimonials } from "@/components/sections";
+import { WhyUs } from "@/components/why-us";
 
 export default function Home() {
   return (
@@ -24,7 +24,6 @@ export default function Home() {
       <Process />
       <Testimonials />
       <GoogleReviews limit={6} />
-      <Faq />
       <ContactCta />
     </div>
   );

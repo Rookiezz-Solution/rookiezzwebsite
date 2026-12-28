@@ -239,6 +239,51 @@ test("the products section turns from the clinic system to the retail one", asyn
   await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveCount(0);
 });
 
+test("the websites fly past, can be reached by keyboard, and end at the work page", async ({ page }) => {
+  await page.goto("/");
+  const flight = page.locator(".tw");
+  await expect(flight.getByRole("heading")).toHaveText(/200\+ websites launched/);
+  await flight.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  const sites = flight.locator(".tw-cards a");
+  await expect(sites.first()).toHaveAttribute("href", "https://rajifancy.com/");
+  // Tab to a website that is still far away: it comes up close.
+  await sites.nth(9).focus();
+  await page.keyboard.press("Tab");
+  await expect(sites.nth(10)).toBeFocused();
+  await expect(flight.locator("li").nth(10)).toHaveCSS("opacity", "1");
+  await flight.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
+  await expect(flight).toHaveClass(/is-end/);
+  await flight.getByRole("link", { name: "See all our work" }).click();
+  await expect(page).toHaveURL(/\/work\/?$/);
+});
+
+test("the Why Rookiezz rows open under the mouse, and by tap or keyboard", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const rows = page.locator(".why-row");
+  await rows.first().scrollIntoViewIfNeeded();
+  await expect(rows.first()).toHaveAttribute("open", "");
+  const third = rows.nth(2).locator("summary");
+  if (isMobile) await third.tap();
+  else {
+    await third.hover();
+    await expect(rows.nth(2)).toHaveAttribute("open", "");
+    await page.mouse.down();
+    await page.mouse.up(); // a click leaves it open
+  }
+  await expect(rows.nth(2)).toHaveAttribute("open", "");
+  await expect(rows.first()).not.toHaveAttribute("open", "");
+  await third.focus();
+  await page.keyboard.press("Tab");
+  await expect(rows.nth(3)).toHaveAttribute("open", "");
+});
+
+test("the general FAQ is on the About page, not the home page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#faq-title")).toHaveCount(0);
+  await page.goto("/about");
+  await expect(page.locator("#faq-title")).toBeVisible();
+});
+
 test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

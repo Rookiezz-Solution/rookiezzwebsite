@@ -8,7 +8,7 @@
 
 import { products } from "./products";
 import { serviceList } from "./pages";
-import { about, contact, faq, googleReviews, process, stats } from "./site";
+import { about, contact, faq, googleReviews, process, stats, websitesLaunched } from "./site";
 
 export type ChatLink = { label: string; href: string; external?: boolean };
 
@@ -147,7 +147,7 @@ const curated: ChatAnswer[] = [
   {
     id: "work",
     keywords: ["portfolio", "work", "projects", "examples", "case study", "case studies", "clients", "previous work", "samples", "references"],
-    text: "We've built 20+ business websites, delivery apps like My Box and Uolo, and platforms for the Municipal Corporation of Ooty and NWWA. Our clients range from city halls to seafood shops, in India and the UAE.",
+    text: `We've built ${websitesLaunched} websites, delivery apps like My Box and Uolo, and platforms for the Municipal Corporation of Ooty and NWWA. Our clients range from city halls to seafood shops, in India and the UAE.`,
     links: [
       { label: "Case studies", href: "/work" },
       { label: "Websites gallery", href: "/work/websites" },
@@ -157,7 +157,7 @@ const curated: ChatAnswer[] = [
   {
     id: "numbers",
     keywords: ["how many clients", "how many projects", "how many", "experience", "clients served", "users", "track record", "how big"],
-    text: `Some numbers from our work so far: ${stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(", ")}. We've also launched 50+ websites.`,
+    text: `Some numbers from our work so far: ${stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(", ")}. We've also launched ${websitesLaunched} websites.`,
     links: [{ label: "Our work", href: "/work" }],
   },
   {

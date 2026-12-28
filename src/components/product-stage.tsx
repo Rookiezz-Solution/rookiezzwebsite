@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { homeProducts } from "@/content/products";
 import { followScroll, ramp } from "./scroll-story";
+import { ClinicScreen, RetailScreen } from "./product-screens";
 import { ArrowButton } from "./story-parts";
 import "./product-stage.css";
 
@@ -83,84 +84,5 @@ export function ProductStage() {
         </div>
       </div>
     </section>
-  );
-}
-
-/* Drawn pictures of the two apps. The names and numbers on them are made up. */
-
-function Head({ icon, name, today }: { icon: string; name: string; today: string }) {
-  return (
-    <div className="ps-head">
-      <i>{icon}</i>
-      {name}
-      <small>{today}</small>
-    </div>
-  );
-}
-
-function Totals({ items }: { items: [string, string][] }) {
-  return (
-    <div className="ps-totals">
-      {items.map(([label, value]) => (
-        <div key={label}>
-          {label}
-          <b>{value}</b>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ClinicScreen() {
-  const queue = [
-    ["T-07", "Priya S.", "Fever, 3 days", "With doctor"],
-    ["T-08", "Arun K.", "BP review", "Waiting"],
-    ["T-09", "Meena R.", "Sugar follow-up", "Waiting"],
-    ["T-10", "Walk-in", "New patient", "Checked in"],
-  ];
-  return (
-    <div className="ps-screen">
-      <Head icon="+" name="Clinic Management" today="Today · 14 booked" />
-      <Totals items={[["Waiting", "3"], ["Seen", "9"], ["Collected", "₹6,450"]]} />
-      {queue.map(([token, name, reason, state]) => (
-        <div key={token} className="ps-row">
-          <i>{token}</i>
-          <span>
-            {name}
-            <small>{reason}</small>
-          </span>
-          <u>{state}</u>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function RetailScreen() {
-  const week = [46, 62, 54, 78, 70, 100, 84];
-  const low = [["Silk saree", "2 left"], ["Cotton kurti, M", "4 left"], ["Blouse piece", "5 left"], ["Dupatta", "3 left"]];
-  return (
-    <div className="ps-screen">
-      <Head icon="₹" name="Retail ERP" today="Today · 38 bills" />
-      <Totals items={[["Sales", "₹48,200"], ["Profit", "₹12,900"], ["Low stock", "6 items"]]} />
-      <div className="ps-panels">
-        <div>
-          Sales this week
-          <div className="ps-bars">
-            {week.map((h, i) => (
-              <i key={i} style={{ height: `${h}%` }} />
-            ))}
-          </div>
-        </div>
-        <div>
-          Reorder next
-          {low.map(([item, left]) => (
-            <p key={item}>
-              {item} <b>{left}</b>
-            </p>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

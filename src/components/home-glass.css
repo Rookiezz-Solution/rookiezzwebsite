@@ -120,9 +120,7 @@ body:has(.home-glass)::before {
 
 /* The glass itself. */
 .home-glass .glass,
-.home-glass .acc-item,
 .home-glass .work-card,
-.home-glass .site-card,
 .home-glass #contact > div,
 body:has(.home-glass) > footer > div:first-child {
   border: 1px solid var(--hg-edge);
@@ -177,18 +175,11 @@ body:has(.home-glass) > footer > div:first-child {
 }
 
 /* These overlap each other in 3D, so they are a denser glass to keep the words readable. */
-.home-glass .site-card,
 .home-glass #process article.glass {
   background: var(--hg-fill), color-mix(in srgb, var(--hg-solid) 82%, transparent) !important;
 }
 
 /* Accordions: each question is its own strip of glass. */
-.home-glass .acc-item {
-  margin-bottom: 10px;
-  padding-inline: clamp(18px, 2vw, 28px);
-  border-radius: 20px;
-}
-
 /* Closing call to action. */
 .home-glass #contact {
   border: 0;

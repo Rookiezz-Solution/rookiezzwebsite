@@ -252,11 +252,11 @@ export const about = {
   leaders: [
     { name: "Ram Kishore", role: "Founder & CEO" },
     { name: "Arthy Prenisha P", role: "Operations Head" },
-    { name: "Aiswarya RK", role: "Developer" },
-    { name: "Ayisha Banu", role: "Developer" },
+    { name: "Aiswarya RK", role: "Development Team" },
+    { name: "Ayisha Banu", role: "Development Team" },
     { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive" },
-    { name: "Praveen Kumar J", role: "Video Editor" },
-    { name: "Shahrukh Khan", role: "Video Editor" },
+    { name: "Praveen Kumar J", role: "Creative Team" },
+    { name: "Shahrukh Khan", role: "Creative Team" },
   ],
 };
 
@@ -407,6 +407,9 @@ export const stripPhotos = [
   { src: "/work/greysquare-international.webp", name: "Greysquare International", alt: "Greysquare International website" },
 ];
 
+/** How many websites we have launched in all (owner, 28 Dec 2026). The list below is a selection. */
+export const websitesLaunched = "200+";
+
 export const websites = [
   { name: "Raji Fancy", url: "https://rajifancy.com/", sector: "Jewellery & retail", body: "Jewellery store selling online and in store." },
   { name: "L2S (Veer Vil)", url: "https://veervilprivatelimited.com/", sector: "Manufacturing", body: "B2B catalogue for an industrial manufacturer." },
@@ -424,6 +427,11 @@ export const websites = [
   { name: "Victory Logistics", url: "https://victorylogisticss.com/", sector: "Logistics", body: "Shipment tracking and fleet management." },
   { name: "Mylai Sree Mahalakshmi Caterers", url: "http://mylaisreemahalakshmicaterers.in/", sector: "Catering", body: "Menu showcase and event booking." },
   { name: "PK Digitals", url: "https://pkdigitals.com/", sector: "Digital services", body: "Portfolio and service catalogue." },
+  { name: "NRL Transit", url: "https://nrltransit.com/", sector: "Transport", body: "Coach travel, staff transport and goods logistics across South India." },
+  { name: "Gem Exprezz", url: "https://gemexprezz.in/", sector: "Restaurant", body: "Menu and combos for a multicuisine restaurant in Navalur, Chennai." },
+  { name: "Slimora", url: "https://slimora.co.in/", sector: "Skin & hair clinic", body: "Treatments and bookings for a skin and hair clinic in Chennai." },
+  { name: "Hopes Acupuncture", url: "https://hopesacupuncture.com/", sector: "Healthcare", body: "Online booking for an acupuncture centre in Kanyakumari." },
+  { name: "Siva Nadi Jothidam", url: "https://www.onlinenadiastroved.com/", sector: "Astrology", body: "Online Nadi readings from Vaitheeswaran Koil, booked from anywhere." },
 ];
 
 export const apps = [
