@@ -47,6 +47,18 @@ export const footerCompany = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** The home page's own footer. Its services come from serviceList. */
+export const homeFooter = [
+  {
+    title: "Company",
+    links: footerCompany.filter((l) => l.href !== "/areas-we-serve"),
+  },
+  {
+    title: "Work",
+    links: [...footerWork, { label: "Areas we serve", href: "/areas-we-serve" }],
+  },
+];
+
 /** The company tagline. Use this constant wherever the tagline appears. */
 export const tagline = "Ignite the Growth";
 
@@ -156,11 +168,33 @@ export const clients: { name: string; logo?: string; w?: number }[] = [
 ];
 
 export const legal = [
-  { label: "Privacy Policy", href: "/privacy-policy", slug: "privacy-policy", title: "Privacy Policy" },
-  { label: "Terms and Conditions", href: "/terms-and-conditions", slug: "terms-and-conditions", title: "Terms & Conditions" },
-  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
-  { label: "Delivery Policy", href: "/delivery-policy", slug: "delivery-policy", title: "Delivery Policy" },
+  { label: "Privacy Policy", href: "/privacy-policy", short: "Privacy", slug: "privacy-policy", title: "Privacy Policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions", short: "Terms", slug: "terms-and-conditions", title: "Terms & Conditions" },
+  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", short: "Refunds", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
+  { label: "Delivery Policy", href: "/delivery-policy", short: "Delivery", slug: "delivery-policy", title: "Delivery Policy" },
 ] as const;
+
+/** The Services page. One picture each, in public/services/<slug>.webp (and -sm). The app screens in them show sample data. */
+export const servicesStory = {
+  title: ["Everything your", "business needs", "to grow online."],
+  /** Buttons under the headline: the first service of each kind. */
+  jumps: [
+    { label: "Build", slug: "website-development" },
+    { label: "Brand", slug: "branding" },
+    { label: "Grow", slug: "seo" },
+  ],
+  items: [
+    { slug: "ai-solutions", title: ["AI products", "& solutions"], tags: ["Chatbots", "Document reading", "Automation"] },
+    { slug: "website-development", title: ["Website", "development"], tags: ["Business sites", "Online stores", "Speed"] },
+    { slug: "web-app-development", title: ["Web app", "development"], tags: ["Portals", "Booking systems", "Dashboards"] },
+    { slug: "mobile-app-development", title: ["Mobile apps", "for Android & iOS"], tags: ["Delivery", "Booking", "Field teams"] },
+    { slug: "custom-software", title: ["Custom software", "ERP & CRM"], tags: ["Stock", "Billing", "Accounts"] },
+    { slug: "branding", title: ["Branding", "& identity"], tags: ["Logo", "Brand guide", "Packaging"] },
+    { slug: "seo", title: ["SEO", "& Google Maps"], tags: ["Local search", "Business Profile", "Content"] },
+    { slug: "google-meta-ads", title: ["Google", "& Meta ads"], tags: ["Search ads", "Instagram", "Lead tracking"] },
+    { slug: "video-production", title: ["Video", "production"], tags: ["Reels", "Ad films", "Brand stories"] },
+  ],
+};
 
 export const servicesPage = {
   intro:
@@ -242,11 +276,11 @@ export const about = {
   leaders: [
     { name: "Ram Kishore", role: "Founder & CEO" },
     { name: "Arthy Prenisha P", role: "Operations Head" },
-    { name: "Aiswarya RK", role: "Developer" },
-    { name: "Ayisha Banu", role: "Developer" },
+    { name: "Aiswarya RK", role: "Development Team" },
+    { name: "Ayisha Banu", role: "Development Team" },
     { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive" },
-    { name: "Praveen Kumar J", role: "Video Editor" },
-    { name: "Shahrukh Khan", role: "Video Editor" },
+    { name: "Praveen Kumar J", role: "Creative Team" },
+    { name: "Shahrukh Khan", role: "Creative Team" },
   ],
 };
 
@@ -397,6 +431,9 @@ export const stripPhotos = [
   { src: "/work/greysquare-international.webp", name: "Greysquare International", alt: "Greysquare International website" },
 ];
 
+/** How many websites we have launched in all (owner, 28 Dec 2026). The list below is a selection. */
+export const websitesLaunched = "200+";
+
 export const websites = [
   { name: "Raji Fancy", url: "https://rajifancy.com/", sector: "Jewellery & retail", body: "Jewellery store selling online and in store." },
   { name: "L2S (Veer Vil)", url: "https://veervilprivatelimited.com/", sector: "Manufacturing", body: "B2B catalogue for an industrial manufacturer." },
@@ -414,6 +451,11 @@ export const websites = [
   { name: "Victory Logistics", url: "https://victorylogisticss.com/", sector: "Logistics", body: "Shipment tracking and fleet management." },
   { name: "Mylai Sree Mahalakshmi Caterers", url: "http://mylaisreemahalakshmicaterers.in/", sector: "Catering", body: "Menu showcase and event booking." },
   { name: "PK Digitals", url: "https://pkdigitals.com/", sector: "Digital services", body: "Portfolio and service catalogue." },
+  { name: "NRL Transit", url: "https://nrltransit.com/", sector: "Transport", body: "Coach travel, staff transport and goods logistics across South India." },
+  { name: "Gem Exprezz", url: "https://gemexprezz.in/", sector: "Restaurant", body: "Menu and combos for a multicuisine restaurant in Navalur, Chennai." },
+  { name: "Slimora", url: "https://slimora.co.in/", sector: "Skin & hair clinic", body: "Treatments and bookings for a skin and hair clinic in Chennai." },
+  { name: "Hopes Acupuncture", url: "https://hopesacupuncture.com/", sector: "Healthcare", body: "Online booking for an acupuncture centre in Kanyakumari." },
+  { name: "Siva Nadi Jothidam", url: "https://www.onlinenadiastroved.com/", sector: "Astrology", body: "Online Nadi readings from Vaitheeswaran Koil, booked from anywhere." },
 ];
 
 export const apps = [

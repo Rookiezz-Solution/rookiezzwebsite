@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { PageHeader, Stats, WhyUs, container, section } from "@/components/blocks";
+import { Faq, PageHeader, Stats, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
 import { SectionHeading } from "@/components/ui";
 import { PhotoStrip } from "@/components/motion-blocks";
 import { about, stripPhotos, tagline } from "@/content/site";
+import { WhyUs } from "@/components/why-us";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -73,6 +74,7 @@ export default function AboutPage() {
         </div>
       </section>
       <WhyUs />
+      <Faq />
       <ContactCta />
     </>
   );

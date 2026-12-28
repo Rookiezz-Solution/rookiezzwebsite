@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader, WhyUs, container, section } from "@/components/blocks";
+import { PageHeader, container, section } from "@/components/blocks";
 import { ContactCta, Process } from "@/components/sections";
 import { processDetail } from "@/content/site";
+import { WhyUs } from "@/components/why-us";
 
 export const metadata: Metadata = {
   title: "How we work",

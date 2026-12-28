@@ -1,14 +1,16 @@
-import { Faq, WhyUs } from "@/components/blocks";
+import { FeedbackWall, wallReviews } from "@/components/feedback-wall";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
+import { Closing } from "@/components/closing";
 import { Hero } from "@/components/hero";
 import { LatestWork } from "@/components/latest-work";
+import { LaunchSteps } from "@/components/launch-steps";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
 import { ProductStage } from "@/components/product-stage";
 import { TeamNumbers } from "@/components/team-numbers";
 import "@/components/home-glass.css";
-import { ContactCta, Process, Testimonials } from "@/components/sections";
+import { WhyUs } from "@/components/why-us";
 
 export default function Home() {
   return (
@@ -21,11 +23,10 @@ export default function Home() {
       <ProductStage />
       <CardTunnel />
       <WhyUs />
-      <Process />
-      <Testimonials />
-      <GoogleReviews limit={6} />
-      <Faq />
-      <ContactCta />
+      <LaunchSteps />
+      <FeedbackWall />
+      <GoogleReviews limit={6} skip={wallReviews} />
+      <Closing />
     </div>
   );
 }

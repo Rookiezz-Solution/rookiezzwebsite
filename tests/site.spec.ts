@@ -203,8 +203,8 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await expect(hero.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /wa\.me\/919894501379/);
   await expect(hero).toHaveClass(/is-live|is-still/, { timeout: 20_000 });
   await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "0"); // the next section is still hidden, so the hero can be clicked
-  await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
-  await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.getByRole("button", { name: "Switch to light theme" }).first().click();
+  await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(23, 10, 46)");
   await hero.getByRole("link", { name: "See our work" }).click({ trial: true });
   await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.9, behavior: "instant" as ScrollBehavior }));
   await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "1");
@@ -239,12 +239,101 @@ test("the products section turns from the clinic system to the retail one", asyn
   await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveCount(0);
 });
 
+test("the websites fly past, can be reached by keyboard, and end at the work page", async ({ page }) => {
+  await page.goto("/");
+  const flight = page.locator(".tw");
+  await expect(flight.getByRole("heading")).toHaveText(/200\+ websites launched/);
+  await flight.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  const sites = flight.locator(".tw-cards a");
+  await expect(sites.first()).toHaveAttribute("href", "https://rajifancy.com/");
+  // Tab to a website that is still far away: it comes up close.
+  await sites.nth(9).focus();
+  await page.keyboard.press("Tab");
+  await expect(sites.nth(10)).toBeFocused();
+  await expect(flight.locator("li").nth(10)).toHaveCSS("opacity", "1");
+  await flight.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
+  await expect(flight).toHaveClass(/is-end/);
+  await flight.getByRole("link", { name: "See all our work" }).click();
+  await expect(page).toHaveURL(/\/work\/?$/);
+});
+
+test("the Why Rookiezz rows open under the mouse, and by tap or keyboard", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const rows = page.locator(".why-row");
+  await rows.first().scrollIntoViewIfNeeded();
+  await expect(rows.first()).toHaveAttribute("open", "");
+  const third = rows.nth(2).locator("summary");
+  if (isMobile) await third.tap();
+  else {
+    await third.hover();
+    await expect(rows.nth(2)).toHaveAttribute("open", "");
+    await page.mouse.down();
+    await page.mouse.up(); // a click leaves it open
+  }
+  await expect(rows.nth(2)).toHaveAttribute("open", "");
+  await expect(rows.first()).not.toHaveAttribute("open", "");
+  await third.focus();
+  await page.keyboard.press("Tab");
+  await expect(rows.nth(3)).toHaveAttribute("open", "");
+});
+
+test("the general FAQ is on the About page, not the home page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#faq-title")).toHaveCount(0);
+  await page.goto("/about");
+  await expect(page.locator("#faq-title")).toBeVisible();
+});
+
 test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const [hero, roof] = await Promise.all(["#top", "#services"].map((s) => page.locator(s).boundingBox()));
   expect(hero!.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
   expect(roof!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height - 1);
+});
+
+test("how we work moves through its four steps, and the step buttons go to each", async ({ page }) => {
+  await page.goto("/");
+  const steps = page.locator(".hw");
+  await steps.scrollIntoViewIfNeeded();
+  await expect(steps).toHaveClass(/is-live/, { timeout: 20_000 });
+  const cards = steps.locator("article");
+  for (const [i, name] of [[3, "Publish"], [1, "Prepare"], [0, "Plan"]] as const) {
+    await steps.getByRole("button", { name }).click();
+    await expect(cards.nth(i)).toHaveCSS("opacity", "1");
+    await expect(steps.getByRole("button", { name })).toHaveAttribute("aria-current", "step");
+    await expect(cards.nth((i + 1) % 4)).toHaveCSS("opacity", "0");
+  }
+});
+
+test("reduced motion shows how we work as four cards with pictures", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const cards = page.locator(".hw article");
+  await expect(cards).toHaveCount(4);
+  for (const card of await cards.all()) {
+    await expect(card).toHaveCSS("opacity", "1");
+    await expect(card.locator(".hw-still")).toBeVisible();
+  }
+});
+
+test("client feedback is a wall of nine cards, with stars only on the Google reviews", async ({ page }, info) => {
+  await page.goto("/");
+  const wall = page.locator("#clients .fw-wall");
+  await expect(wall.locator("figure")).toHaveCount(9);
+  await expect(wall.getByRole("img", { name: "5 out of 5 stars" })).toHaveCount(3);
+  await expect(wall.locator('a[href^="https://www.google.com/maps/reviews/"]')).toHaveCount(3);
+  // The section below doesn't repeat them.
+  await expect(page.locator("#google-reviews").getByText("Ham Orge")).toHaveCount(0);
+  const [content, box] = await wall.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+  if (info.project.name === "phone") {
+    expect(content).toBeGreaterThan(box * 3);
+    await wall.evaluate((el) => {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      el.scrollTo({ left: el.scrollWidth, behavior: "instant" });
+    });
+    await expect(wall.getByText("Uolo delivery app: fast")).toBeInViewport();
+  }
 });
 
 test("reduced motion shows the pawn section as a still picture with all nine links", async ({ page }) => {
@@ -258,16 +347,16 @@ test("reduced motion shows the pawn section as a still picture with all nine lin
 });
 
 test.describe("theme", () => {
-  test.use({ colorScheme: "dark" });
+  test.use({ colorScheme: "light" });
 
-  test("opens light even on a dark-mode device, and remembers a switch to dark", async ({ page }) => {
+  test("opens dark even on a light-mode device, and remembers a switch to light", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await page.getByRole("button", { name: "Switch to light theme" }).first().click();
     await expect(html).toHaveAttribute("data-theme", "light");
-    await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
-    await expect(html).toHaveAttribute("data-theme", "dark");
     await page.reload();
-    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(html).toHaveAttribute("data-theme", "light");
   });
 });
 
@@ -278,4 +367,72 @@ test("both phone numbers show in the footer and on the contact page, main number
     await expect(calls.nth(0)).toHaveAttribute("href", "tel:+919894501379");
     await expect(calls.nth(1)).toHaveAttribute("href", "tel:+919894112826");
   }
+});
+
+test.describe("services page", () => {
+  test("lists nine services, each with a picture and a link to its own page", async ({ page }) => {
+    await page.goto("/services");
+    const cards = page.locator(".sv-list article");
+    await expect(cards).toHaveCount(9);
+    const links = await cards.locator("a").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+    expect(new Set(links).size).toBe(9);
+    for (const href of [...links, ...(await cards.locator("img").evaluateAll((all) => all.map((i) => i.getAttribute("src")!)))]) {
+      expect((await page.request.get(href)).status(), href).toBe(200);
+    }
+  });
+
+  test("the jump buttons and links with a # bring up their service", async ({ page }) => {
+    await page.goto("/services");
+    await page.getByRole("navigation", { name: "Jump to a service" }).getByRole("link", { name: "Brand" }).click();
+    const seen = (slug: string) => page.locator(`#${slug}`).getByRole("link", { name: "Explore service" });
+    await expect(seen("branding")).toBeInViewport({ timeout: 10_000 });
+    await expect(seen("branding")).toHaveCSS("opacity", "1");
+    await page.goto("about:blank"); // a fresh visit, not a jump within the open page
+    await page.goto("/services#seo");
+    await expect(seen("seo")).toBeInViewport({ timeout: 10_000 });
+    await expect(seen("seo")).toHaveCSS("opacity", "1");
+  });
+
+  test("keyboard users see the service they have reached", async ({ page, isMobile }) => {
+    test.skip(isMobile, "the services are not pinned on phones");
+    await page.goto("/services");
+    const links = page.locator(".sv-list article a");
+    await links.nth(4).focus();
+    await page.keyboard.press("Tab");
+    await expect(links.nth(5)).toBeFocused();
+    await expect(links.nth(5)).toHaveCSS("opacity", "1");
+    await expect(links.nth(4)).toHaveCSS("opacity", "0");
+  });
+
+  test("reduced motion shows everything at once, without the long scroll", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/services");
+    for (const step of await page.locator(".sv-steps li").all()) await expect(step).toHaveCSS("opacity", "1");
+    for (const link of await page.locator(".sv-list article a").all()) await expect(link).toHaveCSS("opacity", "1");
+  });
+});
+
+test("the home page ends on its own footer, and other pages keep the shared one", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await expect(footer).toHaveCount(1);
+  await expect(footer.locator('a[href^="tel:"]').nth(0)).toHaveAttribute("href", "tel:+919894501379");
+  await expect(footer.locator('a[href^="tel:"]').nth(1)).toHaveAttribute("href", "tel:+919894112826");
+  await expect(footer.getByRole("link", { name: "Careers" })).toHaveAttribute("href", "/careers/");
+  await expect(footer.getByRole("link", { name: "Refunds" })).toHaveAttribute("href", "/cancellation-refund-policy/");
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "/contact/");
+  await expect(contact.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+  await footer.getByRole("link", { name: "Careers" }).click();
+  await expect(page).toHaveURL(/\/careers\/$/);
+  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(page.locator("footer")).not.toHaveClass(/cl-foot/);
+});
+
+test("with reduced motion the rocket at the end of the home page is already standing", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await expect(page.locator(".cl-rocket")).toBeVisible();
+  await expect(page.locator("#contact")).not.toHaveClass(/is-/);
 });

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader, container, section } from "@/components/blocks";
 import { ContactCta } from "@/components/sections";
-import { websites } from "@/content/site";
+import { websites, websitesLaunched } from "@/content/site";
 import { siteShot, siteThumb } from "@/content/solutions";
 
 export const metadata: Metadata = {
   title: "Websites we've built",
   description:
-    "A selection of the 50+ websites Rookiezz Solutions has launched, across fuel, food, fashion, healthcare, real estate, logistics and more.",
+    `A selection of the ${websitesLaunched} websites Rookiezz Solutions has launched, across fuel, food, fashion, healthcare, real estate, logistics and more.`,
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -17,7 +17,7 @@ export default function Page() {
     <>
       <PageHeader
         label="Websites gallery"
-        title="50+ sites launched. Here are some favourites."
+        title={`${websitesLaunched} sites launched. Here are some favourites.`}
         intro="From diesel delivery to ENT clinics. Every one designed, built and launched by our team, and every one still live."
       />
       <section aria-label="Websites" className={`${section} pt-0`}>

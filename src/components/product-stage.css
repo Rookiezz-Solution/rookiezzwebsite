@@ -133,7 +133,7 @@
 .ps-tablet {
   position: relative;
   pointer-events: none; /* a picture, so it never covers the buttons */
-  width: calc(690 * var(--u));
+  width: calc(var(--wide, 690) * var(--u));
   perspective: calc(1800 * var(--u));
 }
 /* Its shadow on the planet. */
@@ -152,144 +152,264 @@
 }
 .ps-screen {
   grid-area: 1 / 1;
-  padding: calc(24 * var(--u));
-  border-radius: calc(30 * var(--u));
-  background: #fff;
+  display: grid;
+  grid-template-columns: calc(116 * var(--u)) 1fr;
+  border-radius: calc(20 * var(--u));
+  background: linear-gradient(90deg, #170a2e calc(116 * var(--u)), #fff 0); /* the side menu, then the page */
   box-shadow:
+    inset 0 0 0 1px #150a2e,
     0 0 0 calc(10 * var(--u)) #150a2e,
     0 0 0 calc(11 * var(--u)) rgb(255 255 255 / 0.33);
   color: #170a2e;
-  font-size: calc(17 * var(--u));
-  font-weight: 640;
+  font-size: calc(10.5 * var(--u));
+  font-weight: 620;
+  line-height: 1.35;
   transform: rotateX(6deg) rotateZ(1deg);
   backface-visibility: hidden;
 }
 .ps-screen + .ps-screen {
   transform: rotateY(180deg) rotateX(6deg) rotateZ(1deg);
 }
-.ps-screen small {
-  color: #5d4f78;
-  font-size: calc(14 * var(--u));
-  font-weight: 580;
-}
+
+/* What's on the screens: see product-screens.tsx. */
 .ps-screen :is(i, u) {
   font-style: normal;
   text-decoration: none;
 }
-.ps-head {
+.ps-screen small {
+  color: #6a5c86;
+  font-size: calc(9.5 * var(--u));
+  font-weight: 580;
+}
+.pd-menu {
+  padding: calc(18 * var(--u)) calc(10 * var(--u));
+  color: #cbb9e0;
+}
+.pd-menu > div {
   display: flex;
   align-items: center;
-  gap: calc(12 * var(--u));
-  font-size: calc(19 * var(--u));
+  gap: calc(7 * var(--u));
+  margin-bottom: calc(18 * var(--u));
+  color: #fff;
+  font-size: calc(12.5 * var(--u));
   font-weight: 680;
+  white-space: nowrap;
 }
-.ps-head i {
+.pd-menu > div i,
+.pd-top i {
   display: grid;
+  flex: none;
   place-items: center;
-  width: calc(38 * var(--u));
+  width: calc(26 * var(--u));
   aspect-ratio: 1;
-  border-radius: calc(12 * var(--u));
+  border-radius: calc(9 * var(--u));
   background: linear-gradient(140deg, #a45ad0, #5416b5);
   color: #fff;
 }
-.ps-head small {
+.pd-menu p {
+  padding: calc(8 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(9 * var(--u));
+  font-size: calc(10.5 * var(--u));
+  white-space: nowrap;
+}
+.pd-menu p:nth-child(2) {
+  background: #5416b5;
+  color: #fff;
+}
+.pd-main {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: calc(9 * var(--u));
+  padding: calc(14 * var(--u));
+}
+.pd-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  font-size: calc(16 * var(--u));
+  font-weight: 680;
+}
+.pd-top small {
   margin-left: auto;
-  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  padding: calc(5 * var(--u)) calc(11 * var(--u));
   border-radius: 99px;
   background: #f3ecfb;
 }
-.ps-totals {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(12 * var(--u));
-  margin-block: calc(18 * var(--u));
+.pd-top i {
+  border-radius: 50%;
+  font-size: calc(9.5 * var(--u));
 }
-.ps-totals > div,
-.ps-panels > div {
-  padding: calc(16 * var(--u)) calc(18 * var(--u));
-  border-radius: calc(18 * var(--u));
+.pd-totals {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(9 * var(--u));
+}
+.pd-totals > div,
+.pd-panel {
+  min-width: 0;
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(13 * var(--u));
   background: #f6f1fc;
   color: #5d4f78;
-  font-size: calc(14 * var(--u));
-  font-weight: 600;
 }
-.ps-totals b {
+.pd-totals b {
   display: block;
   color: #170a2e;
-  font-size: calc(34 * var(--u));
-  font-weight: 660;
+  font-size: calc(22 * var(--u));
+  font-weight: 670;
   line-height: 1.25;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
 }
-.ps-totals > div:first-child {
+.pd-totals small,
+.pd-days small {
+  display: block;
+}
+.pd-totals > div:first-child {
   background: #5416b5;
+}
+.pd-totals > div:first-child,
+.pd-totals > div:first-child small {
   color: #e7d8fb;
 }
-.ps-totals > div:first-child b {
+.pd-totals > div:first-child b {
   color: #fff;
 }
-.ps-row {
-  display: grid;
-  grid-template-columns: calc(62 * var(--u)) 1fr auto;
-  align-items: center;
-  padding: calc(12 * var(--u)) calc(16 * var(--u));
-  border-radius: calc(16 * var(--u));
-  line-height: 1.3;
-}
-.ps-row i {
-  color: #7f3aa1;
-  font-size: calc(15 * var(--u));
-}
-.ps-row small {
-  display: block;
-}
-.ps-row u {
-  padding: calc(7 * var(--u)) calc(14 * var(--u));
-  border: 1px solid rgb(84 22 181 / 0.2);
-  border-radius: 99px;
-  font-size: calc(14 * var(--u));
-}
-.ps-totals + .ps-row {
-  background: #efe4f8;
-}
-.ps-totals + .ps-row u {
-  background: #5416b5;
-  color: #fff;
-}
-.ps-panels {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: calc(14 * var(--u));
-}
-.ps-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: calc(11 * var(--u));
-  height: calc(184 * var(--u));
-  margin-top: calc(14 * var(--u));
-}
-.ps-bars i {
-  flex: 1;
-  border-radius: calc(9 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
-  background: #c9a9ec;
-}
-.ps-bars i:nth-child(6) {
-  background: #5416b5;
-}
-.ps-panels p {
+.pd-panel h4 {
   display: flex;
   justify-content: space-between;
-  padding-block: calc(11 * var(--u));
-  border-top: 1px solid rgb(84 22 181 / 0.13);
+  margin-bottom: calc(7 * var(--u));
   color: #170a2e;
-  font-size: calc(15 * var(--u));
-  font-weight: 620;
+  font-family: inherit;
+  font-size: calc(11.5 * var(--u));
+  font-weight: 680;
 }
-.ps-panels p:first-of-type {
-  margin-top: calc(12 * var(--u));
+.pd-panel p {
+  display: flex;
+  align-items: center;
+  padding-block: calc(5.5 * var(--u));
+  border-top: 1px solid rgb(84 22 181 / 0.12);
+  color: #170a2e;
+  font-size: calc(10.5 * var(--u));
+  white-space: nowrap;
 }
-.ps-panels p b {
+.pd-panel p b {
+  margin-left: auto;
   color: #7f3aa1;
+  font-weight: 660;
+}
+.pd-line svg {
+  display: block;
+  width: 100%;
+  height: calc(92 * var(--u));
+}
+.pd-days {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(4 * var(--u));
+}
+.pd-bars {
+  display: flex;
+  height: calc(92 * var(--u));
+}
+.pd-bars > div {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(3 * var(--u));
+}
+.pd-bars i {
+  width: calc(13 * var(--u));
+  border-radius: calc(4 * var(--u)) calc(4 * var(--u)) 0 0;
+  background: #5416b5;
+}
+.pd-bars i + i {
+  background: #c9a9ec;
+}
+.pd-bars + .pd-days small {
+  flex: 1;
+  text-align: center;
+}
+.pd-ring {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+.pd-ring svg {
+  flex: none;
+  width: calc(84 * var(--u));
+}
+.pd-ring text {
+  fill: #170a2e;
+  font-size: 5.4px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.pd-ring div {
+  flex: 1;
+  min-width: 0;
+}
+.pd-ring p {
+  gap: calc(5 * var(--u));
+  border: 0;
+}
+.pd-ring p i {
+  width: calc(7 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.pd-row {
+  display: grid;
+  grid-template-columns: calc(32 * var(--u)) 1fr 1.25fr 0.85fr calc(68 * var(--u));
+  align-items: center;
+  padding-block: calc(3.5 * var(--u));
+  border-top: 1px solid rgb(84 22 181 / 0.12);
+  color: #170a2e;
+  font-size: calc(10.5 * var(--u));
+  white-space: nowrap;
+}
+.pd-row i {
+  color: #7f3aa1;
+}
+.pd-row u {
+  padding: calc(3 * var(--u)) 0;
+  border-radius: 99px;
+  background: #e9dcf8;
+  font-size: calc(9.5 * var(--u));
+  text-align: center;
+}
+.pd-row:nth-child(2) u {
+  background: #5416b5;
+  color: #fff;
+}
+.pd-sold {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr calc(46 * var(--u));
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding-block: calc(5.5 * var(--u));
+  border-top: 1px solid rgb(84 22 181 / 0.12);
+  color: #170a2e;
+  font-size: calc(10.5 * var(--u));
+  white-space: nowrap;
+}
+.pd-sold > i {
+  overflow: hidden;
+  height: calc(6 * var(--u));
+  border-radius: 99px;
+  background: #e6dbf5;
+}
+.pd-sold > i i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #5416b5, #a45ad0);
+}
+.pd-sold b {
+  font-weight: 680;
+  text-align: right;
 }
 
 .ps-tabs {
@@ -343,6 +463,30 @@
   .ps .ps-tabs button[aria-pressed="true"] {
     background: #fff;
     color: #0c0516;
+  }
+}
+/* On a phone the side menu goes, so the figures can be bigger. */
+@media (max-width: 599px) {
+  .ps {
+    --wide: 460;
+    --u: calc((100vw - 2 * var(--ps-side)) / 460);
+  }
+  .ps-screen {
+    grid-template-columns: 1fr;
+    background: #fff;
+  }
+  .pd-menu,
+  .pd-row small + small {
+    display: none;
+  }
+  .pd-row {
+    grid-template-columns: calc(32 * var(--u)) 1fr 1.25fr calc(64 * var(--u));
+  }
+  .pd-ring {
+    gap: calc(7 * var(--u));
+  }
+  .pd-ring svg {
+    width: calc(66 * var(--u));
   }
 }
 @media (prefers-reduced-motion: reduce) {
