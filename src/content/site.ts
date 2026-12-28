@@ -393,7 +393,7 @@ export const team = {
 };
 
 /**
- * Pictures for the drifting photo strip (About page). For now these are client websites we built.
+ * Pictures for the drifting photo strip (`PhotoStrip`). Not on any page now; kept for team and office photos.
  * REVIEW: swap in real team and office photos when the owner sends them (public/team/*.webp).
  */
 export const stripPhotos = [
