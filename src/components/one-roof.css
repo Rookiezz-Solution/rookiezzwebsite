@@ -44,6 +44,7 @@
 /* Still picture of the pieces, for visitors without the live 3D. */
 .or-poster {
   display: none;
+  position: relative; /* in front of the coloured background */
   background: url("/brand/roof-pieces.webp") center / contain no-repeat;
 }
 
@@ -80,6 +81,8 @@
 }
 .or-label {
   position: absolute;
+  left: 0;
+  top: 0;
   transform: translate(-50%, -50%);
   padding: 10px 16px;
   border: 1px solid rgb(255 255 255 / 0.24);
@@ -187,6 +190,7 @@
   position: relative;
   inset: auto;
   transform: none;
+  translate: none;
   width: auto;
   opacity: 1 !important;
 }
@@ -236,6 +240,7 @@
     position: relative;
     inset: auto;
     transform: none;
+    translate: none;
     width: auto;
     opacity: 1 !important;
   }

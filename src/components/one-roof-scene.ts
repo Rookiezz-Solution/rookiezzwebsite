@@ -38,13 +38,17 @@ function pawnOutline() {
 /** Heights where the pawn is cut, bottom to top. */
 const CUTS = [-2.04, -1.72, -1.42, -1.0, -0.45, 0.1, 0.56, 0.92, 1.7, 2.555];
 
-export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): RoofScene {
+/** Lets the page draw a frame before the next piece of building work, so loading never freezes the scroll. */
+const breathe = () => new Promise<void>((done) => setTimeout(done, 0));
+
+export async function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Promise<RoofScene> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.5 : 2));
+  let ratio = Math.min(window.devicePixelRatio, 1.5);
+  renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = !light;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const junk: { dispose: () => void }[] = [];
   const keep = <T extends { dispose: () => void }>(x: T) => {
@@ -76,20 +80,21 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
   const env = pmrem.fromScene(room, 0.01);
   scene.environment = env.texture;
   pmrem.dispose();
+  await breathe();
 
   const key = new THREE.DirectionalLight(0xffffff, 2);
   key.position.set(1.5, 11, 5);
   if (!light) {
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.mapSize.set(512, 512);
     Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 });
     key.shadow.radius = 5;
-    key.shadow.bias = -0.0005;
+    key.shadow.bias = -0.002;
   }
   scene.add(key);
 
   // ---- The pawn, in nine pieces ----
-  const violet = { color: 0x8a45b0, metalness: 0.25, roughness: 0.17, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.3 };
+  const violet = { color: 0x8a45b0, metalness: 0.25, roughness: 0.17, clearcoat: 1, clearcoatRoughness: 0.05 };
   const metal = keep(new THREE.MeshStandardMaterial({ color: 0xd9cbe8, metalness: 1, roughness: 0.22 }));
   const dark = keep(new THREE.MeshStandardMaterial({ color: 0x2a1458, metalness: 0.9, roughness: 0.35 }));
   const glow = keep(new THREE.MeshBasicMaterial({ color: 0xe6b8ff }));
@@ -109,7 +114,7 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
   const ringAt = (r: number, tube: number, y: number) => new THREE.TorusGeometry(r, tube, 8, seg).rotateX(Math.PI / 2).translate(0, y, 0);
 
   const pawn = new THREE.Group();
-  const pieces = Array.from({ length: PIECES }, (_, i) => {
+  const makePiece = (i: number) => {
     const y0 = CUTS[i], y1 = CUTS[i + 1], mid = (y0 + y1) / 2;
     const group = new THREE.Group();
     const wall: THREE.Vector2[] = [];
@@ -158,16 +163,21 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
     group.add(inside);
     pawn.add(group);
     return { group, inside, skin, mid, r: radius(mid), lit: 0 };
-  });
+  };
+  const pieces: ReturnType<typeof makePiece>[] = [];
+  for (let i = 0; i < PIECES; i++) {
+    pieces.push(makePiece(i));
+    await breathe();
+  }
   scene.add(pawn);
 
   // ---- The box ----
   const box = new THREE.Group();
   const lid = new THREE.Group();
-  const veneer = keep(new THREE.TextureLoader().load("/brand/box-veneer.webp", () => (stale = true)));
+  const veneer = keep(await new THREE.TextureLoader().loadAsync("/brand/box-veneer.webp"));
   veneer.colorSpace = THREE.SRGBColorSpace;
-  veneer.anisotropy = 8;
-  const wood = keep(new THREE.MeshPhysicalMaterial({ map: veneer, metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12 }));
+  veneer.anisotropy = 4;
+  const wood = keep(new THREE.MeshStandardMaterial({ map: veneer, metalness: 0.12, roughness: 0.24 }));
   const satin = keep(new THREE.MeshStandardMaterial({ color: 0xcdb6e2, roughness: 0.8 }));
   const clasp = keep(new THREE.MeshStandardMaterial({ color: 0xd8c6ea, metalness: 0.35, roughness: 0.4 }));
   const W = 4.6, D = 3.9, BASE = 1.7, LID = 1.75, K = 0.2;
@@ -201,12 +211,18 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
   block(lidBody, 1.5, 0.05, 0.05, 0, 1.05, D / 2 + 0.01, clasp, 0.02);
   scene.add(box);
 
-  const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(60, 60)), keep(new THREE.ShadowMaterial({ opacity: 0.32 })));
+  const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(14, 14)), keep(new THREE.ShadowMaterial({ opacity: 0.32 })));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  let w = 1, h = 1, tall = false, stale = true;
+  // Everything is prepared for the graphics card now, not the first time it comes into view mid-scroll.
+  await breathe();
+  await renderer.compileAsync(scene, camera);
+  renderer.initTexture(veneer);
+
+  let w = 1, h = 1, tall = false, stale = true, warm = false;
+  let slow = 0, before = 0;
   const v = new THREE.Vector3();
   const anchors: Anchor[] = pieces.map(() => ({ x: 0, y: 0 }));
   let last = "";
@@ -237,6 +253,16 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
       last = now;
       stale = false;
 
+      // On a slower computer, draw a little less sharply rather than less smoothly.
+      const clock = performance.now(), took = clock - before;
+      before = clock;
+      if (took < 200) slow = took > 24 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 12 && ratio > 0.75) {
+        ratio = Math.max(0.75, ratio * 0.8);
+        slow = 0;
+        renderer.setPixelRatio(ratio);
+      }
+
       const open = ramp(0.1, 0.27, t), rise = ramp(0.3, 0.42, t), turn = ramp(0.4, 0.54, t);
       const apart = ramp(0.46, 0.62, t) * (1 - ramp(0.8, 0.9, t)), up = ramp(0.78, 0.92, t), zoom = ramp(0, 0.3, t);
 
@@ -254,7 +280,7 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
       pieces.forEach((p, i) => {
         p.group.position.y = p.mid + ((i - 4) * gap - (tall ? 0.25 : 0.25 * lying)) * apart;
         p.group.rotation.y = t * 7 + apart * i * 0.25;
-        p.inside.visible = apart > 0.002;
+        p.inside.visible = apart > 0.002 || !warm;
       });
 
       if (tall) {
@@ -270,6 +296,7 @@ export function createRoofScene(canvas: HTMLCanvasElement, light: boolean): Roof
       scene.updateMatrixWorld();
       camera.updateMatrixWorld();
       renderer.render(scene, camera);
+      warm = true;
 
       pieces.forEach((p, i) => {
         v.setFromMatrixPosition(p.group.matrixWorld);

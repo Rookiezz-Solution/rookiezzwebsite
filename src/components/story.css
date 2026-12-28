@@ -31,57 +31,17 @@
   text-wrap: balance;
 }
 
-/* Flowing ribbons of colour */
+/* Flowing ribbons of colour. A ready-blurred picture: blurring live, while it moves, made scrolling stutter. */
 .st-flow {
   position: absolute;
   inset: -160px;
-  filter: blur(75px);
+  background: url("/brand/story-flow.webp") center / 100% 100% no-repeat;
   will-change: transform;
-}
-.st-flow i {
-  position: absolute;
-  border-radius: 50%;
-}
-.st-flow i:nth-child(1) {
-  left: 32%;
-  top: -15%;
-  width: 26vw;
-  height: 115vh;
-  rotate: 18deg;
-  background: #7f3aa1;
-  opacity: 0.75;
-}
-.st-flow i:nth-child(2) {
-  left: -6%;
-  top: 42%;
-  width: 43vw;
-  height: 60vh;
-  background: #5416b5;
-  opacity: 0.6;
-}
-.st-flow i:nth-child(3) {
-  left: 62%;
-  top: 36%;
-  width: 53vw;
-  height: 52vh;
-  rotate: -28deg;
-  background: #5416b5;
-  opacity: 0.62;
-}
-.st-flow i:nth-child(4) {
-  left: 47%;
-  top: 8%;
-  width: 5vw;
-  height: 88vh;
-  rotate: 22deg;
-  background: #d9b0ea;
-  opacity: 0.42;
 }
 .st-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.08;
-  mix-blend-mode: overlay;
+  opacity: 0.05; /* laid straight on top: a blend mode here means redrawing the whole screen every frame */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -173,16 +133,6 @@
 @media (max-aspect-ratio: 1/1) {
   .st {
     border-radius: 22px;
-  }
-  .st-flow i:nth-child(1) {
-    width: 60vw;
-  }
-  .st-flow i:nth-child(2),
-  .st-flow i:nth-child(3) {
-    width: 90vw;
-  }
-  .st-flow i:nth-child(4) {
-    width: 14vw;
   }
   .st-fact {
     top: 76vh;
