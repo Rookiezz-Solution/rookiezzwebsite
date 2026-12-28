@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { ramp } from "./scroll-story";
 
 /**
  * The 3D half of "All under one roof": a box opens, the Rookiezz pawn rises out, comes apart into nine
@@ -16,14 +17,9 @@ export type RoofScene = {
 };
 
 export const PIECES = 9;
-/** Smooth 0 to 1 ramp between two moments. */
-export const ramp = (a: number, b: number, t: number) => {
-  const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
-  return x * x * x * (x * (6 * x - 15) + 10);
-};
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** Same outline as the pawn in the hero. */
+/** Outline of the pawn in the Rookiezz logo. */
 function pawnOutline() {
   const prof = [
     [0, -2.05], [1.35, -2.05], [1.42, -1.95], [1.42, -1.78], [1.3, -1.68], [1.12, -1.6], [1.18, -1.5], [1.1, -1.38],

@@ -1,0 +1,213 @@
+import * as THREE from "three";
+import { ramp } from "./scroll-story";
+
+/**
+ * The 3D half of the home hero: a sculpted head with two rings of curved service cards around it, over
+ * flowing colour. Nothing runs by itself: render(t) draws one moment, t going from 0 to 1 with the scroll.
+ * The page's still pictures (hero-light/dark.webp) are this scene at t = 0.
+ */
+export type HeroScene = {
+  resize: (w: number, h: number) => void;
+  /** Swaps to the other theme's head and colours, then calls `done` so it can be redrawn. */
+  setTheme: (light: boolean, done?: () => void) => void;
+  /** `turn` (0 to 1) moves every card on by one place, `px`/`py` (-1 to 1) lean the view towards the pointer. */
+  render: (t: number, turn: number, px: number, py: number) => void;
+  dispose: () => void;
+};
+
+const TAU = Math.PI * 2;
+const VIEW = 6.98; // world units from top to bottom of the screen at the start
+const RADIUS = 3.05;
+const CARD = { w: 1.72, h: 1.075, corner: 0.139 };
+/** Where the pictures in hero-cards.webp (3 by 3) sit: ring height, how many share the ring, and the first one's angle. */
+const RINGS = [
+  { y: 0.62, from: 0, count: 5, start: 0.63 },
+  { y: -0.72, from: 5, count: 4, start: 1.02 },
+];
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const FLOW = /* glsl */ `
+  varying vec2 vUv;
+  uniform float t, light, wide;
+  float ss(float a, float b, float x) { return smoothstep(a, b, x); }
+  float line(float d, float at, float w) { float x = (d - at) / w; return exp(-x * x); }
+  void main() {
+    vec2 p = vUv;
+    p.x = 0.889 + (p.x - 0.5) * 1.778 * wide; // narrow screens show the middle part, not a squeezed whole
+    float d1 = 0.60 + 0.27 * sin(p.x * 3.1 + 4.5 + t) + 0.10 * sin(p.x * 5.3 - 1.0 + t * 1.3) - p.y;
+    float d2 = 0.33 + 0.30 * sin(p.x * 2.5 + 0.15 - t * 0.7) + 0.05 * sin(p.x * 6.0 + t) - p.y;
+    vec3 base = mix(vec3(0.040, 0.016, 0.085), vec3(0.965, 0.935, 0.990), light);
+    vec3 violet = mix(vec3(0.40, 0.13, 0.62), vec3(0.80, 0.64, 0.94), light);
+    vec3 orchid = mix(vec3(0.62, 0.27, 0.78), vec3(0.88, 0.66, 0.95), light);
+    vec3 indigo = mix(vec3(0.27, 0.07, 0.62), vec3(0.62, 0.46, 0.93), light);
+    vec3 edge = mix(vec3(0.93, 0.80, 0.98), vec3(1.0), light);
+    vec3 c = mix(base, violet, ss(-0.03, 0.16, d1));
+    c = mix(c, edge, 0.62 * line(d1, 0.035, 0.055));
+    c = mix(c, mix(indigo, orchid, ss(0.0, 1.7, p.x)), ss(0.10, 0.48, d1) * 0.8);
+    c = mix(c, edge, 0.30 * line(d2, 0.02, 0.07) * ss(0.0, 0.3, d1));
+    c = mix(c, indigo * mix(0.75, 1.12, light), ss(0.05, 0.4, d2) * 0.75);
+    c *= mix(mix(0.38, 1.0, ss(-0.05, 0.4, p.y)) * mix(1.0, 0.75, ss(0.5, 1.1, p.y)), 1.0, light);
+    gl_FragColor = vec4(c, 1.0);
+  }`;
+
+/** A card bent round the ring, with its slice of the shared picture. */
+function bentCard(slot: number) {
+  const g = new THREE.PlaneGeometry(CARD.w, CARD.h, 24, 1);
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  const local = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), a = x / RADIUS;
+    local.set([x, pos.getY(i)], i * 2);
+    pos.setXYZ(i, Math.sin(a) * RADIUS, pos.getY(i), Math.cos(a) * RADIUS - RADIUS);
+    uv.setXY(i, ((slot % 3) + uv.getX(i)) / 3, 1 - (Math.floor(slot / 3) + 1 - uv.getY(i)) / 3);
+  }
+  g.setAttribute("local", new THREE.BufferAttribute(local, 2));
+  return g;
+}
+
+/** Card front: the picture, cut to rounded corners with a fine pale edge. The back is a faint tint. */
+const CARD_SHADER = {
+  vertexShader: /* glsl */ `
+    attribute vec2 local;
+    varying vec2 vUv, vLocal;
+    void main() {
+      vUv = uv;
+      vLocal = local;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D map;
+    uniform float alpha;
+    varying vec2 vUv, vLocal;
+    void main() {
+      vec2 q = abs(vLocal) - vec2(${CARD.w / 2}, ${CARD.h / 2}) + ${CARD.corner};
+      float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - ${CARD.corner};
+      float aa = fwidth(d);
+      float inside = 1.0 - smoothstep(-aa, 0.0, d);
+      if (gl_FrontFacing) {
+        float rim = smoothstep(-0.014 - aa, -0.014, d);
+        gl_FragColor = vec4(mix(texture2D(map, vUv).rgb, vec3(1.0), rim * 0.55), inside * alpha);
+      } else {
+        gl_FragColor = vec4(0.54, 0.31, 0.75, inside * alpha * 0.26);
+      }
+    }`,
+};
+
+export async function createHeroScene(canvas: HTMLCanvasElement, coarse: boolean, light: boolean): Promise<HeroScene> {
+  const loader = new THREE.TextureLoader();
+  const picture = async (url: string) => {
+    const t = await loader.loadAsync(url);
+    t.anisotropy = 8;
+    return t; // colours pass straight through, so the canvas matches the still pictures exactly
+  };
+  const heads: Partial<Record<"light" | "dark", Promise<THREE.Texture>>> = {};
+  const head = (l: boolean) => {
+    const k = l ? "light" : "dark";
+    return (heads[k] ??= picture(`/brand/hero-head-${k}.webp`));
+  };
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1.75 : 2));
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
+  const flow = new THREE.ShaderMaterial({
+    depthTest: false,
+    depthWrite: false,
+    uniforms: { t: { value: 0 }, light: { value: light ? 1 : 0 }, wide: { value: 1 } },
+    vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }",
+    fragmentShader: FLOW,
+  });
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), flow);
+  backdrop.frustumCulled = false;
+  backdrop.renderOrder = -10;
+  scene.add(backdrop);
+
+  const [face, sheet] = await Promise.all([head(light), picture("/brand/hero-cards.webp")]);
+
+  const world = new THREE.Group();
+  scene.add(world);
+  // The head is a cut-out picture standing in the middle of the rings.
+  const px = VIEW / 810, size = { w: 1100 * 0.405 * px, h: 1150 * 0.405 * px };
+  const skin = new THREE.MeshBasicMaterial({ map: face, transparent: true, alphaTest: 0.03 });
+  const bust = new THREE.Mesh(new THREE.PlaneGeometry(size.w, size.h), skin);
+  const crown = VIEW / 2 - 434 * px; // the top of the head, just under the buttons
+  scene.add(bust);
+
+  const rings = new THREE.Group();
+  rings.rotation.set(0.13, 0, -0.07);
+  world.add(rings);
+  const cards = RINGS.flatMap((r) =>
+    Array.from({ length: r.count }, (_, i) => {
+      const uniforms = { map: { value: sheet }, alpha: { value: 1 } };
+      const m = new THREE.ShaderMaterial({ ...CARD_SHADER, uniforms, transparent: true, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(bentCard(r.from + i), m);
+      rings.add(mesh);
+      return { mesh, alpha: uniforms.alpha, angle: (i / r.count) * TAU + r.start, step: TAU / r.count, y: r.y };
+    }),
+  );
+  const orbits = RINGS.map((r, i) => {
+    const pts = Array.from({ length: 180 }, (_, k) => new THREE.Vector3(Math.sin((k / 180) * TAU) * RADIUS, r.y, Math.cos((k / 180) * TAU) * RADIUS));
+    const m = new THREE.LineBasicMaterial({ transparent: true });
+    const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), m);
+    rings.add(line);
+    return { m, strength: i ? 0.25 : 0.4 };
+  });
+  const tint = (l: boolean) => orbits.forEach((o) => o.m.color.set(l ? 0x7f3aa1 : 0xf0dcff));
+  tint(light);
+
+  let dead = false, wanted = light;
+  return {
+    resize(w, h) {
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      flow.uniforms.wide.value = w < h ? 0.5 : 1;
+      // Narrow screens: pull the rings in around the head.
+      const k = w / h < 0.7 ? 0.56 : w / h < 1 ? mix(0.56, 1, (w / h - 0.7) / 0.3) : 1;
+      rings.scale.setScalar(0.93 * k);
+      rings.position.y = mix(-1.95, -1.62, (k - 0.56) / 0.44);
+    },
+    setTheme(l, done) {
+      wanted = l;
+      void head(l).then((map) => {
+        if (dead || wanted !== l) return;
+        skin.map = map;
+        flow.uniforms.light.value = l ? 1 : 0;
+        tint(l);
+        done?.();
+      });
+    },
+    render(t, turn, lookX, lookY) {
+      const near = ramp(0.22, 0.5, t), fade = 1 - ramp(0.6, 0.74, t);
+      flow.uniforms.t.value = t * 2.2;
+      for (const c of cards) {
+        const a = c.angle - t * 2.1 - turn * c.step;
+        c.mesh.position.set(Math.sin(a) * RADIUS, c.y, Math.cos(a) * RADIUS);
+        c.mesh.rotation.y = a;
+        c.mesh.renderOrder = Math.cos(a) > 0 ? 5 + Math.cos(a) : -2 + Math.cos(a); // behind or in front of the head
+        c.alpha.value = fade;
+      }
+      orbits.forEach((o) => (o.m.opacity = o.strength * fade));
+      world.rotation.set(lookY * 0.03, lookX * 0.07, 0);
+      bust.position.set((550 - 533) * 0.405 * px + lookX * 0.03, crown - size.h / 2 + 20 * 0.405 * px, 0);
+      const y = mix(0, -1.35, near);
+      camera.position.set(0, y, mix(14, 10.6, near));
+      camera.lookAt(0, y, 0);
+      renderer.render(scene, camera);
+    },
+    dispose() {
+      dead = true;
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh || o instanceof THREE.Line) {
+          o.geometry.dispose();
+          (o.material as THREE.Material).dispose();
+        }
+      });
+      sheet.dispose();
+      Object.values(heads).forEach((p) => void p.then((x) => x.dispose()));
+      renderer.dispose();
+    },
+  };
+}

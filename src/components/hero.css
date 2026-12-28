@@ -1,78 +1,184 @@
-/* Home hero, Clay-style (2026-12-17). Plain global classes: CSS Modules clash with the Tailwind turbopack rule. */
-.hx-hero {
-  padding-top: clamp(124px, 13vw, 184px);
-  padding-bottom: clamp(40px, 5vw, 72px);
+/* Home hero. The shared look is in story.css. Unlike the other story sections it follows the theme.
+   Sizes go by the screen's height, like the 3D camera, so the words always sit just above the head.
+   Plain global classes: CSS Modules clash with the Tailwind turbopack rule. */
+.hx {
+  --hx-ink: #fff;
+  --hx-solid: #fff;
+  --hx-on-solid: #0c0516;
+  --hx-ghost: rgb(21 10 46 / 0.45);
+  --hx-line: rgb(255 255 255 / 0.33);
+  height: 320vh;
+  border-radius: 0;
+  color: var(--hx-ink);
 }
-.hx-wrap {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 24px;
+:root[data-theme="light"] .hx {
+  --hx-ink: #170a2e;
+  --hx-solid: #5416b5;
+  --hx-on-solid: #fff;
+  --hx-ghost: rgb(255 255 255 / 0.72);
+  --hx-line: rgb(84 22 181 / 0.2);
+  background: #f6eefc;
 }
-.hx-eyebrow {
-  font-size: 15px;
-  color: var(--color-muted);
-}
-.hx-title {
-  margin-top: 20px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(48px, 8.4vw, 128px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-.hx-line {
-  display: block;
-}
-.hx-row {
-  margin-top: clamp(40px, 5vw, 72px);
-  display: grid;
-  gap: 32px;
-  align-items: start;
-}
-@media (min-width: 960px) {
-  .hx-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: 48px;
-  }
-}
-.hx-copy {
-  padding-bottom: 8px;
-}
-.hx-sub {
-  max-width: 30ch;
-  font-size: clamp(19px, 1.7vw, 24px);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  text-wrap: pretty;
-}
-.hx-cta {
-  margin-top: 32px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-}
-.hx-stage {
-  position: relative;
-  height: clamp(340px, 38vw, 540px);
-  border-radius: var(--radius-3xl);
-  overflow: hidden;
-  background: radial-gradient(60% 55% at 50% 100%, rgb(127 58 161 / 0.32), transparent 72%), var(--color-card);
-  border: 1px solid var(--color-hair);
-}
-:root[data-theme="light"] .hx-stage {
-  background: radial-gradient(60% 55% at 50% 100%, rgb(127 58 161 / 0.22), transparent 72%), #efe8f6;
-}
-.hx-pawn {
+/* The first moment as a picture, lined up with the live camera. */
+.hx-poster {
   position: absolute;
   inset: 0;
+  background:
+    url("/brand/hero-dark.webp") center / auto 100% no-repeat,
+    url("/brand/hero-flow-dark.webp") center / 100% 100% no-repeat;
 }
-.hx-drag {
+:root[data-theme="light"] .hx-poster {
+  background-image: url("/brand/hero-light.webp"), url("/brand/hero-flow-light.webp");
+}
+.hx .st-canvas {
+  opacity: 0;
+}
+.hx.is-live .st-canvas {
+  opacity: 1;
+}
+
+.hx-words {
   position: absolute;
-  right: 18px;
-  bottom: 14px;
-  font-size: 12px;
-  color: var(--color-muted);
-  pointer-events: none;
+  inset: max(84px, 12.3vh) 20px auto;
+  text-align: center;
+}
+.hx h1 {
+  font-size: min(5.9vw, 10.1vh);
+  line-height: 1.02;
+}
+.hx h1 span {
+  display: block;
+  font-weight: 500;
+}
+.hx-words p {
+  max-width: 21em;
+  margin: 1.5vh auto 2.2vh;
+  font-size: clamp(15px, 2.35vh, 23px);
+  font-weight: 560;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.hx-go {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.hx-go a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: clamp(44px, 6.4vh, 60px);
+  padding: 0 clamp(18px, 2.9vh, 28px);
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: var(--hx-solid);
+  color: var(--hx-on-solid);
+  font-size: clamp(16px, 2.2vh, 20px);
+  font-weight: 660;
+  white-space: nowrap;
+  transition: scale 0.2s var(--ease-out-soft);
+}
+.hx-go a:active {
+  scale: 0.97;
+}
+.hx-go .hx-ghost {
+  border-color: var(--hx-line);
+  background: var(--hx-ghost);
+  color: var(--hx-ink);
+}
+.hx-go svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s var(--ease-out-soft);
+}
+.hx-ghost svg {
+  stroke-width: 2;
+}
+@media (hover: hover) {
+  .hx-go a:not(.hx-ghost):hover svg {
+    translate: 2px -2px;
+  }
+}
+
+.hx-cue {
+  position: absolute;
+  left: clamp(20px, 3.2vw, 58px);
+  bottom: clamp(20px, 4.4vh, 44px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 620;
+}
+.hx-cue svg {
+  width: 52px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.hx-cue circle {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.hx-badge {
+  position: absolute;
+  right: clamp(20px, 3.2vw, 58px);
+  bottom: 100px; /* clear of the chat button */
+  width: 96px;
+  fill: currentColor;
+  font-size: 10.4px;
+  font-weight: 700;
+}
+.hx-badge g {
+  transform-origin: 48px 48px;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hx-poster {
+    background-size: auto 100%, 200% 100%;
+    background-image: url("/brand/hero-dark-phone.webp"), url("/brand/hero-flow-dark.webp");
+  }
+  :root[data-theme="light"] .hx-poster {
+    background-image: url("/brand/hero-light-phone.webp"), url("/brand/hero-flow-light.webp");
+  }
+  .hx h1 {
+    font-size: min(9.2vw, 8vh);
+  }
+  .hx-words p {
+    font-size: clamp(15px, 2vh, 23px);
+  }
+  .hx-go {
+    gap: 8px;
+  }
+  .hx-go a {
+    gap: 9px;
+    padding: 0 17px;
+    font-size: 16px;
+  }
+  .hx-badge {
+    display: none;
+  }
+  .hx-cue span {
+    position: absolute;
+    clip-path: inset(50%); /* no room beside the chat button: just the arrow, still read out */
+  }
+  .hx-cue svg {
+    width: 44px;
+  }
+}
+
+/* The still version (reduced motion, or no WebGL): one screen. */
+.hx.is-still {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .hx {
+    height: auto;
+  }
 }

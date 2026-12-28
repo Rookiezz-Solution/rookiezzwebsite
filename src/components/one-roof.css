@@ -1,78 +1,26 @@
-/* "All under one roof", in the Dexiko-inspired look (2026-12-28). Always dark, in both themes.
+/* "All under one roof". The shared look is in story.css.
    Plain global classes with an or- prefix (CSS Modules break under the Tailwind turbopack rule). */
+/* It starts underneath the hero (see the entrance in one-roof.tsx): --lead is the part of the scroll it spends there. */
 .or {
-  position: relative;
-  height: 520vh;
-  overflow: clip; /* clip, not hidden: hidden would stop the sticky stage from sticking */
-  border-radius: 28px;
-  background: #0c0516;
-  color: #fff;
-  font-family: var(--font-round), var(--font-sans);
-  letter-spacing: -0.02em;
+  --lead: 0vh;
+  height: calc(520vh + var(--lead));
+  margin-bottom: clamp(40px, 5vw, 72px);
 }
-.or-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-/* Flowing ribbons of colour */
-.or-flow {
-  position: absolute;
-  inset: -160px;
-  filter: blur(75px);
-  will-change: transform;
-}
-.or-flow i {
-  position: absolute;
-  border-radius: 50%;
-}
-.or-flow i:nth-child(1) {
-  left: 32%;
-  top: -15%;
-  width: 26vw;
-  height: 115vh;
-  rotate: 18deg;
-  background: #7f3aa1;
-  opacity: 0.75;
-}
-.or-flow i:nth-child(2) {
-  left: -6%;
-  top: 42%;
-  width: 43vw;
-  height: 60vh;
-  background: #5416b5;
-  opacity: 0.6;
-}
-.or-flow i:nth-child(3) {
-  left: 62%;
-  top: 36%;
-  width: 53vw;
-  height: 52vh;
-  rotate: -28deg;
-  background: #5416b5;
-  opacity: 0.62;
-}
-.or-flow i:nth-child(4) {
-  left: 47%;
-  top: 8%;
-  width: 5vw;
-  height: 88vh;
-  rotate: 22deg;
-  background: #d9b0ea;
-  opacity: 0.42;
-}
-.or-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.08;
-  mix-blend-mode: overlay;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hx:not(.is-still) + .or:not(.is-still) {
+    --lead: 150vh;
+    margin-top: calc(-100vh - var(--lead));
+    scroll-margin-top: calc(-1 * var(--lead));
+    background: none;
+    pointer-events: none; /* the hero's buttons are underneath */
+  }
+  .hx:not(.is-still) + .or:not(.is-still) > .st-stage {
+    opacity: 0; /* until the entrance starts */
+    background: #0c0516;
+    pointer-events: auto;
+  }
 }
 
-.or-canvas,
 .or-lines {
   position: absolute;
   inset: 0;
@@ -98,24 +46,7 @@
   inset: clamp(84px, 11vh, 112px) 24px auto;
   text-align: center;
 }
-.or-eye {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 14px;
-  font-size: 17px;
-  font-weight: 600;
-}
-.or-eye::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c99ae0;
-}
-.or h2,
 .or-head {
-  font-family: inherit;
   font-weight: 660;
   line-height: 1.03;
   letter-spacing: -0.055em;
@@ -161,7 +92,7 @@
   background: #fff;
   color: #0c0516;
 }
-.or.is-live .or-stage:not(.is-apart) .or-label {
+.or.is-live .st-stage:not(.is-apart) .or-label {
   pointer-events: none;
 }
 .or-team {
@@ -183,65 +114,11 @@
   inset: 0;
   pointer-events: none;
 }
-.or-fact {
-  position: absolute;
-  top: 69vh;
-  width: min(300px, 24vw);
-  padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / 0.25);
-  font-size: 20px;
-  font-weight: 520;
-  line-height: 1.35;
-}
-.or-fact:nth-child(1) {
-  left: clamp(24px, 10.4vw, 200px);
-}
-.or-fact:nth-child(2) {
-  right: clamp(24px, 10.4vw, 200px);
-}
-.or-fact p:first-child {
-  margin-bottom: 8px;
-  color: #d9b6ea;
-  font-size: 15px;
-  font-weight: 650;
-}
 .or-btn {
   position: absolute;
   right: clamp(20px, 4vw, 58px);
   top: clamp(40px, 6vh, 56px);
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 7px 7px 7px 24px;
-  border-radius: 99px;
-  background: #fff;
-  color: #0c0516;
-  font-size: 18px;
-  font-weight: 680;
   pointer-events: auto;
-  transition: scale 0.2s var(--ease-out-soft);
-}
-.or-btn:active {
-  scale: 0.97;
-}
-.or-btn span {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #7f3aa1;
-  color: #fff;
-}
-.or-btn svg {
-  width: 20px;
-  height: 20px;
-  transition: translate 0.25s var(--ease-out-soft);
-}
-@media (hover: hover) {
-  .or-btn:hover svg {
-    translate: 2px -2px;
-  }
 }
 
 /* Before the 3D is ready, only the opening line shows. */
@@ -251,19 +128,6 @@
 
 /* Phones and upright tablets: the pawn stays standing, labels sit either side of it. */
 @media (max-aspect-ratio: 1/1) {
-  .or {
-    border-radius: 22px;
-  }
-  .or-flow i:nth-child(1) {
-    width: 60vw;
-  }
-  .or-flow i:nth-child(2),
-  .or-flow i:nth-child(3) {
-    width: 90vw;
-  }
-  .or-flow i:nth-child(4) {
-    width: 14vw;
-  }
   .or-head {
     top: 40px;
   }
@@ -285,25 +149,11 @@
     font-size: min(19vw, 14vh);
     text-align: center;
   }
-  .or-fact {
-    top: 76vh;
-    width: calc(50% - 32px);
-    font-size: 15px;
-  }
-  .or-fact:nth-child(1) {
-    left: 20px;
-  }
-  .or-fact:nth-child(2) {
-    right: 20px;
-  }
   .or-btn {
     top: auto;
     right: auto;
     left: 20px;
     bottom: 20px;
-    font-size: 16px;
-    padding-left: 18px;
-    gap: 10px;
   }
 }
 
@@ -311,14 +161,14 @@
 .or.is-still {
   height: auto;
 }
-.or.is-still .or-stage {
+.or.is-still .st-stage {
   position: relative;
   height: auto;
   padding: clamp(64px, 8vw, 110px) clamp(20px, 4vw, 58px);
   display: grid;
   gap: 28px;
 }
-.or.is-still :is(.or-canvas, .or-lines, .or-middle, .or-team) {
+.or.is-still :is(.st-canvas, .or-lines, .or-middle, .or-team) {
   display: none;
 }
 .or.is-still .or-poster {
@@ -326,7 +176,7 @@
   order: 2;
   aspect-ratio: 2 / 1;
 }
-.or.is-still :is(.or-open, .or-note, .or-facts, .or-fact, .or-label, .or-btn) {
+.or.is-still :is(.or-open, .or-note, .or-facts, .st-fact, .or-label, .or-btn) {
   position: relative;
   inset: auto;
   transform: none;
@@ -360,14 +210,14 @@
   .or.or {
     height: auto;
   }
-  .or.or .or-stage {
+  .or.or .st-stage {
     position: relative;
     height: auto;
     padding: clamp(64px, 8vw, 110px) clamp(20px, 4vw, 58px);
     display: grid;
     gap: 28px;
   }
-  .or.or :is(.or-canvas, .or-lines, .or-middle, .or-team) {
+  .or.or :is(.st-canvas, .or-lines, .or-middle, .or-team) {
     display: none;
   }
   .or.or .or-poster {
@@ -375,7 +225,7 @@
     order: 2;
     aspect-ratio: 2 / 1;
   }
-  .or.or :is(.or-open, .or-note, .or-facts, .or-fact, .or-label, .or-btn) {
+  .or.or :is(.or-open, .or-note, .or-facts, .st-fact, .or-label, .or-btn) {
     position: relative;
     inset: auto;
     transform: none;
