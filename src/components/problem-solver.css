@@ -1,0 +1,347 @@
+/* Home page: the problem picker, in the Dexiko-inspired look. Follows the theme.
+   Plain global classes with a pp- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.pp {
+  --pp-line: rgb(255 255 255 / 0.17);
+  --pp-muted: #cbb9e0;
+  --pp-page: #0c0516;
+  --pp-left: rgb(84 22 181 / 0.55);
+  --pp-right: rgb(127 58 161 / 0.5);
+  --pp-tick: #c99ae0;
+  --pp-pill: rgb(255 255 255 / 0.08);
+  --pp-on: #fff;
+  --pp-on-ink: #0c0516;
+  padding: clamp(64px, 7.6vw, 110px) clamp(20px, 4vw, 58px) clamp(56px, 6.5vw, 100px);
+  overflow: clip;
+  overflow-anchor: none; /* the picker moves the page itself when a row opens */
+  isolation: isolate;
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .pp {
+  --pp-line: rgb(84 22 181 / 0.18);
+  --pp-muted: #5d4f78;
+  --pp-page: #f6f3fa;
+  --pp-left: rgb(217 185 242 / 0.7);
+  --pp-right: rgb(196 175 247 / 0.75);
+  --pp-tick: #5416b5;
+  --pp-pill: #fff;
+  --pp-on: #5416b5;
+  --pp-on-ink: #fff;
+}
+.pp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(48% 30% at 82% 10%, var(--pp-right), transparent),
+    radial-gradient(42% 34% at 8% 72%, var(--pp-left), transparent),
+    var(--pp-page);
+  mask-image: linear-gradient(transparent, #000 12%, #000 86%, transparent);
+}
+
+.pp-top {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 400px);
+  gap: clamp(20px, 5.5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(36px, 5vw, 70px);
+}
+.pp h2 {
+  max-width: 10.5em;
+  font-family: inherit;
+  font-size: clamp(40px, 6.4vw, 104px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.pp h2 span {
+  font-weight: 500;
+}
+.pp-top > p {
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 540;
+  line-height: 1.42;
+}
+
+.pp-list > li {
+  border-top: 1px solid var(--pp-line);
+}
+.pp-list > li:last-child {
+  border-bottom: 1px solid var(--pp-line);
+}
+.pp-list h3 {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+.pp-list button {
+  --no: clamp(44px, 7.6vw, 110px);
+  display: grid;
+  grid-template-columns: var(--no) 1fr auto;
+  align-items: center;
+  width: 100%;
+  padding: clamp(16px, 1.6vw, 24px) 0;
+  text-align: left;
+  cursor: pointer;
+}
+.pp-no {
+  color: var(--pp-muted);
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+/* The open name grows by scale, so the words never re-wrap part-way. */
+.pp-name {
+  padding-right: 16px;
+  font-size: clamp(22px, 2.65vw, 40px);
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  transform-origin: 0 50%;
+  transition: scale 0.45s var(--ease-out-soft);
+}
+[data-open] > h3 .pp-name {
+  font-weight: 660;
+}
+@media (min-width: 900px) {
+  [data-open] > h3 .pp-name {
+    scale: 1.32;
+  }
+}
+.pp-sign {
+  position: relative;
+  width: clamp(40px, 3.6vw, 52px);
+  aspect-ratio: 1;
+  border: 1px solid var(--pp-line);
+  border-radius: 50%;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.pp-sign::before,
+.pp-sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 16px;
+  height: 2.5px;
+  margin: auto;
+  border-radius: 2px;
+  background: currentColor;
+  transition: rotate 0.35s var(--ease-out-soft);
+}
+.pp-sign::after {
+  rotate: 90deg;
+}
+[data-open] > h3 .pp-sign {
+  border-color: transparent;
+  background: var(--pp-on);
+  color: var(--pp-on-ink);
+}
+[data-open] > h3 .pp-sign::after {
+  rotate: 0deg;
+}
+@media (hover: hover) {
+  .pp-list button:hover .pp-sign {
+    background: var(--pp-on);
+    color: var(--pp-on-ink);
+  }
+}
+
+.pp-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease-out-soft),
+    opacity 0.3s,
+    visibility 0s 0.45s;
+}
+[data-open] > .pp-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.pp-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.pp-fix {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 46%);
+  gap: clamp(24px, 4.4vw, 64px);
+  padding: 10px 0 clamp(28px, 3vw, 44px) clamp(44px, 7.6vw, 110px);
+}
+.pp-pain {
+  max-width: 25em;
+  color: var(--pp-muted);
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 540;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.pp-steps {
+  margin: clamp(14px, 1.6vw, 24px) 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 580;
+  line-height: 1.35;
+}
+.pp-steps li {
+  position: relative;
+  padding: 10px 0 10px 34px;
+}
+.pp-steps li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: calc(10px + 0.3em);
+  width: 14px;
+  height: 7px;
+  border: solid var(--pp-tick);
+  border-width: 0 0 3px 3px;
+  rotate: -45deg;
+}
+.pp-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pp-services a {
+  display: block;
+  padding: 11px 18px;
+  border: 1px solid var(--pp-line);
+  border-radius: 99px;
+  background: var(--pp-pill);
+  font-size: 16px;
+  font-weight: 620;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+@media (hover: hover) {
+  .pp-services a:hover {
+    background: var(--pp-on);
+    color: var(--pp-on-ink);
+  }
+}
+.pp-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 17px;
+  font-weight: 580;
+}
+.pp-result b {
+  font-size: clamp(44px, 4vw, 60px);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.pp-result a {
+  text-decoration: underline;
+  text-decoration-color: rgb(127 58 161 / 0.6);
+  text-underline-offset: 4px;
+}
+.pp-services + .pp-result {
+  margin-top: clamp(22px, 2.4vw, 34px);
+}
+
+.pp-pic {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(260px, 28vw, 420px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #160a2c;
+  color: #fff;
+}
+.pp-pic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.pp-pic > img.pp-whole {
+  object-position: 50% 50%;
+}
+.pp-pic figcaption {
+  position: relative;
+  margin-top: auto;
+  padding: 110px 24px 22px;
+  background: linear-gradient(rgb(12 5 22 / 0), #0c0516 66%);
+  font-size: 17px;
+  font-weight: 580;
+}
+.pp-pic figcaption a {
+  text-decoration-color: rgb(255 255 255 / 0.5);
+}
+.pp-chat,
+.pp-apps {
+  gap: 12px;
+  padding: 24px;
+  background: radial-gradient(90% 80% at 90% 0%, #7f3aa1, transparent), radial-gradient(90% 90% at 0% 100%, #5416b5, transparent), #0f083b;
+}
+.pp-chat figcaption,
+.pp-apps figcaption {
+  padding: 14px 0 0;
+  background: none;
+}
+.pp-chat > p {
+  max-width: 82%;
+  padding: 11px 16px;
+  border-radius: 18px;
+  font-size: 17px;
+  font-weight: 560;
+  line-height: 1.35;
+}
+.pp-chat > p:nth-child(odd) {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background: #fff;
+  color: #170a2e;
+}
+.pp-chat > p:nth-child(even) {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  background: rgb(255 255 255 / 0.16);
+}
+.pp-apps ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  margin: auto 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+.pp-apps img {
+  width: clamp(68px, 7vw, 96px);
+  height: auto;
+  margin: 0 auto 10px;
+  border-radius: 24%;
+}
+
+@media (max-width: 899px) {
+  .pp-top,
+  .pp-fix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pp-fix {
+    padding-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-name,
+  .pp-fold,
+  .pp-sign::after,
+  .pp-sign::before {
+    transition: none;
+  }
+}
