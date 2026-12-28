@@ -159,3 +159,26 @@ test("Google reviews show the rating, real reviews and review links", async ({ p
   await page.goto("/");
   await expect(page.locator("#google-reviews li")).toHaveCount(6);
 });
+
+test("the pawn section names nine services and lets keyboard users reach them", async ({ page }) => {
+  await page.goto("/");
+  const roof = page.locator("#services");
+  await expect(roof.locator(".or-label")).toHaveCount(9);
+  await roof.scrollIntoViewIfNeeded();
+  await expect(roof).toHaveClass(/is-live|is-still/, { timeout: 20_000 });
+  const seo = roof.getByRole("link", { name: "SEO" });
+  await seo.focus();
+  await expect(seo).toBeInViewport();
+  await expect(seo).toHaveCSS("opacity", "1", { timeout: 10_000 });
+  await expect(roof.locator(".or-note")).not.toContainText("Pick one");
+});
+
+test("reduced motion shows the pawn section as a still picture with all nine links", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const roof = page.locator("#services");
+  await expect(roof.locator(".or-poster")).toBeVisible();
+  await expect(roof.getByRole("link", { name: "AI & automation" })).toBeVisible();
+  const screens = await roof.evaluate((el) => (el as HTMLElement).offsetHeight / window.innerHeight);
+  expect(screens).toBeLessThan(2.5);
+});

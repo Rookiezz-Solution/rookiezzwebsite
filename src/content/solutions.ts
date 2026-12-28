@@ -108,10 +108,27 @@ export const appIcons = [
 ];
 
 /** What separate vendors cost you, versus one team. */
-export const roofCompare = {
-  apart: ["A web agency", "A freelance designer", "An app developer", "A marketing agency", "A video crew"],
-  apartNote: "Five vendors, five invoices, five people to chase, and nobody owns the result.",
-  together: "One team, one contract, one number to call. Your website, software, apps and marketing are planned together and talk to each other.",
+export const roof = {
+  label: "All under one roof",
+  title: "Every service your business needs.",
+  apartTitle: "Nine services, built to fit together.",
+  apartNote: "Open it up and every part has a job. Pick one to see what it covers.",
+  /** One service per piece of the pawn, from its base to its head. */
+  pieces: [
+    { slug: "custom-software", name: "ERP & CRM" },
+    { slug: "website-development", name: "Websites" },
+    { slug: "web-app-development", name: "Web apps" },
+    { slug: "mobile-app-development", name: "Mobile apps" },
+    { slug: "branding", name: "Branding" },
+    { slug: "seo", name: "SEO" },
+    { slug: "google-meta-ads", name: "Google & Meta ads" },
+    { slug: "video-production", name: "Video" },
+    { slug: "ai-solutions", name: "AI & automation" },
+  ],
+  facts: [
+    { label: "One person to call", body: "One project manager who knows your whole business." },
+    { label: "One contract", body: "One contract, one invoice, one support number." },
+  ],
 };
 
 /** Which real client sites to show on each service page. */
