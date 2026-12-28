@@ -92,25 +92,6 @@ body {
   border-radius: 6px;
 }
 
-/* Problem solver: the answer panel fades up when you pick a new problem. */
-.pane-in {
-  animation: pane-in 0.45s var(--ease-out-soft) both;
-}
-.pane-in li {
-  animation: pane-in 0.45s var(--ease-out-soft) both;
-}
-@keyframes pane-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pane-in,
-  .pane-in li {
-    animation-name: fade-in;
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -433,12 +414,6 @@ a:focus-visible > .roll > span + span {
   transform: translateY(-100%);
 }
 
-/* Instrument-style statement: words light up one by one as the paragraph scrolls through (--p from JS). */
-.lit .lw {
-  opacity: clamp(0.16, calc(var(--p, 1) * var(--n) - var(--i) + 1), 1);
-  transition: opacity 0.15s linear;
-}
-
 /* Big letters drop in one at a time (data-letters). */
 .reveal-armed [data-letters] .l {
   display: inline-block;
@@ -493,9 +468,6 @@ a:focus-visible > .roll > span + span {
   a:hover > .roll > span:first-child,
   button:hover > .roll > span:first-child {
     transform: none;
-  }
-  .lit .lw {
-    opacity: 1;
   }
   .site-header[data-hidden="true"] {
     transform: none;

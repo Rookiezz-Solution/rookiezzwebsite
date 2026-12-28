@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { whatsappLink } from "@/content/chatbot";
 import { hero, tagline } from "@/content/site";
-import { ramp, show, startStory } from "./scroll-story";
+import { HeroLens } from "./hero-lens";
+import { heroGate, ramp, show, startStory } from "./scroll-story";
 import "./story.css";
 import "./hero.css";
 
@@ -12,7 +13,8 @@ const isLight = () => document.documentElement.dataset.theme === "light";
 
 /**
  * Home hero: the headline over a sculpted head, with the services circling it on curved cards.
- * Scrolling turns the cards and moves in, then the next section grows out of a small card (see one-roof.tsx).
+ * The head turns to look at the cursor (on touch screens it looks around by itself) and the cards drift round it.
+ * Scrolling brings the "All under one roof" card to the front, and the next section grows out of it (see one-roof.tsx).
  * A still picture of the same scene shows until the 3D is ready, and stays for reduced motion or no WebGL.
  */
 export function Hero() {
@@ -23,8 +25,8 @@ export function Hero() {
     const el = root.current, cv = canvas.current;
     if (!el || !cv) return;
     const [words, cue, badge, ring] = [".hx-words", ".hx-cue", ".hx-badge", ".hx-badge g"].map((s) => el.querySelector<HTMLElement>(s)!);
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let born = 0;
+    const pointer = { x: 0, y: 0.3, tx: 0, ty: 0, seen: false };
+    let drift = 0, last = 0;
 
     const story = startStory({
       root: el,
@@ -42,28 +44,34 @@ export function Hero() {
         show(badge, a);
         ring.style.transform = `rotate(${(t * 260).toFixed(1)}deg)`;
         if (!scene) return;
-        // When the 3D arrives every card moves on one place, then they rest until the visitor scrolls.
-        born ||= performance.now();
-        const age = Math.min(1, (performance.now() - born) / 3200);
-        pointer.x += (pointer.tx - pointer.x) * 0.08;
-        pointer.y += (pointer.ty - pointer.y) * 0.08;
-        const eased = age * age * (3 - 2 * age);
-        scene.render(t, eased, pointer.x, pointer.y);
-        return age < 1;
+        const now = performance.now(), step = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (t < 0.01) drift += step * 0.22; // a card every four and a half seconds, until the scroll takes over
+        if (!pointer.seen) {
+          pointer.tx = Math.sin(drift * 2.9) * 0.7;
+          pointer.ty = 0.3 + Math.sin(drift * 1.9) * 0.25;
+        }
+        const ease = 1 - Math.exp(-step * 5);
+        pointer.x += (pointer.tx - pointer.x) * ease;
+        pointer.y += (pointer.ty - pointer.y) * ease;
+        heroGate.now = scene.render(t, drift, pointer.x, pointer.y);
+        return t < 1 && el.getBoundingClientRect().bottom > 0; // keeps moving while it is on screen
       },
     });
 
     const fine = window.matchMedia("(pointer: fine)").matches;
-    const lean = (e: PointerEvent) => {
+    const look = (e: PointerEvent) => {
+      pointer.seen = true;
       pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
       story.kick();
     };
-    if (fine) el.addEventListener("pointermove", lean, { passive: true });
+    if (fine) window.addEventListener("pointermove", look, { passive: true });
     const theme = new MutationObserver(() => story.scene()?.setTheme(isLight(), story.kick));
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
-      el.removeEventListener("pointermove", lean);
+      window.removeEventListener("pointermove", look);
+      heroGate.now = null;
       theme.disconnect();
       story.stop();
     };
@@ -75,6 +83,7 @@ export function Hero() {
         <div aria-hidden className="hx-poster" />
         <canvas ref={canvas} aria-hidden className="st-canvas" />
         <div aria-hidden className="st-grain" />
+        <HeroLens />
 
         <div className="hx-words">
           <h1 id="hero-title">

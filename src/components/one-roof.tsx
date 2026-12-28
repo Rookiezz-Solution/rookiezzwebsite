@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { serviceList } from "@/content/pages";
 import { roof } from "@/content/solutions";
-import { drift, ramp, show, startStory } from "./scroll-story";
+import { drift, heroGate, ramp, show, startStory } from "./scroll-story";
 import { ArrowButton, Flow } from "./story-parts";
 import "./one-roof.css";
 
 // One service per piece of the pawn, from the base up to the head.
 const services = roof.pieces.map((p) => ({ ...p, intro: serviceList.find((s) => s.slug === p.slug)?.intro.split(". ")[0].replace(/\.$/, "") }));
+const CARD = 1.6; // width to height of the hero's cards
 const APART = 0.7; // the moment in the scroll when all nine pieces are out
 
 /** How far the section reaches up underneath the hero, less one screen: its stage is stuck, but still a card. */
@@ -22,7 +23,7 @@ const leadOf = (el: HTMLElement) => {
 /**
  * "All under one roof": scrolling opens a box, lifts out the Rookiezz pawn, takes it apart into nine
  * pieces (one per service, each a link) and puts it back together as one team.
- * It starts underneath the hero: its stage first shows as a small card there, then grows to fill the screen.
+ * It starts underneath the hero, in the place of the hero's "All under one roof" card, and grows to fill the screen.
  * Without WebGL, or with reduced motion, it is a still picture with the same words and links.
  */
 export function OneRoof() {
@@ -48,26 +49,41 @@ export function OneRoof() {
     const paths = Array.from(lines.querySelectorAll("path")), dots = Array.from(lines.querySelectorAll("circle"));
     const [open, middle, note, team, facts, flow] = [".or-open", ".or-middle", ".or-note", ".or-team", ".or-facts", ".st-flow"].map(one);
 
+    const edge = one(".or-edge");
+
+    // The entrance: sits exactly on the hero's gate card, then grows until it fills the screen.
+    const grow = (w: number, h: number, enter: number) => {
+      const g = heroGate.now ?? { x: w / 2, y: h * 0.8, w: Math.min(w * 0.5, h * 0.4), tilt: -0.05 };
+      const k = ramp(0.06, 0.92, enter), left = 1 - k, tall = g.w / CARD;
+      const small = Math.max(g.w / w, tall / h), scale = small * left + k;
+      // The card is wider or taller than the screen, so its sides are trimmed until it has grown.
+      const x = Math.max(0, (w - g.w / small) / 2) * left, y = Math.max(0, (h - tall / small) / 2) * left;
+      const round = (g.w * 0.081 * left) / scale;
+      stage.style.transform = `translate(${((g.x - w / 2) * left).toFixed(1)}px, ${((g.y - h / 2) * left).toFixed(1)}px) rotate(${(g.tilt * left).toFixed(4)}rad) scale(${scale.toFixed(4)})`;
+      stage.style.clipPath = `inset(${y.toFixed(1)}px ${x.toFixed(1)}px round ${round.toFixed(1)}px)`;
+      stage.style.opacity = ramp(0, 0.1, enter).toFixed(3);
+      stage.style.pointerEvents = "none";
+      edge.style.inset = `${y.toFixed(1)}px ${x.toFixed(1)}px`;
+      edge.style.borderRadius = `${round.toFixed(1)}px`;
+      edge.style.borderWidth = `${((2.5 * (1 - ramp(0.85, 1, k))) / scale).toFixed(2)}px`;
+    };
+
+    // Reading sizes while writing styles makes the browser lay the page out again and again, so they are read once.
+    let halves: number[] = [], measuredFor = 0;
+
     const story = startStory({
       root: el,
       canvas: cv,
       load: async (c, coarse) => (await import("./one-roof-scene")).createRoofScene(c, coarse),
-      waitFor: "scroll", // heavier than the hero, and out of sight until then
+      waitFor: "later", // heavier than the hero, and out of sight at first
       lead: () => leadOf(el),
       paint(t, w, h, scene, enter) {
         const anchors = scene?.render(t, picked.current);
-        // The entrance: a small tilted card low on the hero, growing to the full screen.
-        if (enter < 1) {
-          const seen = ramp(0, 0.24, enter), grow = ramp(0.3, 0.97, enter), small = w / h < 1 ? 0.42 : 0.25;
-          const scale = small * (0.6 + 0.4 * seen) * (1 - grow) + grow;
-          stage.style.transform = `translate(${(w * 0.0125 * (1 - grow)).toFixed(1)}px, ${(h * 0.3 * (1 - grow)).toFixed(1)}px) rotate(${(-1.6 * (1 - grow)).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-          stage.style.borderRadius = `${((24 * (1 - ramp(0.8, 1, grow))) / scale).toFixed(1)}px`;
-          stage.style.boxShadow = `0 0 0 ${(2.5 / scale).toFixed(1)}px rgb(255 255 255 / ${(0.95 * (1 - ramp(0.9, 1, grow))).toFixed(2)})`;
-          stage.style.opacity = seen.toFixed(3);
-          stage.style.pointerEvents = "none";
-        } else if (stage.style.transform || !stage.style.opacity) {
-          for (const p of ["transform", "border-radius", "box-shadow", "pointer-events"]) stage.style.removeProperty(p);
+        if (enter < 1) grow(w, h, enter);
+        else if (stage.style.transform || !stage.style.opacity) {
+          for (const p of ["transform", "clip-path", "pointer-events"]) stage.style.removeProperty(p);
           stage.style.opacity = "1";
+          edge.style.borderWidth = "0";
         }
         const a = 1 - ramp(0.1, 0.2, t), bIn = ramp(0.5, 0.6, t), b = bIn * (1 - ramp(0.78, 0.83, t));
         show(open, a, (a - 1) * 40);
@@ -84,8 +100,12 @@ export function OneRoof() {
         lines.style.opacity = o.toFixed(3);
         labels.forEach((l) => (l.style.opacity = o.toFixed(3)));
         if (o === 0) return;
+        if (measuredFor !== w) {
+          measuredFor = w;
+          halves = labels.map((l) => l.offsetWidth / 2);
+        }
         anchors?.forEach(({ x, y }, i) => {
-          const l = labels[i], odd = i % 2 === 1, half = l.offsetWidth / 2;
+          const l = labels[i], odd = i % 2 === 1, half = halves[i];
           let lx: number, ly: number, x1: number, y1: number;
           if (tall) {
             lx = odd ? w - 12 - half : 12 + half;
@@ -100,8 +120,7 @@ export function OneRoof() {
             y1 = ly + (odd ? -20 : 20);
             y += odd ? 6 : -6;
           }
-          l.style.left = `${lx.toFixed(1)}px`;
-          l.style.top = `${ly.toFixed(1)}px`;
+          l.style.translate = `${lx.toFixed(1)}px ${ly.toFixed(1)}px`;
           paths[i].setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`);
           dots[i].setAttribute("cx", x.toFixed(1));
           dots[i].setAttribute("cy", y.toFixed(1));
@@ -133,6 +152,7 @@ export function OneRoof() {
         <Flow />
         <div aria-hidden className="or-poster" />
         <canvas ref={canvas} aria-hidden className="st-canvas" />
+        <div aria-hidden className="or-edge border-0" />
         <svg ref={svg} aria-hidden className="or-lines">
           {services.map((s) => (
             <g key={s.slug}>
