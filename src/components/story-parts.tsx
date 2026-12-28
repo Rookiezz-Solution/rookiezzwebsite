@@ -5,12 +5,7 @@ import "./story.css";
 export function Flow() {
   return (
     <>
-      <div aria-hidden className="st-flow">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
+      <div aria-hidden className="st-flow" />
       <div aria-hidden className="st-grain" />
     </>
   );

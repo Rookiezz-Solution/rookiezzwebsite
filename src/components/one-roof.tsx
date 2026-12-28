@@ -68,11 +68,14 @@ export function OneRoof() {
       edge.style.borderWidth = `${((2.5 * (1 - ramp(0.85, 1, k))) / scale).toFixed(2)}px`;
     };
 
+    // Reading sizes while writing styles makes the browser lay the page out again and again, so they are read once.
+    let halves: number[] = [], measuredFor = 0;
+
     const story = startStory({
       root: el,
       canvas: cv,
       load: async (c, coarse) => (await import("./one-roof-scene")).createRoofScene(c, coarse),
-      waitFor: "scroll", // heavier than the hero, and out of sight until then
+      waitFor: "later", // heavier than the hero, and out of sight at first
       lead: () => leadOf(el),
       paint(t, w, h, scene, enter) {
         const anchors = scene?.render(t, picked.current);
@@ -97,8 +100,12 @@ export function OneRoof() {
         lines.style.opacity = o.toFixed(3);
         labels.forEach((l) => (l.style.opacity = o.toFixed(3)));
         if (o === 0) return;
+        if (measuredFor !== w) {
+          measuredFor = w;
+          halves = labels.map((l) => l.offsetWidth / 2);
+        }
         anchors?.forEach(({ x, y }, i) => {
-          const l = labels[i], odd = i % 2 === 1, half = l.offsetWidth / 2;
+          const l = labels[i], odd = i % 2 === 1, half = halves[i];
           let lx: number, ly: number, x1: number, y1: number;
           if (tall) {
             lx = odd ? w - 12 - half : 12 + half;
@@ -113,8 +120,7 @@ export function OneRoof() {
             y1 = ly + (odd ? -20 : 20);
             y += odd ? 6 : -6;
           }
-          l.style.left = `${lx.toFixed(1)}px`;
-          l.style.top = `${ly.toFixed(1)}px`;
+          l.style.translate = `${lx.toFixed(1)}px ${ly.toFixed(1)}px`;
           paths[i].setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`);
           dots[i].setAttribute("cx", x.toFixed(1));
           dots[i].setAttribute("cy", y.toFixed(1));
