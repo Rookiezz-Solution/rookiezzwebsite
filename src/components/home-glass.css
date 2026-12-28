@@ -294,30 +294,6 @@ body:has(.home-glass) > header a.bg-brand:hover {
   background: rgb(255 255 255 / 0.18);
 }
 
-/* "One roof": a glass sphere with glass chips around it. */
-.home-glass .rf-core {
-  border-color: var(--hg-edge);
-  background:
-    radial-gradient(60% 34% at 50% 9%, rgb(255 255 255 / 0.3), transparent),
-    radial-gradient(90% 70% at 50% 112%, rgb(127 58 161 / 0.75), transparent 72%),
-    var(--hg-fill);
-  box-shadow:
-    inset 0 2px 1px rgb(255 255 255 / 0.4), inset 0 0 50px rgb(255 255 255 / 0.1),
-    0 40px 100px -30px rgb(84 22 181 / 0.95);
-}
-:root[data-theme="light"] .home-glass .rf-core {
-  background:
-    radial-gradient(60% 34% at 50% 9%, #fff, transparent),
-    radial-gradient(90% 70% at 50% 112%, rgb(127 58 161 / 0.3), transparent 72%),
-    var(--hg-fill);
-}
-.home-glass .rf-chip {
-  border-color: var(--hg-edge);
-  box-shadow:
-    inset 0 1px 0 var(--hg-edge),
-    0 14px 30px -16px rgb(12 5 22 / 0.7);
-}
-
 /* Case studies: picture and words share one pane. */
 .home-glass .work-card {
   padding: 12px 12px 26px;

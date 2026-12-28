@@ -1,202 +1,408 @@
-/* "All under one roof" stage. Global classes with an rf- prefix (CSS Modules break under the Tailwind turbopack rule). */
-
-.rf-stage {
+/* "All under one roof", in the Dexiko-inspired look (2026-12-28). Always dark, in both themes.
+   Plain global classes with an or- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.or {
   position: relative;
-  width: 100%;
-  max-width: 620px;
-  aspect-ratio: 1;
-  margin-inline: auto;
-  container-type: inline-size;
+  height: 520vh;
+  overflow: clip; /* clip, not hidden: hidden would stop the sticky stage from sticking */
+  border-radius: 28px;
+  background: #0c0516;
+  color: #fff;
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
 }
-.rf-stage::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(127 58 161 / 0.32), transparent);
-  opacity: 0;
-  transition: opacity 0.9s var(--ease-out-soft);
-}
-.rf-stage.is-together::before {
-  opacity: 1;
+.or-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
-.rf-lines {
+/* Flowing ribbons of colour */
+.or-flow {
+  position: absolute;
+  inset: -160px;
+  filter: blur(75px);
+  will-change: transform;
+}
+.or-flow i {
+  position: absolute;
+  border-radius: 50%;
+}
+.or-flow i:nth-child(1) {
+  left: 32%;
+  top: -15%;
+  width: 26vw;
+  height: 115vh;
+  rotate: 18deg;
+  background: #7f3aa1;
+  opacity: 0.75;
+}
+.or-flow i:nth-child(2) {
+  left: -6%;
+  top: 42%;
+  width: 43vw;
+  height: 60vh;
+  background: #5416b5;
+  opacity: 0.6;
+}
+.or-flow i:nth-child(3) {
+  left: 62%;
+  top: 36%;
+  width: 53vw;
+  height: 52vh;
+  rotate: -28deg;
+  background: #5416b5;
+  opacity: 0.62;
+}
+.or-flow i:nth-child(4) {
+  left: 47%;
+  top: 8%;
+  width: 5vw;
+  height: 88vh;
+  rotate: 22deg;
+  background: #d9b0ea;
+  opacity: 0.42;
+}
+.or-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.or-canvas,
+.or-lines {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  pointer-events: none;
 }
-.rf-lines line,
-.rf-ring {
-  fill: none;
-  stroke: var(--color-brand-soft);
-  stroke-width: 0.25;
-  vector-effect: non-scaling-stroke;
+.or-lines path {
+  stroke: rgb(255 255 255 / 0.45);
 }
-.rf-ring {
-  stroke-dasharray: 1 2;
-  opacity: 0.35;
-  transition: opacity 0.6s;
+.or-lines circle {
+  fill: #fff;
 }
-.rf-lines line {
-  stroke-dasharray: 40;
-  stroke-dashoffset: 40;
-  opacity: 0.45;
+/* Still picture of the pieces, for visitors without the live 3D. */
+.or-poster {
+  display: none;
+  background: url("/brand/roof-pieces.webp") center / contain no-repeat;
+}
+
+/* Words */
+.or-open {
+  position: absolute;
+  inset: clamp(84px, 11vh, 112px) 24px auto;
+  text-align: center;
+}
+.or-eye {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.or-eye::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c99ae0;
+}
+.or h2,
+.or-head {
+  font-family: inherit;
+  font-weight: 660;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.or h2 {
+  font-size: clamp(42px, 5.3vw, 84px);
+}
+.or-head {
+  position: absolute;
+  left: clamp(20px, 4vw, 58px);
+  top: clamp(40px, 6.4vh, 60px);
+  max-width: 11em;
+  font-size: clamp(36px, 4.4vw, 68px);
+}
+.or-note {
+  position: absolute;
+  right: clamp(20px, 4vw, 58px);
+  top: clamp(48px, 7.6vh, 70px);
+  width: min(380px, 30vw);
+  font-size: 19px;
+  font-weight: 520;
+  line-height: 1.42;
+}
+.or-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 10px 16px;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 99px;
+  background: rgb(21 10 46 / 0.86);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   transition:
-    stroke-dashoffset 0.9s var(--ease-out-soft),
-    opacity 0.3s;
+    background 0.2s,
+    color 0.2s;
 }
-.is-together .rf-lines line {
-  stroke-dashoffset: 0;
+.or-label:hover,
+.or-label:focus-visible {
+  background: #fff;
+  color: #0c0516;
 }
-.is-together .rf-lines line.on {
-  opacity: 1;
-  stroke-width: 0.5;
+.or.is-live .or-stage:not(.is-apart) .or-label {
+  pointer-events: none;
 }
-.is-apart .rf-ring,
-.is-apart .rf-lines line {
+.or-team {
+  position: absolute;
+  inset: 27vh 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 37vh; /* the pawn stands in this gap, and is sized by the screen's height */
+  font-size: min(13.6vw, 25vh);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.068em;
+}
+.or-team span:first-child {
+  text-align: right;
+}
+.or-facts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.or-fact {
+  position: absolute;
+  top: 69vh;
+  width: min(300px, 24vw);
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  font-size: 20px;
+  font-weight: 520;
+  line-height: 1.35;
+}
+.or-fact:nth-child(1) {
+  left: clamp(24px, 10.4vw, 200px);
+}
+.or-fact:nth-child(2) {
+  right: clamp(24px, 10.4vw, 200px);
+}
+.or-fact p:first-child {
+  margin-bottom: 8px;
+  color: #d9b6ea;
+  font-size: 15px;
+  font-weight: 650;
+}
+.or-btn {
+  position: absolute;
+  right: clamp(20px, 4vw, 58px);
+  top: clamp(40px, 6vh, 56px);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 99px;
+  background: #fff;
+  color: #0c0516;
+  font-size: 18px;
+  font-weight: 680;
+  pointer-events: auto;
+  transition: scale 0.2s var(--ease-out-soft);
+}
+.or-btn:active {
+  scale: 0.97;
+}
+.or-btn span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #7f3aa1;
+  color: #fff;
+}
+.or-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: translate 0.25s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .or-btn:hover svg {
+    translate: 2px -2px;
+  }
+}
+
+/* Before the 3D is ready, only the opening line shows. */
+.or:not(.is-live):not(.is-still) :is(.or-middle, .or-note, .or-label, .or-team, .or-facts) {
   opacity: 0;
 }
 
-.rf-core {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  place-content: center;
-  gap: 6px;
-  width: 50%;
-  aspect-ratio: 1;
-  padding: 0 7%;
-  translate: -50% -50%;
-  border-radius: 50%;
-  text-align: center;
-  border: 1px solid rgb(201 154 224 / 0.3);
-  background:
-    radial-gradient(90% 70% at 50% 110%, rgb(127 58 161 / 0.5), transparent 70%),
-    linear-gradient(180deg, var(--glass-hi), var(--glass-lo)),
-    var(--color-card);
-  box-shadow:
-    inset 0 1px 0 var(--color-tint-strong),
-    0 30px 90px -30px rgb(127 58 161 / 0.7);
-  transition:
-    scale 0.9s var(--ease-out-soft),
-    border-color 0.6s,
-    box-shadow 0.6s;
-}
-.is-apart .rf-core {
-  scale: 0.82;
-  border-style: dashed;
-  border-color: var(--color-hair-strong);
-  box-shadow: none;
-}
-.rf-core-kicker {
-  font-size: 12px;
-  color: var(--color-brand-soft);
-}
-.rf-core-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(16px, 4.4cqw, 24px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-}
-.rf-core-body {
-  font-size: clamp(11.5px, 2.5cqw, 14px);
-  line-height: 1.45;
-  color: var(--color-muted);
-}
-
-.rf-nodes {
-  position: absolute;
-  inset: 0;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.rf-node {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) translate(calc(var(--tx) * 1cqw), calc(var(--ty) * 1cqw));
-  transition: transform 0.95s var(--ease-out-soft);
-  transition-delay: calc(var(--i) * 35ms);
-}
-.is-apart .rf-node {
-  transform: translate(-50%, -50%) translate(calc(var(--sx) * 1cqw), calc(var(--sy) * 1cqw)) rotate(var(--sr));
-}
-
-.rf-chip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px 9px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--color-hair-strong);
-  background: var(--color-card);
-  color: var(--color-ink);
-  font-size: 14px;
-  white-space: nowrap;
-  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.45);
-  transition:
-    border-color 0.2s,
-    background 0.2s,
-    color 0.2s,
-    scale 0.2s var(--ease-out-soft);
-}
-.rf-chip svg {
-  width: 26px;
-  height: 26px;
-  padding: 5px;
-  flex: none;
-  border-radius: 50%;
-  color: #fff;
-  background: linear-gradient(145deg, #7f3aa1, #5416b5);
-}
-.rf-chip:hover,
-.rf-chip:focus-visible {
-  border-color: rgb(201 154 224 / 0.7);
-  scale: 1.06;
-}
-.is-apart .rf-chip {
-  border-style: dashed;
-  color: var(--color-muted);
-}
-.is-apart .rf-chip svg {
-  background: var(--color-hair-strong);
-}
-
-/* Phones: stack the icon above a two-line label so nine chips fit around the ring. */
-@container (max-width: 520px) {
-  .rf-chip {
-    flex-direction: column;
-    gap: 4px;
-    width: 19cqw;
-    padding: 6px 4px;
-    border-radius: 16px;
-    font-size: 11px;
-    line-height: 1.15;
+/* Phones and upright tablets: the pawn stays standing, labels sit either side of it. */
+@media (max-aspect-ratio: 1/1) {
+  .or {
+    border-radius: 22px;
+  }
+  .or-flow i:nth-child(1) {
+    width: 60vw;
+  }
+  .or-flow i:nth-child(2),
+  .or-flow i:nth-child(3) {
+    width: 90vw;
+  }
+  .or-flow i:nth-child(4) {
+    width: 14vw;
+  }
+  .or-head {
+    top: 40px;
+  }
+  .or-note {
+    left: clamp(20px, 4vw, 58px);
+    right: 20px;
+    top: calc(40px + 2.06 * clamp(36px, 4.4vw, 68px) + 12px);
+    width: auto;
+    max-width: 480px;
+    font-size: 16px;
+  }
+  .or-label {
+    padding: 12px 11px;
+    font-size: 13px;
+  }
+  .or-team {
+    inset: 76px 0 auto;
+    display: block;
+    font-size: min(19vw, 14vh);
     text-align: center;
-    white-space: normal;
   }
-  .rf-chip svg {
-    width: 24px;
-    height: 24px;
+  .or-fact {
+    top: 76vh;
+    width: calc(50% - 32px);
+    font-size: 15px;
   }
-  .rf-core {
-    width: 54%;
-    padding: 0 6%;
+  .or-fact:nth-child(1) {
+    left: 20px;
+  }
+  .or-fact:nth-child(2) {
+    right: 20px;
+  }
+  .or-btn {
+    top: auto;
+    right: auto;
+    left: 20px;
+    bottom: 20px;
+    font-size: 16px;
+    padding-left: 18px;
+    gap: 10px;
   }
 }
 
+/* The still version: reduced motion, or no WebGL. Everything in normal page flow. */
+.or.is-still {
+  height: auto;
+}
+.or.is-still .or-stage {
+  position: relative;
+  height: auto;
+  padding: clamp(64px, 8vw, 110px) clamp(20px, 4vw, 58px);
+  display: grid;
+  gap: 28px;
+}
+.or.is-still :is(.or-canvas, .or-lines, .or-middle, .or-team) {
+  display: none;
+}
+.or.is-still .or-poster {
+  display: block;
+  order: 2;
+  aspect-ratio: 2 / 1;
+}
+.or.is-still :is(.or-open, .or-note, .or-facts, .or-fact, .or-label, .or-btn) {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: auto;
+  opacity: 1 !important;
+}
+.or.is-still .or-note {
+  order: 3;
+  max-width: 60ch;
+}
+.or.is-still .or-labels {
+  order: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.or.is-still .or-label {
+  display: block;
+}
+.or.is-still .or-facts {
+  order: 5;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+}
+.or.is-still .or-btn {
+  justify-self: start;
+}
 @media (prefers-reduced-motion: reduce) {
-  .rf-node,
-  .rf-core,
-  .rf-lines line {
-    transition-duration: 0.01s;
-    transition-delay: 0s;
+  .or.or {
+    height: auto;
+  }
+  .or.or .or-stage {
+    position: relative;
+    height: auto;
+    padding: clamp(64px, 8vw, 110px) clamp(20px, 4vw, 58px);
+    display: grid;
+    gap: 28px;
+  }
+  .or.or :is(.or-canvas, .or-lines, .or-middle, .or-team) {
+    display: none;
+  }
+  .or.or .or-poster {
+    display: block;
+    order: 2;
+    aspect-ratio: 2 / 1;
+  }
+  .or.or :is(.or-open, .or-note, .or-facts, .or-fact, .or-label, .or-btn) {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: auto;
+    opacity: 1 !important;
+  }
+  .or.or .or-note {
+    order: 3;
+    max-width: 60ch;
+  }
+  .or.or .or-labels {
+    order: 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .or.or .or-label {
+    display: block;
+  }
+  .or.or .or-facts {
+    order: 5;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+  }
+  .or.or .or-btn {
+    justify-self: start;
   }
 }

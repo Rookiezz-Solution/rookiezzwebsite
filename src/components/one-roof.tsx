@@ -3,200 +3,235 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { serviceList } from "@/content/pages";
-import { roofCompare } from "@/content/solutions";
+import { roof } from "@/content/solutions";
+import type { RoofScene } from "./one-roof-scene";
 import "./one-roof.css";
 
-const short: Record<string, string> = {
-  "ai-solutions": "AI & automation",
-  "website-development": "Websites",
-  "web-app-development": "Web apps",
-  "mobile-app-development": "Mobile apps",
-  "custom-software": "ERP & CRM",
-  branding: "Branding",
-  seo: "SEO",
-  "google-meta-ads": "Google & Meta ads",
-  "video-production": "Video",
-};
-
-const icon: Record<string, string> = {
-  "ai-solutions": "M12 3v3M12 18v3M3 12h3M18 12h3M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
-  "website-development": "M3 6h18v12H3zM3 9h18M6 7.5h.01M8 7.5h.01",
-  "web-app-development": "M4 5h7v6H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 13h7v6H4z",
-  "mobile-app-development": "M8 3h8v18H8zM11 18h2",
-  "custom-software": "M4 6h16M4 12h16M4 18h10M17 16l2 2 3-4",
-  branding: "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",
-  seo: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20",
-  "google-meta-ads": "M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6",
-  "video-production": "M3 7h12v10H3zM15 10l6-3v10l-6-3",
-};
-
-// Where each service floats when it's handled by separate vendors (x, y in % of the stage, and a tilt).
-const scattered = [
-  [-30, -36, -8],
-  [32, -38, 6],
-  [38, -8, -5],
-  [36, 38, 9],
-  [4, 44, -4],
-  [-30, 34, 7],
-  [-38, 0, -9],
-  [-4, -45, 4],
-  [20, 22, -6],
-];
+// One service per piece of the pawn, from the base up to the head.
+const services = roof.pieces.map((p) => ({ ...p, intro: serviceList.find((s) => s.slug === p.slug)?.intro.split(". ")[0].replace(/\.$/, "") }));
+const APART = 0.7; // the moment in the scroll when all nine pieces are out
 
 /**
- * "All under one roof": nine services start scattered, like separate vendors, then click into one
- * ring around Rookiezz as the section scrolls into view. The switch lets visitors flip between the two.
- * Hover or focus a service to read what it covers; every service links to its page.
+ * "All under one roof": scrolling opens a box, lifts out the Rookiezz pawn, takes it apart into nine
+ * pieces (one per service, each a link) and puts it back together as one team.
+ * Without WebGL, or with reduced motion, it is a still picture with the same words and links.
  */
 export function OneRoof() {
-  const stage = useRef<HTMLDivElement>(null);
-  const [together, setTogether] = useState(true);
-  const [hover, setHover] = useState<number | null>(null);
-  const touched = useRef(false);
+  const root = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const picked = useRef<number | null>(null);
+  const wake = useRef(() => {});
+  const [active, setActive] = useState<number | null>(null);
+
+  const pick = (i: number | null) => {
+    picked.current = i;
+    setActive(i);
+    wake.current();
+  };
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = stage.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    // Start apart only if the section is still below the fold, then come together on arrival.
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
-    const apart = requestAnimationFrame(() => setTogether(false));
+    const el = root.current, cv = canvas.current, lines = svg.current;
+    if (!el || !cv || !lines) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches) return; // the CSS shows the still version
+
+    const stage = cv.parentElement!;
+    const q = (s: string) => Array.from(el.querySelectorAll<HTMLElement>(s));
+    const labels = q(".or-label"), paths = Array.from(lines.querySelectorAll("path")), dots = Array.from(lines.querySelectorAll("circle"));
+    const [open, middle, note, team, facts] = [".or-open", ".or-middle", ".or-note", ".or-team", ".or-facts"].map((s) => q(s)[0]);
+    const flow = q(".or-flow")[0];
+
+    let scene: RoofScene | null = null, mod: typeof import("./one-roof-scene") | null = null;
+    let raf = 0, near = false, gone = false, loading = false, t = -1, w = 0, h = 0;
+
+    const target = () => {
+      const span = el.offsetHeight - stage.offsetHeight;
+      return Math.min(1, Math.max(0, -el.getBoundingClientRect().top / span));
+    };
+    const show = (n: HTMLElement, o: number, dy = 0) => {
+      n.style.opacity = o.toFixed(3);
+      n.style.translate = `0 ${dy.toFixed(1)}px`;
+      n.style.visibility = o < 0.01 && !n.contains(document.activeElement) ? "hidden" : "visible";
+    };
+
+    const frame = () => {
+      raf = 0;
+      if (!scene || !mod || !near) return;
+      const { ramp } = mod;
+      const goal = target();
+      // Follow the scroll with a little glide, so a mouse wheel's steps don't show.
+      t = t < 0 || Math.abs(goal - t) < 0.0004 ? goal : t + (goal - t) * 0.14;
+      const anchors = scene.render(t, picked.current);
+
+      const a = 1 - ramp(0.1, 0.2, t), b = ramp(0.5, 0.6, t) * (1 - ramp(0.78, 0.83, t));
+      show(open, a, (a - 1) * 40);
+      show(middle, b, (1 - ramp(0.5, 0.6, t)) * 24);
+      show(note, b);
+      const c = ramp(0.86, 0.94, t), d = ramp(0.9, 0.97, t);
+      show(team, c, (1 - c) * 30);
+      show(facts, d, (1 - d) * 20);
+      flow.style.transform = `translate3d(${(Math.sin(t * 5) * 60).toFixed(1)}px, ${(-t * 90).toFixed(1)}px, 0) rotate(${(t * 8).toFixed(2)}deg) scale(1.15)`;
+
+      // Labels: rows above and below the pieces on wide screens, columns either side on phones.
+      const o = ramp(0.58, 0.66, t) * (1 - ramp(0.77, 0.81, t)), tall = w / h < 1;
+      stage.classList.toggle("is-apart", o > 0.5);
+      lines.style.opacity = o.toFixed(3);
+      if (o > 0) {
+        anchors.forEach(({ x, y }, i) => {
+          const l = labels[i], odd = i % 2 === 1, half = l.offsetWidth / 2;
+          let lx: number, ly: number, x1: number, y1: number;
+          if (tall) {
+            lx = odd ? w - 12 - half : 12 + half;
+            ly = y;
+            x1 = odd ? lx - half : lx + half;
+            y1 = ly;
+            if (odd ? x > x1 : x < x1) x = x1;
+          } else {
+            lx = Math.min(w - half - 16, Math.max(half + 16, x));
+            ly = h * (odd ? (i % 4 === 1 ? 0.89 : 0.83) : i % 4 === 0 ? 0.3 : 0.355);
+            x1 = lx;
+            y1 = ly + (odd ? -20 : 20);
+            y += odd ? 6 : -6;
+          }
+          l.style.left = `${lx.toFixed(1)}px`;
+          l.style.top = `${ly.toFixed(1)}px`;
+          paths[i].setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`);
+          dots[i].setAttribute("cx", x.toFixed(1));
+          dots[i].setAttribute("cy", y.toFixed(1));
+        });
+      }
+      labels.forEach((l) => (l.style.opacity = o.toFixed(3)));
+
+      if (t !== goal || settling-- > 0) raf = requestAnimationFrame(frame);
+    };
+    let settling = 0;
+    const kick = () => {
+      settling = 40; // long enough for a highlighted piece to finish glowing
+      if (!raf && near) raf = requestAnimationFrame(frame);
+    };
+    wake.current = kick;
+
+    const size = () => {
+      w = stage.clientWidth;
+      h = stage.clientHeight;
+      scene?.resize(w, h);
+      kick();
+    };
+    const load = async () => {
+      loading = true;
+      try {
+        mod = await import("./one-roof-scene");
+        if (gone) return;
+        scene = mod.createRoofScene(cv, window.matchMedia("(pointer: coarse)").matches);
+        size();
+        el.classList.add("is-live");
+      } catch {
+        el.classList.add("is-still"); // no WebGL: keep the picture, drop the long scroll
+      }
+    };
+
+    // The 3D code loads when the visitor is about a screen and a half away, and rests when the section is off screen.
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !touched.current) {
-          setTimeout(() => !touched.current && setTogether(true), 450);
-          io.disconnect();
-        }
+        near = e.isIntersecting;
+        if (near && !loading) void load();
+        kick();
       },
-      { threshold: 0.55 },
+      { rootMargin: "150% 0px" },
     );
     io.observe(el);
+    const ro = new ResizeObserver(size);
+    ro.observe(stage);
+    window.addEventListener("scroll", kick, { passive: true });
+
     return () => {
-      cancelAnimationFrame(apart);
+      gone = true;
+      cancelAnimationFrame(raf);
       io.disconnect();
+      ro.disconnect();
+      window.removeEventListener("scroll", kick);
+      wake.current = () => {};
+      scene?.dispose();
     };
   }, []);
 
-  const flip = (v: boolean) => {
-    touched.current = true;
-    setTogether(v);
+  // Keyboard users: scroll to the moment the pieces are out, so the focused label is on screen.
+  const focus = (i: number) => {
+    const el = root.current;
+    if (el?.classList.contains("is-live") && !el.querySelector(".is-apart")) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + APART * (el.offsetHeight - window.innerHeight), behavior: "instant" as ScrollBehavior });
+    }
+    pick(i);
   };
-  const n = serviceList.length;
-  const focus = hover !== null ? serviceList[hover] : null;
+  const on = active !== null ? services[active] : null;
 
   return (
-    <section id="services" aria-labelledby="roof-title" className="relative overflow-hidden py-[clamp(56px,6.5vw,96px)]">
-      <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          <p data-reveal className="text-sm font-medium text-brand-soft">
-            All under one roof
-          </p>
-          <h2 id="roof-title" data-reveal className="mt-3 font-display text-[clamp(34px,4.6vw,56px)] font-medium leading-[1.05] tracking-[-0.03em] text-balance">
-            Every service your business needs. One team.
-          </h2>
-          <p data-reveal className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-            {together ? roofCompare.together : roofCompare.apartNote}
-          </p>
+    <section ref={root} id="services" aria-labelledby="roof-title" className="or">
+      <div className="or-stage">
+        <div aria-hidden className="or-flow">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <div aria-hidden className="or-grain" />
+        <div aria-hidden className="or-poster" />
+        <canvas ref={canvas} aria-hidden className="or-canvas" />
+        <svg ref={svg} aria-hidden className="or-lines">
+          {services.map((s) => (
+            <g key={s.slug}>
+              <path />
+              <circle r="3" />
+            </g>
+          ))}
+        </svg>
 
-          <div data-reveal role="radiogroup" aria-label="Compare" className="mt-8 inline-flex rounded-full border border-hair bg-tint p-1 text-sm">
-            {[
-              { v: false, label: "Separate vendors" },
-              { v: true, label: "With Rookiezz" },
-            ].map((o) => (
-              <button
-                key={o.label}
-                type="button"
-                role="radio"
-                aria-checked={together === o.v}
-                onClick={() => flip(o.v)}
-                className={`rounded-full px-4 py-2 transition-[background,color] duration-200 ${
-                  together === o.v ? (o.v ? "bg-brand text-white" : "bg-card text-ink shadow-sm") : "text-muted hover:text-ink"
-                }`}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-
-          <ul className="mt-8 grid gap-2 text-[15px]" aria-label={together ? "What you get with one team" : "Who you'd be managing"}>
-            {(together
-              ? ["One project manager who knows your whole business", "Website, software, apps and ads that share the same data", "One contract, one invoice, one support number"]
-              : roofCompare.apart
-            ).map((t) => (
-              <li key={t} className="pane-in flex items-center gap-3 text-muted">
-                <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${together ? "bg-brand-soft shadow-[0_0_8px_#c99ae0]" : "bg-hair-strong"}`} />
-                {t}
-              </li>
-            ))}
-          </ul>
+        <div className="or-open">
+          <p className="or-eye">{roof.label}</p>
+          <h2 id="roof-title">{roof.title}</h2>
         </div>
 
-        <div ref={stage} className={`rf-stage ${together ? "is-together" : "is-apart"}`}>
-          <svg aria-hidden viewBox="-50 -50 100 100" className="rf-lines">
-            <circle r="39" className="rf-ring" />
-            {serviceList.map((s, i) => {
-              const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-              return <line key={s.slug} x1="0" y1="0" x2={(Math.cos(a) * 39).toFixed(2)} y2={(Math.sin(a) * 39).toFixed(2)} className={hover === i ? "on" : ""} />;
-            })}
-          </svg>
+        <p className="or-middle or-head">{roof.apartTitle}</p>
+        <p className="or-note" aria-live="polite">
+          {on ? `${on.intro}.` : roof.apartNote}
+        </p>
+        <ul className="or-labels">
+          {services.map((s, i) => (
+            <li key={s.slug}>
+              <Link
+                href={`/services/${s.slug}`}
+                className="or-label"
+                onPointerEnter={() => pick(i)}
+                onPointerLeave={() => pick(null)}
+                onFocus={() => focus(i)}
+                onBlur={() => pick(null)}
+              >
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div className="rf-core" aria-live="polite">
-            {focus ? (
-              <>
-                <span className="rf-core-title">{focus.title}</span>
-                <span className="rf-core-body">{focus.intro.split(". ")[0]}.</span>
-              </>
-            ) : together ? (
-              <>
-                <span className="rf-core-kicker">Rookiezz</span>
-                <span className="rf-core-title">9 services, one team</span>
-                <span className="rf-core-body">Pick one to see what it covers.</span>
-              </>
-            ) : (
-              <>
-                <span className="rf-core-kicker">You</span>
-                <span className="rf-core-title">Stuck in the middle</span>
-                <span className="rf-core-body">Chasing five vendors who don&rsquo;t talk to each other.</span>
-              </>
-            )}
-          </div>
-
-          <ul className="rf-nodes">
-            {serviceList.map((s, i) => {
-              const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-              const [sx, sy, sr] = scattered[i % scattered.length];
-              return (
-                <li
-                  key={s.slug}
-                  className="rf-node"
-                  style={
-                    {
-                      "--tx": `${(Math.cos(a) * 39).toFixed(2)}`,
-                      "--ty": `${(Math.sin(a) * 39).toFixed(2)}`,
-                      "--sx": sx,
-                      "--sy": sy,
-                      "--sr": `${sr}deg`,
-                      "--i": i,
-                    } as React.CSSProperties
-                  }
-                >
-                  <Link
-                    href={`/services/${s.slug}`}
-                    onPointerEnter={() => setHover(i)}
-                    onPointerLeave={() => setHover(null)}
-                    onFocus={() => setHover(i)}
-                    onBlur={() => setHover(null)}
-                    className="rf-chip"
-                  >
-                    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={icon[s.slug]} />
-                    </svg>
-                    <span>{short[s.slug] ?? s.title}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        <p className="or-team">
+          <span>One</span> <span>team.</span>
+        </p>
+        <div className="or-facts">
+          {roof.facts.map((f) => (
+            <div key={f.label} className="or-fact">
+              <p>{f.label}</p>
+              <p>{f.body}</p>
+            </div>
+          ))}
+          <Link href="/contact" className="or-btn">
+            Start a project
+            <span aria-hidden>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 16 16 4M6 4h10v10" />
+              </svg>
+            </span>
+          </Link>
         </div>
       </div>
     </section>

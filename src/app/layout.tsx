@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Inter, Inter_Tight, Quicksand } from "next/font/google";
 import { FaqChat } from "@/components/faq-chat";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
@@ -15,6 +15,8 @@ const interTight = Inter_Tight({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
+// Rounded face for the Dexiko-inspired sections. Not preloaded while only the home page's lower half uses it.
+const quicksand = Quicksand({ variable: "--font-round", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   title: {
@@ -48,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${interTight.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${quicksand.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
