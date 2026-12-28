@@ -241,11 +241,11 @@ export const about = {
   leaders: [
     { name: "Ram Kishore", role: "Founder & CEO" },
     { name: "Arthy Prenisha P", role: "Operations Head" },
-    { name: "Aiswarya RK", role: "Developer" },
-    { name: "Ayisha Banu", role: "Developer" },
+    { name: "Aiswarya RK", role: "Development Team" },
+    { name: "Ayisha Banu", role: "Development Team" },
     { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive" },
-    { name: "Praveen Kumar J", role: "Video Editor" },
-    { name: "Shahrukh Khan", role: "Video Editor" },
+    { name: "Praveen Kumar J", role: "Creative Team" },
+    { name: "Shahrukh Khan", role: "Creative Team" },
   ],
 };
 
