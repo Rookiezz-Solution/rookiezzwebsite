@@ -71,6 +71,12 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  /* A slim scroll bar in the page's own colours, not a white strip down the right side. */
+  scrollbar-width: thin;
+  scrollbar-color: #7f3aa1 #150a2e;
+}
+:root[data-theme="light"] {
+  scrollbar-color: #a98fd6 #e9dffa;
 }
 
 body {
@@ -92,25 +98,6 @@ body {
   border-radius: 6px;
 }
 
-/* Problem solver: the answer panel fades up when you pick a new problem. */
-.pane-in {
-  animation: pane-in 0.45s var(--ease-out-soft) both;
-}
-.pane-in li {
-  animation: pane-in 0.45s var(--ease-out-soft) both;
-}
-@keyframes pane-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pane-in,
-  .pane-in li {
-    animation-name: fade-in;
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -307,6 +294,13 @@ body {
   mask: var(--logo) center / contain no-repeat;
 }
 
+/* The client's logo in the top corner of a work card that has no screenshot. */
+.work-logo {
+  flex: none;
+  width: clamp(64px, 5.2vw, 76px);
+  height: clamp(64px, 5.2vw, 76px);
+}
+
 /* ---------- Instrument-style filter pills and work row ---------- */
 .pill-btn {
   min-height: 36px;
@@ -426,12 +420,6 @@ a:focus-visible > .roll > span + span {
   transform: translateY(-100%);
 }
 
-/* Instrument-style statement: words light up one by one as the paragraph scrolls through (--p from JS). */
-.lit .lw {
-  opacity: clamp(0.16, calc(var(--p, 1) * var(--n) - var(--i) + 1), 1);
-  transition: opacity 0.15s linear;
-}
-
 /* Big letters drop in one at a time (data-letters). */
 .reveal-armed [data-letters] .l {
   display: inline-block;
@@ -486,9 +474,6 @@ a:focus-visible > .roll > span + span {
   a:hover > .roll > span:first-child,
   button:hover > .roll > span:first-child {
     transform: none;
-  }
-  .lit .lw {
-    opacity: 1;
   }
   .site-header[data-hidden="true"] {
     transform: none;

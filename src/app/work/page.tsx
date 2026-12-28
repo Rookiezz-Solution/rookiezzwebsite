@@ -26,7 +26,7 @@ export default function WorkPage() {
           { label: "Testimonials", href: "/testimonials" },
         ]}
       />
-      <CaseStudies showLink={false} />
+      <CaseStudies />
 
       <section aria-label="More of our work" className={`${section} pt-0`}>
         <ul className={`${container} grid gap-10 md:grid-cols-3`}>

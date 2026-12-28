@@ -147,10 +147,10 @@ export const clients: { name: string; logo?: string; w?: number }[] = [
   { name: "Uolo", logo: "/clients/logos/uolo.png", w: 46 },
   { name: "HK Foods", logo: "/clients/logos/hk-foods.png", w: 120 },
   { name: "PK Digitals", logo: "/clients/logos/pk-digitals.png", w: 132 },
-  { name: "Indian Navy NWWA" },
-  { name: "K2V" },
-  { name: "Brainways Tech" },
-  { name: "Assault Winery" },
+  { name: "Indian Navy NWWA", logo: "/clients/logos/nwwa.png", w: 76 },
+  { name: "K2V", logo: "/clients/logos/k2v.png", w: 86 },
+  { name: "Brainways Tech", logo: "/clients/logos/brainways-tech.png", w: 106 },
+  { name: "Assault Winery", logo: "/clients/logos/assault-winery.png", w: 74 },
   { name: "Kutty Nadar Jewellery" },
 ];
 
@@ -290,6 +290,8 @@ export const processDetail = [
 export const caseStudies = [
   {
     client: "Municipal Corporation of Ooty",
+    // A plain icon, not their emblem: their site uses the state seal, which businesses may not use.
+    logo: "/clients/logos/city-hall.svg",
     category: "Software",
     type: "Citizen service portal",
     metric: "3x",
@@ -300,6 +302,7 @@ export const caseStudies = [
   },
   {
     client: "NWWA",
+    logo: "/clients/logos/nwwa.png",
     category: "Software",
     type: "Workflow automation",
     metric: "80%",
@@ -347,23 +350,52 @@ export const caseStudies = [
   },
 ];
 
-/** Instrument-style statement on the home page; words light up as it scrolls. */
-export const statement =
-  "We’re a Chennai team of designers and engineers. We plan, build and grow websites, apps and software for 50+ businesses, so they can ignite the growth they’ve been waiting for.";
+/**
+ * Home page "Latest work" row. `client` matches caseStudies above, which holds the type and the result.
+ * The two pictures in covers/ are free stock photos (Pexels 16442049 and 5966154).
+ * REVIEW: swap them for real project pictures when the owner sends them.
+ */
+export const latestWork: {
+  title: string;
+  link: { label: string; href: string };
+  /** The closing line; the odd parts are in the accent colour. */
+  note: string[];
+  items: { client: string; name?: string; img?: string; focus?: string }[];
+} = {
+  title: "Latest work",
+  link: { label: "All case studies", href: "/work" },
+  note: ["Real results, from ", "city halls", " to ", "jewellery stores."],
+  items: [
+    { client: "Raji Fancy", img: "/work/raji-fancy.webp" },
+    { client: "Municipal Corporation of Ooty", name: "Ooty Municipality", img: "/work/covers/ooty-hills.webp" },
+    { client: "HK Foods", img: "/work/hk-foods.webp" },
+    { client: "NWWA" },
+    { client: "Yathills", img: "/work/yathills.webp", focus: "60% 100%" },
+    { client: "Healthy Grow", img: "/work/covers/healthy-grow.webp" },
+  ],
+};
+
+/** Home page: who we are, above the numbers and client logos. */
+export const team = {
+  label: "About Rookiezz",
+  title: ["One Chennai team.", "From idea to growth."],
+  body: "We’re designers and engineers who plan, build and grow websites, apps and software. You talk to the people who do the work.",
+  link: { label: "Meet the team", href: "/about" },
+};
 
 /**
- * Pictures for the drifting photo strip (home and About). For now these are client websites we built.
+ * Pictures for the drifting photo strip (About page). For now these are client websites we built.
  * REVIEW: swap in real team and office photos when the owner sends them (public/team/*.webp).
  */
 export const stripPhotos = [
-  { src: "/work/raji-fancy.webp", alt: "Raji Fancy jewellery store website" },
-  { src: "/work/hk-foods.webp", alt: "Hema's Kitchen Foods online store" },
-  { src: "/work/yathills.webp", alt: "Yathills real estate website" },
-  { src: "/work/gravity-fitness-uae.webp", alt: "Gravity Fitness UAE website" },
-  { src: "/work/magizhan-auto-tech.webp", alt: "Magizhan Auto Tech website" },
-  { src: "/work/stain-dairy-touch.webp", alt: "Stain Dairy Touch website" },
-  { src: "/work/dr-karthika-ent-clinic.webp", alt: "Dr Karthika ENT Clinic website" },
-  { src: "/work/greysquare-international.webp", alt: "Greysquare International website" },
+  { src: "/work/raji-fancy.webp", name: "Raji Fancy", alt: "Raji Fancy jewellery store website" },
+  { src: "/work/hk-foods.webp", name: "HK Foods", alt: "Hema's Kitchen Foods online store" },
+  { src: "/work/yathills.webp", name: "Yathills", alt: "Yathills real estate website" },
+  { src: "/work/gravity-fitness-uae.webp", name: "Gravity Fitness UAE", alt: "Gravity Fitness UAE website" },
+  { src: "/work/magizhan-auto-tech.webp", name: "Magizhan Auto Tech", alt: "Magizhan Auto Tech website" },
+  { src: "/work/stain-dairy-touch.webp", name: "Stain Dairy Touch", alt: "Stain Dairy Touch website" },
+  { src: "/work/dr-karthika-ent-clinic.webp", name: "Dr Karthika ENT Clinic", alt: "Dr Karthika ENT Clinic website" },
+  { src: "/work/greysquare-international.webp", name: "Greysquare International", alt: "Greysquare International website" },
 ];
 
 export const websites = [

@@ -2,7 +2,7 @@ import { caseStudyDetails } from "@/content/pages";
 import { WorkGrid, type WorkItem } from "@/components/work-grid";
 import { caseStudies, faq, stats, whyUs } from "@/content/site";
 import { caseStudyImage } from "@/content/solutions";
-import { Eyebrow, SectionHeading, SplitWords, TextLink } from "./ui";
+import { Eyebrow, SectionHeading, SplitWords } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export const container = "mx-auto max-w-[1280px] px-6";
@@ -139,24 +139,15 @@ const workItems: WorkItem[] = caseStudies.map((c, i) => {
   return { ...c, slug, img: caseStudyImage[slug], tint: workTints[i % workTints.length] };
 });
 
-export function CaseStudies({ limit, showLink = true }: { limit?: number; showLink?: boolean }) {
+export function CaseStudies() {
   return (
-    <section id="case-studies" aria-labelledby="cases-title" className={`${section} ${showLink ? "" : "pt-0"}`}>
+    <section id="case-studies" aria-labelledby="cases-title" className={`${section} pt-0`}>
       <div className={container}>
-        {showLink ? (
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
-            <SectionHeading id="cases-title" label="Case studies" title="Real results, from city halls to jewellery stores." />
-            <div data-reveal className="pb-2">
-              <TextLink href="/work">Explore all work</TextLink>
-            </div>
-          </div>
-        ) : (
-          <h2 id="cases-title" className="sr-only">
-            Case studies
-          </h2>
-        )}
+        <h2 id="cases-title" className="sr-only">
+          Case studies
+        </h2>
         <div data-reveal>
-          <WorkGrid items={workItems} limit={limit} cols={limit ? 4 : 3} />
+          <WorkGrid items={workItems} cols={3} />
         </div>
       </div>
     </section>

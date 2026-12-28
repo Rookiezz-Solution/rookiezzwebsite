@@ -1,40 +1,24 @@
-import { CaseStudies, Faq, Stats, WhyUs, container, section } from "@/components/blocks";
+import { Faq, WhyUs } from "@/components/blocks";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
+import { LatestWork } from "@/components/latest-work";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
-import { LitStatement, PhotoStrip } from "@/components/motion-blocks";
-import { stripPhotos, statement } from "@/content/site";
+import { ProductStage } from "@/components/product-stage";
+import { TeamNumbers } from "@/components/team-numbers";
 import "@/components/home-glass.css";
-import { ClientStrip, ContactCta, FeatureBand, Process, Testimonials } from "@/components/sections";
+import { ContactCta, Process, Testimonials } from "@/components/sections";
 
 export default function Home() {
   return (
     <div className="home-glass">
       <Hero />
       <OneRoof />
-      <Stats />
-      <ClientStrip />
-      <section aria-label="About Rookiezz" className={`${section} pt-0`}>
-        <div className={container}>
-          <LitStatement
-            text={statement}
-            className="max-w-[24ch] font-display text-[clamp(32px,4.6vw,64px)] font-medium leading-[1.08] tracking-[-0.03em] sm:max-w-[30ch]"
-          />
-        </div>
-        <div className="mt-[clamp(48px,6vw,96px)]">
-          <PhotoStrip photos={stripPhotos} />
-        </div>
-      </section>
+      <TeamNumbers />
       <ProblemSolver />
-      <CaseStudies limit={4} />
-      <FeatureBand
-        label="Our own products"
-        title="Clinic and retail software, ready to run this week."
-        body="Alongside client work, we build, run and support our own products. See them working, then start."
-        link={{ label: "Explore products", href: "/products" }}
-      />
+      <LatestWork />
+      <ProductStage />
       <CardTunnel />
       <WhyUs />
       <Process />

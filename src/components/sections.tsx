@@ -1,84 +1,10 @@
 import { serviceList } from "@/content/pages";
-import { clients, contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
-import { Arrow, Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
+import { contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
+import { Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const container = "mx-auto max-w-[1280px] px-6";
 const section = "py-[clamp(56px,6.5vw,96px)]";
-
-export function ClientStrip() {
-  return (
-    <section aria-labelledby="clients-strip-title" className={section}>
-      <div className={container}>
-        <p id="clients-strip-title" data-reveal className="text-[15px] text-muted">
-          Trusted by teams at
-        </p>
-        <ul className="mt-8 grid grid-cols-2 border-l border-t border-hair sm:grid-cols-4">
-          {clients.map((c, i) => (
-            <li
-              key={c.name}
-              data-reveal
-              style={d(40 * i)}
-              className="client-cell grid min-h-28 place-items-center border-b border-r border-hair px-4 text-center font-display text-[clamp(16px,1.6vw,20px)] font-semibold tracking-[-0.01em] text-muted transition-colors duration-200 hover:text-ink sm:min-h-36"
-            >
-              {c.logo ? (
-                <span
-                  role="img"
-                  aria-label={c.name}
-                  className="client-logo"
-                  style={{ "--logo": `url(${c.logo})`, width: `clamp(${Math.round((c.w ?? 100) * 0.75)}px, ${((c.w ?? 100) / 12).toFixed(1)}vw, ${c.w ?? 100}px)` } as React.CSSProperties}
-                />
-              ) : (
-                c.name
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/** A full-width dark band that points to one thing, Clay-style: small label, big headline, one text link. */
-export function FeatureBand({
-  label,
-  title,
-  body,
-  link,
-}: {
-  label: string;
-  title: string;
-  body?: string;
-  link: { label: string; href: string };
-}) {
-  return (
-    <section aria-label={label} className={`${section} pt-0`}>
-      <div className={container}>
-        <a
-          href={link.href}
-          data-reveal
-          className="feature-band group relative flex min-h-[clamp(360px,36vw,500px)] flex-col justify-between overflow-hidden rounded-3xl bg-[#0f083b] p-[clamp(28px,5vw,72px)] text-[#f3f1f8]"
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -bottom-1/3 -right-[10%] h-[120%] w-[60%] bg-[radial-gradient(closest-side,rgb(127_58_161/0.55),transparent)] transition-transform duration-[1.2s] ease-out-soft group-hover:scale-110 motion-reduce:transition-none"
-          />
-          <div className="relative">
-            <p className="text-[15px] text-[#b8aec9]">{label}</p>
-            <h2 className="mt-4 max-w-3xl font-display text-[clamp(36px,5.4vw,76px)] font-medium leading-[1.02] tracking-[-0.04em] text-balance">
-              {title}
-            </h2>
-            {body && <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#b8aec9]">{body}</p>}
-          </div>
-          <span className="ulink relative mt-12 self-start !text-[#f3f1f8] text-lg">
-            <span>{link.label}</span>
-            <Arrow />
-          </span>
-        </a>
-      </div>
-    </section>
-  );
-}
 
 export function Services() {
   const [featured, ...rest] = services;

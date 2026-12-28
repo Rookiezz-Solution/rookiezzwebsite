@@ -45,6 +45,30 @@ test("homepage has its main sections and no Odoo", async ({ page }) => {
   await expect(page.locator("body")).not.toContainText("Odoo");
 });
 
+test("the problem picker opens one problem at a time and keeps it on screen", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.locator(".pp");
+  const first = picker.getByRole("button", { name: "Customers can't find us online" });
+  const last = picker.getByRole("button", { name: "Customers want an app" });
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(picker.getByRole("link", { name: "SEO" })).toHaveCount(1);
+  await last.click();
+  await expect(last).toHaveAttribute("aria-expanded", "true");
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await expect(picker.getByRole("link", { name: "Mobile apps" })).toHaveAttribute("href", "/services/mobile-app-development/");
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the team section shows the numbers and each client once to screen readers", async ({ page }) => {
+  await page.goto("/");
+  const team = page.locator(".tn");
+  await expect(team.locator("dd")).toHaveText(["1L+", "150+", "10+", "2+"]);
+  await expect(team.getByRole("img", { name: "Raji Fancy", exact: true })).toHaveCount(1);
+  await expect(team.getByRole("link", { name: "Meet the team" })).toHaveAttribute("href", "/about/");
+});
+
 test("reduced motion keeps hero cards still while scrolling", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -182,9 +206,37 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
   await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(255, 255, 255)");
   await hero.getByRole("link", { name: "See our work" }).click({ trial: true });
-  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2.25, behavior: "instant" as ScrollBehavior }));
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.9, behavior: "instant" as ScrollBehavior }));
   await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "1");
   await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
+});
+
+test("the latest work row moves sideways and reaches every case study", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const row = page.locator(".cs-row");
+  const last = row.getByRole("link", { name: /Healthy Grow/ });
+  await expect(row.getByRole("link")).toHaveCount(6);
+  await expect(last).toHaveAttribute("href", /\/work\/healthy-grow/);
+  await page.locator("#case-studies").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  await expect(row.getByRole("link").first()).toBeInViewport({ ratio: 0.5 });
+  await expect(last).not.toBeInViewport();
+  if (isMobile) await row.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+  else await page.locator("#case-studies").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
+  await expect(page.locator(".cs-note")).toBeInViewport({ ratio: 0.9 });
+  await expect(page.locator(".cs-bar i")).toHaveCSS("transform", /matrix\((1|0\.99\d*), 0, 0, 1, 0, 0\)/);
+});
+
+test("the products section turns from the clinic system to the retail one", async ({ page }) => {
+  await page.goto("/");
+  const stage = page.locator(".ps");
+  await stage.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveAttribute("href", /\/products\/clinic-management/);
+  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toHaveCount(0);
+  const retail = stage.getByRole("button", { name: "Retail ERP" });
+  await retail.click();
+  await expect(retail).toHaveAttribute("aria-pressed", "true");
+  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toBeVisible();
+  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveCount(0);
 });
 
 test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
