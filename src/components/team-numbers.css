@@ -61,18 +61,20 @@
   text-wrap: pretty;
 }
 
+/* Each number is as wide as its words, so the row runs from edge to edge with nothing left over on the right. */
 .tn-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
   gap: 28px;
   margin-top: clamp(48px, 6vw, 88px);
+  padding-top: clamp(20px, 2.2vw, 32px);
+  border-top: 1px solid var(--tn-line);
 }
 .tn-stats > div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
-  padding-top: 20px;
-  border-top: 1px solid var(--tn-line);
 }
 .tn-stats dd {
   font-size: clamp(56px, 7.8vw, 124px);
@@ -141,6 +143,7 @@
   .tn-stats {
     grid-template-columns: 1fr 1fr;
     gap: 32px 20px;
+    justify-content: stretch;
   }
 }
 /* A still row: swipe or scroll it sideways instead. */
