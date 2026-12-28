@@ -292,6 +292,31 @@ test("reduced motion shows the hero as one still screen above the next section",
   expect(roof!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height - 1);
 });
 
+test("how we work moves through its four steps, and the step buttons go to each", async ({ page }) => {
+  await page.goto("/");
+  const steps = page.locator(".hw");
+  await steps.scrollIntoViewIfNeeded();
+  await expect(steps).toHaveClass(/is-live/, { timeout: 20_000 });
+  const cards = steps.locator("article");
+  for (const [i, name] of [[3, "Publish"], [1, "Prepare"], [0, "Plan"]] as const) {
+    await steps.getByRole("button", { name }).click();
+    await expect(cards.nth(i)).toHaveCSS("opacity", "1");
+    await expect(steps.getByRole("button", { name })).toHaveAttribute("aria-current", "step");
+    await expect(cards.nth((i + 1) % 4)).toHaveCSS("opacity", "0");
+  }
+});
+
+test("reduced motion shows how we work as four cards with pictures", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const cards = page.locator(".hw article");
+  await expect(cards).toHaveCount(4);
+  for (const card of await cards.all()) {
+    await expect(card).toHaveCSS("opacity", "1");
+    await expect(card.locator(".hw-still")).toBeVisible();
+  }
+});
+
 test("reduced motion shows the pawn section as a still picture with all nine links", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

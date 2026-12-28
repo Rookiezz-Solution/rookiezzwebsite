@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { LooseBall } from "./glass-ball";
 import { process, processDetail } from "@/content/site";
 
 /**
- * "How we work": the four stages as cards fanned out in 3D. The active card faces you and glows;
+ * The How we work page: the four stages as cards fanned out in 3D. The active card faces you and glows;
  * its neighbours swing back on either side. Change stage with the arrows, the dots, the keyboard
  * arrows, by swiping, or by clicking a side card.
  */
@@ -17,8 +16,6 @@ export function Process() {
 
   return (
     <section id="process" aria-labelledby="process-title" className="relative overflow-hidden py-[clamp(56px,6.5vw,96px)]">
-      <LooseBall className="process-ball-1" blue />
-      <LooseBall className="process-ball-2" />
       <div className="mx-auto max-w-[1280px] px-6 text-center">
         <p data-reveal className="text-sm font-medium text-brand-soft">
           How we work

@@ -129,16 +129,6 @@ body:has(.home-glass)::before {
   left: 46%;
   width: min(190px, 19svh);
 }
-.home-glass .process-ball-1 {
-  left: calc(50% - 510px);
-  top: 46%;
-  width: 260px;
-}
-.home-glass .process-ball-2 {
-  left: calc(50% + 250px);
-  top: 60%;
-  width: 230px;
-}
 @media (max-width: 899px) {
   .home-glass .gb:not(.is-loose) {
     scale: 0.75;
@@ -146,15 +136,6 @@ body:has(.home-glass)::before {
   /* These would sit under words, or over the next panel. */
   .home-glass .gb:is(.is-wide, .pp-ball, .cs-ball) {
     display: none;
-  }
-  .home-glass .process-ball-1 {
-    left: -50px;
-    width: 160px;
-  }
-  .home-glass .process-ball-2 {
-    left: auto;
-    right: -40px;
-    width: 140px;
   }
 }
 
@@ -173,12 +154,9 @@ body:has(.home-glass) > footer > div:first-child {
   position: relative;
   isolation: isolate;
 }
-.home-glass #process article.glass {
-  position: absolute;
-}
 
 /* The sections let the four-colour blend through instead of painting their own page colour. */
-.home-glass :is(.tn, .pp, .cs-pin, .ps, .tw, .wy, #process) {
+.home-glass :is(.tn, .pp, .cs-pin, .ps, .tw, .wy, .hw) {
   isolation: isolate;
 }
 .home-glass :is(.tn, .pp)::before,
@@ -369,11 +347,6 @@ body:has(.home-glass) .sh-pill ul {
 .home-glass .work-card .work-fill {
   color: #fff !important; /* the tile colours are inline styles */
   background: linear-gradient(150deg, #7f3aa1, #5416b5 55%, #0f083b) !important;
-}
-
-/* These overlap each other in 3D, so they are a denser glass to keep the words readable. */
-.home-glass #process article.glass {
-  background: var(--hg-fill), color-mix(in srgb, var(--hg-solid) 82%, transparent) !important;
 }
 
 /* Accordions: each question is its own strip of glass. */
