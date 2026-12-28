@@ -45,6 +45,14 @@ test("homepage has its main sections and no Odoo", async ({ page }) => {
   await expect(page.locator("body")).not.toContainText("Odoo");
 });
 
+test("the team section shows the numbers and each client once to screen readers", async ({ page }) => {
+  await page.goto("/");
+  const team = page.locator(".tn");
+  await expect(team.locator("dd")).toHaveText(["1L+", "150+", "10+", "2+"]);
+  await expect(team.getByRole("img", { name: "Raji Fancy", exact: true })).toHaveCount(1);
+  await expect(team.getByRole("link", { name: "Meet the team" })).toHaveAttribute("href", "/about/");
+});
+
 test("reduced motion keeps hero cards still while scrolling", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

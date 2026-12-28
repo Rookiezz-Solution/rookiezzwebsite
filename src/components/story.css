@@ -138,6 +138,15 @@
   font-weight: 680;
   transition: scale 0.2s var(--ease-out-soft);
 }
+/* On light pages (the menu, and sections that follow the theme) it is violet instead. */
+:root[data-theme="light"] :is(.site-header, .tn) .st-btn {
+  background: #5416b5;
+  color: #fff;
+}
+:root[data-theme="light"] :is(.site-header, .tn) .st-btn span {
+  background: #fff;
+  color: #5416b5;
+}
 .st-btn:active {
   scale: 0.97;
 }

@@ -433,12 +433,6 @@ a:focus-visible > .roll > span + span {
   transform: translateY(-100%);
 }
 
-/* Instrument-style statement: words light up one by one as the paragraph scrolls through (--p from JS). */
-.lit .lw {
-  opacity: clamp(0.16, calc(var(--p, 1) * var(--n) - var(--i) + 1), 1);
-  transition: opacity 0.15s linear;
-}
-
 /* Big letters drop in one at a time (data-letters). */
 .reveal-armed [data-letters] .l {
   display: inline-block;
@@ -493,9 +487,6 @@ a:focus-visible > .roll > span + span {
   a:hover > .roll > span:first-child,
   button:hover > .roll > span:first-child {
     transform: none;
-  }
-  .lit .lw {
-    opacity: 1;
   }
   .site-header[data-hidden="true"] {
     transform: none;

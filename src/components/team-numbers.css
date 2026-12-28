@@ -1,0 +1,187 @@
+/* Home page: who we are, numbers, client logos and work pictures, in the Dexiko-inspired look.
+   Follows the theme. Plain global classes with a tn- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.tn {
+  --tn-line: rgb(255 255 255 / 0.17);
+  --tn-muted: #cbb9e0;
+  --tn-page: #0c0516;
+  --tn-left: rgb(84 22 181 / 0.6);
+  --tn-right: rgb(127 58 161 / 0.52);
+  --tn-side: clamp(20px, 4vw, 58px);
+  padding: clamp(64px, 7.6vw, 110px) 0 clamp(56px, 6.5vw, 100px);
+  overflow: clip;
+  isolation: isolate;
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .tn {
+  --tn-line: rgb(84 22 181 / 0.18);
+  --tn-muted: #5d4f78;
+  --tn-page: #f6f3fa;
+  --tn-left: rgb(217 185 242 / 0.75);
+  --tn-right: rgb(196 175 247 / 0.8);
+}
+/* Two soft pools of colour on a calm page, melting into the home page's own backdrop at the bottom. */
+.tn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(38% 36% at 14% 24%, var(--tn-left), transparent),
+    radial-gradient(46% 34% at 92% 50%, var(--tn-right), transparent),
+    var(--tn-page);
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+.tn-in {
+  padding-inline: var(--tn-side);
+}
+.tn-top {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 400px);
+  gap: clamp(28px, 5.5vw, 80px);
+  align-items: end;
+}
+.tn h2 {
+  font-family: inherit;
+  font-size: clamp(40px, 6.4vw, 104px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.tn h2 span {
+  display: block;
+  font-weight: 500;
+}
+.tn-top p {
+  margin-bottom: 26px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 540;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.tn-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.tn-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid var(--tn-line);
+}
+.tn-stats dd {
+  font-size: clamp(56px, 7.8vw, 124px);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.tn-stats dt {
+  margin-top: 12px;
+  color: var(--tn-muted);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 560;
+}
+
+.tn-clients {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  height: clamp(92px, 9vw, 128px);
+  margin-top: clamp(48px, 6vw, 84px);
+  padding-left: var(--tn-side);
+  border-block: 1px solid var(--tn-line);
+}
+.tn-clients > p {
+  flex: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+.tn-drift ul {
+  display: flex;
+  width: max-content;
+  animation: strip 50s linear infinite;
+}
+.tn-drift:hover ul {
+  animation-play-state: paused;
+}
+.tn-drift li {
+  flex: none;
+}
+.tn-logos {
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 92%, transparent);
+}
+.tn-logos li {
+  display: grid;
+  place-items: center;
+  margin-right: clamp(40px, 4.6vw, 68px); /* a margin, not a gap, so the loop has no jump */
+  font-size: 21px;
+  font-weight: 660;
+}
+
+.tn-work {
+  margin-top: 22px;
+}
+.tn-work ul {
+  animation-duration: 80s;
+}
+.tn-work li {
+  position: relative;
+  width: clamp(270px, 39vw, 600px);
+  height: clamp(230px, 28vw, 430px);
+  margin-right: clamp(12px, 1.5vw, 22px);
+  overflow: hidden;
+  border-radius: 22px;
+}
+.tn-work li:nth-child(even) {
+  width: clamp(210px, 25vw, 390px);
+}
+.tn-work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.tn-work span {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: rgb(21 10 46 / 0.86);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 620;
+}
+
+@media (max-width: 899px) {
+  .tn-top {
+    grid-template-columns: 1fr;
+  }
+  .tn-top p {
+    max-width: 34em;
+  }
+  .tn-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+}
+/* Still rows: swipe or scroll them sideways instead. */
+@media (prefers-reduced-motion: reduce) {
+  .tn-drift ul {
+    animation: none;
+  }
+  .tn-drift {
+    overflow-x: auto;
+  }
+  .tn-drift li[aria-hidden] {
+    display: none;
+  }
+}

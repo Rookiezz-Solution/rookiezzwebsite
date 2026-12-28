@@ -346,23 +346,27 @@ export const caseStudies = [
   },
 ];
 
-/** Instrument-style statement on the home page; words light up as it scrolls. */
-export const statement =
-  "We’re a Chennai team of designers and engineers. We plan, build and grow websites, apps and software for 50+ businesses, so they can ignite the growth they’ve been waiting for.";
+/** Home page: who we are, above the numbers, client logos and work pictures. */
+export const team = {
+  label: "About Rookiezz",
+  title: ["One Chennai team.", "From idea to growth."],
+  body: "We’re designers and engineers who plan, build and grow websites, apps and software. You talk to the people who do the work.",
+  link: { label: "Meet the team", href: "/about" },
+};
 
 /**
  * Pictures for the drifting photo strip (home and About). For now these are client websites we built.
  * REVIEW: swap in real team and office photos when the owner sends them (public/team/*.webp).
  */
 export const stripPhotos = [
-  { src: "/work/raji-fancy.webp", alt: "Raji Fancy jewellery store website" },
-  { src: "/work/hk-foods.webp", alt: "Hema's Kitchen Foods online store" },
-  { src: "/work/yathills.webp", alt: "Yathills real estate website" },
-  { src: "/work/gravity-fitness-uae.webp", alt: "Gravity Fitness UAE website" },
-  { src: "/work/magizhan-auto-tech.webp", alt: "Magizhan Auto Tech website" },
-  { src: "/work/stain-dairy-touch.webp", alt: "Stain Dairy Touch website" },
-  { src: "/work/dr-karthika-ent-clinic.webp", alt: "Dr Karthika ENT Clinic website" },
-  { src: "/work/greysquare-international.webp", alt: "Greysquare International website" },
+  { src: "/work/raji-fancy.webp", name: "Raji Fancy", alt: "Raji Fancy jewellery store website" },
+  { src: "/work/hk-foods.webp", name: "HK Foods", alt: "Hema's Kitchen Foods online store" },
+  { src: "/work/yathills.webp", name: "Yathills", alt: "Yathills real estate website" },
+  { src: "/work/gravity-fitness-uae.webp", name: "Gravity Fitness UAE", alt: "Gravity Fitness UAE website" },
+  { src: "/work/magizhan-auto-tech.webp", name: "Magizhan Auto Tech", alt: "Magizhan Auto Tech website" },
+  { src: "/work/stain-dairy-touch.webp", name: "Stain Dairy Touch", alt: "Stain Dairy Touch website" },
+  { src: "/work/dr-karthika-ent-clinic.webp", name: "Dr Karthika ENT Clinic", alt: "Dr Karthika ENT Clinic website" },
+  { src: "/work/greysquare-international.webp", name: "Greysquare International", alt: "Greysquare International website" },
 ];
 
 export const websites = [
