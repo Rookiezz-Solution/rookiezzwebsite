@@ -1,0 +1,395 @@
+/* Home page, client feedback: a wall of glass cards in mixed sizes (feedback-wall.tsx).
+   Plain global classes with an fw- prefix (CSS Modules break under the Tailwind turbopack rule).
+   No live blur: the cards tint what is behind them, so scrolling stays smooth. */
+.fw {
+  --fw-side: clamp(20px, 4vw, 58px);
+  --fw-gap: 20px;
+  --fw-rim: rgb(255 255 255 / 0.32);
+  --fw-mark: #d79bf0;
+  --fw-tail: #4a3a80;
+  isolation: isolate;
+  overflow: clip;
+  padding: 104px var(--fw-side) 96px;
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .fw {
+  --fw-rim: #fff;
+  --fw-mark: #6a2bb8;
+  --fw-tail: #f3ecfd;
+}
+.fw-head > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 620;
+}
+.fw-head > p::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a45ad0;
+}
+.fw h2 {
+  margin-top: 14px;
+  font-size: clamp(40px, 5vw, 88px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.fw h2 span {
+  font-weight: 500;
+}
+.fw-orb {
+  position: absolute;
+  top: 30%;
+  left: 23%;
+  z-index: -1;
+  width: min(300px, 60vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hg-ball);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.fw-orb.is-blue {
+  top: 56%;
+  right: -60px;
+  left: auto;
+  background: var(--hg-blue);
+}
+
+/* Cards */
+.fw-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--hg-edge);
+  border-radius: 26px;
+  background: var(--hg-fill), color-mix(in srgb, var(--hg-base) 45%, transparent);
+  box-shadow: var(--hg-shadow);
+}
+.fw blockquote {
+  font-size: clamp(16.5px, 1.15vw, 21px);
+  font-weight: 560;
+  line-height: 1.46;
+}
+.fw-name {
+  margin-top: 16px;
+  font-size: clamp(16.5px, 1.15vw, 21px);
+  font-weight: 680;
+}
+.fw-name small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.86em;
+  font-weight: 560;
+}
+.fw-face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border: 3px solid var(--fw-rim);
+  border-radius: 50%;
+  background: var(--hg-ball);
+  box-shadow: 0 16px 34px -12px rgb(30 5 80 / 0.6);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 660;
+}
+.fw-face img {
+  width: 66%;
+  max-height: 60%;
+  object-fit: contain;
+}
+.fw-face.is-picture img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+.fw-mark {
+  position: absolute;
+  height: 52px;
+  color: var(--fw-mark);
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.fw-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* Face over the right edge */
+.fw-side {
+  margin-right: 22px;
+  padding: 38px 70px 24px 24px;
+}
+.fw-side .fw-face {
+  position: absolute;
+  top: 50%;
+  right: -24px;
+  margin-top: -38px;
+}
+.fw-side .fw-mark {
+  top: -24px;
+  left: 16px;
+}
+/* Face in the lower corner */
+.fw-corner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fw-corner .fw-name {
+  padding-right: 66px;
+}
+.fw-corner .fw-face {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: 60px;
+  height: 60px;
+  font-size: 22px;
+}
+/* Face over the top edge */
+.fw-tall {
+  display: flex;
+  flex-direction: column;
+  margin-top: 46px;
+  padding-top: 62px;
+}
+.fw-tall .fw-face {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  font-size: 34px;
+}
+.fw-tall strong {
+  display: block;
+  margin: 16px 0;
+  font-size: 1.64em;
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.fw-tall .fw-name {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.fw-tall .fw-mark {
+  right: 20px;
+  bottom: -14px;
+}
+/* Speech bubble with the logo under its point */
+.fw-speech {
+  margin-bottom: 106px;
+  padding: 28px 34px;
+  text-align: center;
+}
+.fw-speech blockquote {
+  font-size: clamp(17px, 1.28vw, 24px);
+  line-height: 1.42;
+}
+.fw-speech::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  width: 32px;
+  height: 15px;
+  margin-left: -16px;
+  background: var(--fw-tail);
+  clip-path: polygon(0 0, 100% 0, 54% 92%, 50% 100%, 46% 92%);
+}
+.fw-bubbles {
+  position: absolute;
+  bottom: -106px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transform: translateX(-50%);
+}
+.fw-bubbles i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--hg-ball);
+  opacity: 0.75;
+}
+.fw-bubbles i:last-child {
+  background: var(--hg-blue);
+}
+/* Picture on top; it takes whatever height the column has left */
+.fw-photo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 24px 20px;
+}
+.fw-photo > img {
+  flex: 1 1 200px;
+  align-self: stretch;
+  width: calc(100% + 24px);
+  max-width: none;
+  height: 0;
+  min-height: 170px;
+  margin: 0 -12px 16px;
+  border-radius: 17px;
+  object-fit: cover;
+}
+.is-low .fw-photo > img {
+  object-position: top;
+}
+/* Centred */
+.fw-mid {
+  text-align: center;
+}
+.fw-mid .fw-name {
+  margin-top: 12px;
+}
+.fw-mid.is-topped {
+  padding-top: 52px;
+}
+.fw-mid .fw-face {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  margin-left: -38px;
+}
+/* Two halves */
+.fw-split {
+  display: grid;
+  grid-template-columns: 1fr 41%;
+  padding: 0;
+  overflow: hidden;
+}
+.fw-split > * {
+  padding: 24px 22px;
+  align-content: center;
+}
+.fw-split > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #7f3aa1, #5416b5);
+  color: #fff;
+  text-align: center;
+}
+.fw-split .fw-name {
+  margin-top: 12px;
+}
+.fw-split small {
+  color: #e6d6ff;
+}
+
+/* The wall */
+.fw-wall {
+  display: grid;
+  grid-template-columns: 1.95fr 1fr 1.12fr;
+  gap: var(--fw-gap);
+  margin-top: 44px;
+}
+.fw-left {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: var(--fw-gap);
+  align-content: start;
+}
+.fw-stack,
+.fw-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fw-gap);
+}
+.fw-stack {
+  padding-top: 26px;
+}
+.fw-col.is-low {
+  padding-top: 34px;
+}
+.fw-speech {
+  grid-column: 1 / -1;
+}
+@media (max-width: 1199px) {
+  .fw-wall {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fw-left {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone: one row to swipe, the cards still in mixed sizes */
+@media (max-width: 699px) {
+  .fw {
+    padding: 92px 0 56px;
+  }
+  .fw-head {
+    margin-inline: var(--fw-side);
+  }
+  .fw-head > p {
+    font-size: 15px;
+  }
+  .fw h2 span {
+    display: block;
+  }
+  .fw-wall {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 0;
+    padding: 24px var(--fw-side) 40px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--fw-side);
+    scrollbar-width: none;
+  }
+  .fw-wall::-webkit-scrollbar {
+    display: none;
+  }
+  .fw-left,
+  .fw-stack,
+  .fw-col {
+    display: contents;
+  }
+  .fw-card {
+    flex: none;
+    width: min(304px, 80vw);
+    scroll-snap-align: start;
+  }
+  .fw-tall {
+    order: -1;
+  }
+  .fw-side {
+    margin-right: 16px;
+  }
+  .fw-speech {
+    padding: 26px 24px;
+  }
+  .fw-photo > img {
+    flex: none;
+    height: 200px;
+  }
+  .fw-split {
+    grid-template-columns: 1fr;
+  }
+}

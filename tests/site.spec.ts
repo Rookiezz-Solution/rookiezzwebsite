@@ -317,6 +317,25 @@ test("reduced motion shows how we work as four cards with pictures", async ({ pa
   }
 });
 
+test("client feedback is a wall of nine cards, with stars only on the Google reviews", async ({ page }, info) => {
+  await page.goto("/");
+  const wall = page.locator("#clients .fw-wall");
+  await expect(wall.locator("figure")).toHaveCount(9);
+  await expect(wall.getByRole("img", { name: "5 out of 5 stars" })).toHaveCount(3);
+  await expect(wall.locator('a[href^="https://www.google.com/maps/reviews/"]')).toHaveCount(3);
+  // The section below doesn't repeat them.
+  await expect(page.locator("#google-reviews").getByText("Ham Orge")).toHaveCount(0);
+  const [content, box] = await wall.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+  if (info.project.name === "phone") {
+    expect(content).toBeGreaterThan(box * 3);
+    await wall.evaluate((el) => {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      el.scrollTo({ left: el.scrollWidth, behavior: "instant" });
+    });
+    await expect(wall.getByText("Uolo delivery app")).toBeInViewport();
+  }
+});
+
 test("reduced motion shows the pawn section as a still picture with all nine links", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

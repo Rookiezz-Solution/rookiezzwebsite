@@ -10,7 +10,7 @@ const section = "py-[clamp(56px,6.5vw,96px)]";
 const STAR = "M10 1.6l2.47 5.3 5.8.7-4.28 3.98 1.1 5.74L10 14.5l-5.09 2.82 1.1-5.74L1.73 7.6l5.8-.7z";
 
 /** Five stars, filled to the given rating (4.9 fills the last star 90%). */
-function Stars({ value, size = 16 }: { value: number; size?: number }) {
+export function Stars({ value, size = 16 }: { value: number; size?: number }) {
   return (
     <span role="img" aria-label={`${value} out of 5 stars`} className="inline-flex gap-0.5 text-brand-soft">
       {[0, 1, 2, 3, 4].map((i) => {
@@ -27,7 +27,7 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
 }
 
 /** Google's "G", used only to say where the reviews come from. */
-function GoogleG({ className = "size-5" }: { className?: string }) {
+export function GoogleG({ className = "size-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden>
       <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -71,12 +71,12 @@ function RatingCard() {
 
 /**
  * Real Google reviews. `limit` shows that many (the longer, newer ones first) with long text
- * cut to a few lines; leave it out to show every written review in full.
+ * cut to a few lines; leave it out to show every written review in full. `skip` names reviews shown elsewhere on the page.
  */
-export function GoogleReviews({ limit }: { limit?: number }) {
+export function GoogleReviews({ limit, skip = [] }: { limit?: number; skip?: string[] }) {
   const compact = limit !== undefined;
   const list = compact
-    ? googleReviews.reviews.filter((r) => r.text.length >= 80).slice(0, limit)
+    ? googleReviews.reviews.filter((r) => r.text.length >= 80 && !skip.includes(r.name)).slice(0, limit)
     : googleReviews.reviews;
 
   return (
