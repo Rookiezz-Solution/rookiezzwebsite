@@ -138,8 +138,8 @@ export const testimonials = [
   },
 ];
 
-/** Clients for the "Trusted by" grid. `logo` is a white mask in public/clients/logos (tinted in CSS); no logo shows the name. */
-export const clients: { name: string; logo?: string; w?: number }[] = [
+/** Clients for the "Trusted by" row. `logo` is a white mask in public/clients/logos (tinted in CSS); no logo shows the name. `tall` gives a detailed emblem more height than a word mark. */
+export const clients: { name: string; logo?: string; w?: number; tall?: boolean }[] = [
   { name: "Raji Fancy", logo: "/clients/logos/raji-fancy.png", w: 150 },
   { name: "Victory Logistics", logo: "/clients/logos/victory-logistics.png", w: 64 },
   { name: "Blutyga", logo: "/clients/logos/blutyga.png", w: 124 },
@@ -147,11 +147,22 @@ export const clients: { name: string; logo?: string; w?: number }[] = [
   { name: "Uolo", logo: "/clients/logos/uolo.png", w: 46 },
   { name: "HK Foods", logo: "/clients/logos/hk-foods.png", w: 120 },
   { name: "PK Digitals", logo: "/clients/logos/pk-digitals.png", w: 132 },
-  { name: "Indian Navy NWWA", logo: "/clients/logos/nwwa.png", w: 76 },
-  { name: "K2V", logo: "/clients/logos/k2v.png", w: 86 },
-  { name: "Brainways Tech", logo: "/clients/logos/brainways-tech.png", w: 106 },
-  { name: "Assault Winery", logo: "/clients/logos/assault-winery.png", w: 74 },
+  { name: "Indian Navy NWWA", logo: "/clients/logos/nwwa.png", w: 76, tall: true },
+  { name: "K2V", logo: "/clients/logos/k2v.png", w: 86, tall: true },
+  { name: "Brainways Tech", logo: "/clients/logos/brainways-tech.png", w: 106, tall: true },
+  { name: "Assault Winery", logo: "/clients/logos/assault-winery.png", w: 74, tall: true },
   { name: "Kutty Nadar Jewellery" },
+  { name: "NRL Transit", logo: "/clients/logos/nrl-transit.png", w: 78, tall: true },
+  { name: "Gem Exprezz", logo: "/clients/logos/gem-exprezz.png", w: 205 },
+  { name: "Gravity Fitness UAE", logo: "/clients/logos/gravity-fitness.png", w: 74, tall: true },
+  { name: "Slimora Wellness", logo: "/clients/logos/slimora.png", w: 152, tall: true },
+  { name: "RK Constructions", logo: "/clients/logos/rk-constructions.png", w: 72, tall: true },
+  { name: "Smart Fin Service", logo: "/clients/logos/smart-fin-service.png", w: 220 },
+  { name: "D6 Designs", logo: "/clients/logos/d6-designs.png", w: 56, tall: true },
+  { name: "Greysquare International", logo: "/clients/logos/greysquare.png", w: 160 },
+  { name: "L2S Products", logo: "/clients/logos/l2s-products.png", w: 84, tall: true },
+  { name: "Hopes Acupuncture Centre", logo: "/clients/logos/hopes-acupuncture.png", w: 172 },
+  { name: "Siva Nadi Jothidam", logo: "/clients/logos/siva-nadi-jothidam.png", w: 190 },
 ];
 
 export const legal = [

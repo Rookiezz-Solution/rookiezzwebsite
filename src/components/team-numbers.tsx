@@ -48,7 +48,7 @@ export function TeamNumbers() {
             clients.map((c) => (
               <li key={`${copy}-${c.name}`} aria-hidden={copy || undefined}>
                 {c.logo ? (
-                  <span role="img" aria-label={c.name} className="client-logo" style={{ "--logo": `url(${c.logo})`, width: c.w } as React.CSSProperties} />
+                  <span role="img" aria-label={c.name} className={`client-logo ${c.tall ? "is-tall" : ""}`} style={{ "--logo": `url(${c.logo})`, width: c.w } as React.CSSProperties} />
                 ) : (
                   c.name
                 )}
