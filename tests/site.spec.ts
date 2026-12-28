@@ -45,6 +45,22 @@ test("homepage has its main sections and no Odoo", async ({ page }) => {
   await expect(page.locator("body")).not.toContainText("Odoo");
 });
 
+test("the problem picker opens one problem at a time and keeps it on screen", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.locator(".pp");
+  const first = picker.getByRole("button", { name: "Customers can't find us online" });
+  const last = picker.getByRole("button", { name: "Customers want an app" });
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(picker.getByRole("link", { name: "SEO" })).toHaveCount(1);
+  await last.click();
+  await expect(last).toHaveAttribute("aria-expanded", "true");
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await expect(picker.getByRole("link", { name: "Mobile apps" })).toHaveAttribute("href", "/services/mobile-app-development/");
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(last).toHaveAttribute("aria-expanded", "false");
+});
+
 test("the team section shows the numbers and each client once to screen readers", async ({ page }) => {
   await page.goto("/");
   const team = page.locator(".tn");
