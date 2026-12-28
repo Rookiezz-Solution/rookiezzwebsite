@@ -28,9 +28,22 @@
   --card-shadow: 0 24px 60px -24px rgb(15 8 59 / 0.28);
 }
 
-/* The logo sits on the hero's orchid corner until you scroll, so it gets a lift. */
-body:has(.ab) > .site-header[data-on-dark] img {
-  filter: brightness(1.45);
+/* Light theme: the logo is lifted while it sits on the dark hero, and settles back once the page scrolls to light. */
+@supports (animation-timeline: scroll()) {
+  :root[data-theme="light"] body:has(.ab) .sh-logo img {
+    animation: ab-logo linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 640px;
+  }
+}
+@keyframes ab-logo {
+  0%,
+  85% {
+    filter: brightness(1.45);
+  }
+  100% {
+    filter: none;
+  }
 }
 
 .ab #why-title,
@@ -96,7 +109,7 @@ body:has(.ab) > .site-header[data-on-dark] img {
 .ab-hero::before {
   bottom: -72px;
   background:
-    radial-gradient(52% 80% at 0% 0%, rgb(127 58 161 / 0.85), transparent 72%),
+    radial-gradient(46% 75% at 0% 38%, rgb(127 58 161 / 0.8), transparent 72%),
     radial-gradient(60% 90% at 100% 100%, var(--violet), transparent 74%),
     linear-gradient(100deg, var(--night), var(--indigo));
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);

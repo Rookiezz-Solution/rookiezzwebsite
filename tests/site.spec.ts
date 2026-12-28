@@ -159,3 +159,62 @@ test("Google reviews show the rating, real reviews and review links", async ({ p
   await page.goto("/");
   await expect(page.locator("#google-reviews li")).toHaveCount(6);
 });
+
+test("the pawn section names nine services and lets keyboard users reach them", async ({ page }) => {
+  await page.goto("/");
+  const roof = page.locator("#services");
+  await expect(roof.locator(".or-label")).toHaveCount(9);
+  await roof.scrollIntoViewIfNeeded();
+  await expect(roof).toHaveClass(/is-live|is-still/, { timeout: 20_000 });
+  const seo = roof.getByRole("link", { name: "SEO" });
+  await seo.focus();
+  await expect(seo).toBeInViewport();
+  await expect(seo).toHaveCSS("opacity", "1", { timeout: 10_000 });
+  await expect(roof.locator(".or-note")).not.toContainText("Pick one");
+});
+
+test("the hero's 3D starts, follows the theme, and hands over to the next section", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator("#top"), roof = page.locator("#services");
+  await expect(hero.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /wa\.me\/919894501379/);
+  await expect(hero).toHaveClass(/is-live|is-still/, { timeout: 20_000 });
+  await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "0"); // the next section is still hidden, so the hero can be clicked
+  await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
+  await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await hero.getByRole("link", { name: "See our work" }).click({ trial: true });
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2.25, behavior: "instant" as ScrollBehavior }));
+  await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "1");
+  await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
+});
+
+test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const [hero, roof] = await Promise.all(["#top", "#services"].map((s) => page.locator(s).boundingBox()));
+  expect(hero!.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+  expect(roof!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height - 1);
+});
+
+test("reduced motion shows the pawn section as a still picture with all nine links", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const roof = page.locator("#services");
+  await expect(roof.locator(".or-poster")).toBeVisible();
+  await expect(roof.getByRole("link", { name: "AI & automation" })).toBeVisible();
+  const screens = await roof.evaluate((el) => (el as HTMLElement).offsetHeight / window.innerHeight);
+  expect(screens).toBeLessThan(2.5);
+});
+
+test.describe("theme", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("opens light even on a dark-mode device, and remembers a switch to dark", async ({ page }) => {
+    await page.goto("/");
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+  });
+});

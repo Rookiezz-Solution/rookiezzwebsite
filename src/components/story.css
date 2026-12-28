@@ -1,0 +1,194 @@
+/* Shared pieces of the Dexiko-inspired sections (2026-12-28). Always dark, in both themes.
+   Plain global classes with an st- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.st {
+  position: relative;
+  overflow: clip; /* clip, not hidden: hidden would stop the sticky stage from sticking */
+  border-radius: 28px;
+  background: #0c0516;
+  color: #fff;
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.st-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.st-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.st :is(h1, h2) {
+  font-family: inherit;
+  font-weight: 660;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+/* Flowing ribbons of colour */
+.st-flow {
+  position: absolute;
+  inset: -160px;
+  filter: blur(75px);
+  will-change: transform;
+}
+.st-flow i {
+  position: absolute;
+  border-radius: 50%;
+}
+.st-flow i:nth-child(1) {
+  left: 32%;
+  top: -15%;
+  width: 26vw;
+  height: 115vh;
+  rotate: 18deg;
+  background: #7f3aa1;
+  opacity: 0.75;
+}
+.st-flow i:nth-child(2) {
+  left: -6%;
+  top: 42%;
+  width: 43vw;
+  height: 60vh;
+  background: #5416b5;
+  opacity: 0.6;
+}
+.st-flow i:nth-child(3) {
+  left: 62%;
+  top: 36%;
+  width: 53vw;
+  height: 52vh;
+  rotate: -28deg;
+  background: #5416b5;
+  opacity: 0.62;
+}
+.st-flow i:nth-child(4) {
+  left: 47%;
+  top: 8%;
+  width: 5vw;
+  height: 88vh;
+  rotate: 22deg;
+  background: #d9b0ea;
+  opacity: 0.42;
+}
+.st-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.st-eye {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.st-eye::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c99ae0;
+}
+/* A short fact under a hairline, either side of the pawn */
+.st-fact {
+  position: absolute;
+  top: 69vh;
+  width: min(300px, 24vw);
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  font-size: 20px;
+  font-weight: 520;
+  line-height: 1.35;
+}
+.st-fact:nth-child(1) {
+  left: clamp(24px, 10.4vw, 200px);
+}
+.st-fact:nth-child(2) {
+  right: clamp(24px, 10.4vw, 200px);
+}
+.st-fact p:first-child {
+  margin-bottom: 8px;
+  color: #d9b6ea;
+  font-size: 15px;
+  font-weight: 650;
+}
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 99px;
+  background: #fff;
+  color: #0c0516;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-family: var(--font-round), var(--font-sans);
+  font-size: 18px;
+  font-weight: 680;
+  transition: scale 0.2s var(--ease-out-soft);
+}
+.st-btn:active {
+  scale: 0.97;
+}
+.st-btn span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #7f3aa1;
+  color: #fff;
+}
+.st-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: translate 0.25s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .st-btn:hover svg {
+    translate: 2px -2px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .st {
+    border-radius: 22px;
+  }
+  .st-flow i:nth-child(1) {
+    width: 60vw;
+  }
+  .st-flow i:nth-child(2),
+  .st-flow i:nth-child(3) {
+    width: 90vw;
+  }
+  .st-flow i:nth-child(4) {
+    width: 14vw;
+  }
+  .st-fact {
+    top: 76vh;
+    width: calc(50% - 32px);
+    font-size: 15px;
+  }
+  .st-fact:nth-child(1) {
+    left: 20px;
+  }
+  .st-fact:nth-child(2) {
+    right: 20px;
+  }
+  .st-btn {
+    gap: 10px;
+    padding-left: 18px;
+    font-size: 16px;
+  }
+}

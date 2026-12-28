@@ -6,22 +6,22 @@ import { useEffect, useState } from "react";
 import { nav } from "@/content/site";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
-import { Button, RollText } from "./ui";
+import "./site-header.css";
+import { ArrowButton } from "./story-parts";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 8);
-      // Tuck the header away on the way down, bring it back on the way up (Clay does this).
+      // Tuck the menu away on the way down, bring it back on the way up. It stays through the hero, until the next section fills the screen.
       if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 160);
+        const hero = document.querySelector("[data-keep-menu]")?.getBoundingClientRect().bottom ?? 0;
+        setHidden(y > last && y > 160 && hero < window.innerHeight * 1.85);
         last = y;
       }
     };
@@ -37,54 +37,44 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Case study pages and About open on a dark colour band, so the header text turns light until you scroll.
-  const onDark = /^\/(about|work\/(?!websites$|apps$)[^/]+)\/?$/.test(pathname) && !scrolled && !open;
-
   return (
     <header
       data-hidden={hidden && !open}
-      data-on-dark={onDark || undefined}
-      className={`site-header fixed inset-x-0 top-0 z-50 border-b ${
-        scrolled || open ? "border-hair bg-bg/85 backdrop-blur-xl" : "border-transparent"
-      }`}
+      className="site-header fixed inset-x-0 top-0 z-50"
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-6">
-        <Link href="/" aria-label="Rookiezz Solutions, home" className="-my-1">
-          <Logo className="h-10 w-auto" />
+      <div className="sh-bar">
+        <Link href="/" aria-label="Rookiezz Solutions, home" className="sh-logo">
+          <Logo className="h-11 w-auto" />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-9 text-[15px] font-medium text-ink">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-                  className="relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out-soft hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
-                >
-                  <RollText>{item.label}</RollText>
-                </Link>
-              </li>
-            ))}
+        <nav aria-label="Main" className="sh-pill">
+          <ul>
+            {nav
+              .filter((item) => item.href !== "/contact") // "Let's talk" goes there
+              .map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={pathname.startsWith(item.href) ? "page" : undefined}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <span className="hidden md:block">
-            <Button href="/contact" className="!min-h-11 !px-6">
-              Let&rsquo;s talk
-            </Button>
-          </span>
+        <div className="sh-side">
+          <ThemeToggle className="sh-round" />
+          <ArrowButton href="/contact" className="sh-talk">
+            Let&rsquo;s talk
+          </ArrowButton>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-line md:hidden"
+            className="sh-round sh-menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -92,34 +82,34 @@ export function SiteHeader() {
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             <span aria-hidden className="relative block h-3 w-4">
               <span
-                className={`absolute left-0 h-px w-4 bg-ink transition-transform duration-200 ${open ? "top-1.5 rotate-45" : "top-0"}`}
+                className={`absolute left-0 h-px w-4 bg-current transition-transform duration-200 ${open ? "top-1.5 rotate-45" : "top-0"}`}
               />
               <span
-                className={`absolute left-0 h-px w-4 bg-ink transition-transform duration-200 ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+                className={`absolute left-0 h-px w-4 bg-current transition-transform duration-200 ${open ? "top-1.5 -rotate-45" : "top-3"}`}
               />
             </span>
           </button>
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-hair md:hidden">
-        <nav aria-label="Mobile" className="px-6 pb-6 pt-2">
+      <div id="mobile-menu" hidden={!open} className="sh-panel">
+        <nav aria-label="Mobile">
           <ul>
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-hair py-4 font-display text-3xl font-medium tracking-[-0.03em]"
+                  className="sh-link"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Button href="/contact" onClick={() => setOpen(false)} className="mt-6 w-full">
+          <ArrowButton href="/contact" onClick={() => setOpen(false)} className="mt-6">
             Let&rsquo;s talk
-          </Button>
+          </ArrowButton>
         </nav>
       </div>
     </header>

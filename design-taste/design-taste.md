@@ -43,6 +43,9 @@ nearly white canvas with one strong colour moment.
 > near-black `#0C0516` (background). Use white text on accent buttons. The home
 > page is glass throughout (`src/components/home-glass.css`).
 
+> **Update, 28 Dec 2026:** the owner made the **light theme the site default**.
+> Dark is still there behind the sun/moon button, so design and check both.
+
 Build pages on a **dark base with one accent**. Use the light set for
 content-heavy or product-UI pages. Don't mix the two accents on one page.
 

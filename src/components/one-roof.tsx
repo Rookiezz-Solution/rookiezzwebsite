@@ -3,200 +3,184 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { serviceList } from "@/content/pages";
-import { roofCompare } from "@/content/solutions";
+import { roof } from "@/content/solutions";
+import { drift, ramp, show, startStory } from "./scroll-story";
+import { ArrowButton, Flow } from "./story-parts";
 import "./one-roof.css";
 
-const short: Record<string, string> = {
-  "ai-solutions": "AI & automation",
-  "website-development": "Websites",
-  "web-app-development": "Web apps",
-  "mobile-app-development": "Mobile apps",
-  "custom-software": "ERP & CRM",
-  branding: "Branding",
-  seo: "SEO",
-  "google-meta-ads": "Google & Meta ads",
-  "video-production": "Video",
-};
+// One service per piece of the pawn, from the base up to the head.
+const services = roof.pieces.map((p) => ({ ...p, intro: serviceList.find((s) => s.slug === p.slug)?.intro.split(". ")[0].replace(/\.$/, "") }));
+const APART = 0.7; // the moment in the scroll when all nine pieces are out
 
-const icon: Record<string, string> = {
-  "ai-solutions": "M12 3v3M12 18v3M3 12h3M18 12h3M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
-  "website-development": "M3 6h18v12H3zM3 9h18M6 7.5h.01M8 7.5h.01",
-  "web-app-development": "M4 5h7v6H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 13h7v6H4z",
-  "mobile-app-development": "M8 3h8v18H8zM11 18h2",
-  "custom-software": "M4 6h16M4 12h16M4 18h10M17 16l2 2 3-4",
-  branding: "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",
-  seo: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20",
-  "google-meta-ads": "M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6",
-  "video-production": "M3 7h12v10H3zM15 10l6-3v10l-6-3",
+/** How far the section reaches up underneath the hero, less one screen: its stage is stuck, but still a card. */
+const leadOf = (el: HTMLElement) => {
+  const hero = el.previousElementSibling;
+  if (!hero?.classList.contains("hx")) return 0;
+  return Math.max(0, hero.getBoundingClientRect().bottom - el.getBoundingClientRect().top - window.innerHeight);
 };
-
-// Where each service floats when it's handled by separate vendors (x, y in % of the stage, and a tilt).
-const scattered = [
-  [-30, -36, -8],
-  [32, -38, 6],
-  [38, -8, -5],
-  [36, 38, 9],
-  [4, 44, -4],
-  [-30, 34, 7],
-  [-38, 0, -9],
-  [-4, -45, 4],
-  [20, 22, -6],
-];
 
 /**
- * "All under one roof": nine services start scattered, like separate vendors, then click into one
- * ring around Rookiezz as the section scrolls into view. The switch lets visitors flip between the two.
- * Hover or focus a service to read what it covers; every service links to its page.
+ * "All under one roof": scrolling opens a box, lifts out the Rookiezz pawn, takes it apart into nine
+ * pieces (one per service, each a link) and puts it back together as one team.
+ * It starts underneath the hero: its stage first shows as a small card there, then grows to fill the screen.
+ * Without WebGL, or with reduced motion, it is a still picture with the same words and links.
  */
 export function OneRoof() {
-  const stage = useRef<HTMLDivElement>(null);
-  const [together, setTogether] = useState(true);
-  const [hover, setHover] = useState<number | null>(null);
-  const touched = useRef(false);
+  const root = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const picked = useRef<number | null>(null);
+  const wake = useRef(() => {});
+  const [active, setActive] = useState<number | null>(null);
+
+  const pick = (i: number | null) => {
+    picked.current = i;
+    setActive(i);
+    wake.current();
+  };
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = stage.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    // Start apart only if the section is still below the fold, then come together on arrival.
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
-    const apart = requestAnimationFrame(() => setTogether(false));
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting && !touched.current) {
-          setTimeout(() => !touched.current && setTogether(true), 450);
-          io.disconnect();
+    const el = root.current, cv = canvas.current, lines = svg.current;
+    if (!el || !cv || !lines) return;
+    const stage = cv.parentElement!;
+    const one = (s: string) => el.querySelector<HTMLElement>(s)!;
+    const labels = Array.from(el.querySelectorAll<HTMLElement>(".or-label"));
+    const paths = Array.from(lines.querySelectorAll("path")), dots = Array.from(lines.querySelectorAll("circle"));
+    const [open, middle, note, team, facts, flow] = [".or-open", ".or-middle", ".or-note", ".or-team", ".or-facts", ".st-flow"].map(one);
+
+    const story = startStory({
+      root: el,
+      canvas: cv,
+      load: async (c, coarse) => (await import("./one-roof-scene")).createRoofScene(c, coarse),
+      waitFor: "scroll", // heavier than the hero, and out of sight until then
+      lead: () => leadOf(el),
+      paint(t, w, h, scene, enter) {
+        const anchors = scene?.render(t, picked.current);
+        // The entrance: a small tilted card low on the hero, growing to the full screen.
+        if (enter < 1) {
+          const seen = ramp(0, 0.24, enter), grow = ramp(0.3, 0.97, enter), small = w / h < 1 ? 0.42 : 0.25;
+          const scale = small * (0.6 + 0.4 * seen) * (1 - grow) + grow;
+          stage.style.transform = `translate(${(w * 0.0125 * (1 - grow)).toFixed(1)}px, ${(h * 0.3 * (1 - grow)).toFixed(1)}px) rotate(${(-1.6 * (1 - grow)).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          stage.style.borderRadius = `${((24 * (1 - ramp(0.8, 1, grow))) / scale).toFixed(1)}px`;
+          stage.style.boxShadow = `0 0 0 ${(2.5 / scale).toFixed(1)}px rgb(255 255 255 / ${(0.95 * (1 - ramp(0.9, 1, grow))).toFixed(2)})`;
+          stage.style.opacity = seen.toFixed(3);
+          stage.style.pointerEvents = "none";
+        } else if (stage.style.transform || !stage.style.opacity) {
+          for (const p of ["transform", "border-radius", "box-shadow", "pointer-events"]) stage.style.removeProperty(p);
+          stage.style.opacity = "1";
         }
+        const a = 1 - ramp(0.1, 0.2, t), bIn = ramp(0.5, 0.6, t), b = bIn * (1 - ramp(0.78, 0.83, t));
+        show(open, a, (a - 1) * 40);
+        show(middle, b, (1 - bIn) * 24);
+        show(note, b);
+        const c = ramp(0.86, 0.94, t), d = ramp(0.9, 0.97, t);
+        show(team, c, (1 - c) * 30);
+        show(facts, d, (1 - d) * 20);
+        drift(flow, t);
+
+        // Labels: rows above and below the pieces on wide screens, columns either side on phones.
+        const o = anchors ? ramp(0.58, 0.66, t) * (1 - ramp(0.77, 0.81, t)) : 0, tall = w / h < 1;
+        stage.classList.toggle("is-apart", o > 0.5);
+        lines.style.opacity = o.toFixed(3);
+        labels.forEach((l) => (l.style.opacity = o.toFixed(3)));
+        if (o === 0) return;
+        anchors?.forEach(({ x, y }, i) => {
+          const l = labels[i], odd = i % 2 === 1, half = l.offsetWidth / 2;
+          let lx: number, ly: number, x1: number, y1: number;
+          if (tall) {
+            lx = odd ? w - 12 - half : 12 + half;
+            ly = y;
+            x1 = odd ? lx - half : lx + half;
+            y1 = ly;
+            if (odd ? x > x1 : x < x1) x = x1;
+          } else {
+            lx = Math.min(w - half - 16, Math.max(half + 16, x));
+            ly = h * (odd ? (i % 4 === 1 ? 0.89 : 0.83) : i % 4 === 0 ? 0.3 : 0.355);
+            x1 = lx;
+            y1 = ly + (odd ? -20 : 20);
+            y += odd ? 6 : -6;
+          }
+          l.style.left = `${lx.toFixed(1)}px`;
+          l.style.top = `${ly.toFixed(1)}px`;
+          paths[i].setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`);
+          dots[i].setAttribute("cx", x.toFixed(1));
+          dots[i].setAttribute("cy", y.toFixed(1));
+        });
       },
-      { threshold: 0.55 },
-    );
-    io.observe(el);
+    });
+    wake.current = story.kick;
     return () => {
-      cancelAnimationFrame(apart);
-      io.disconnect();
+      wake.current = () => {};
+      story.stop();
     };
   }, []);
 
-  const flip = (v: boolean) => {
-    touched.current = true;
-    setTogether(v);
+  // Keyboard users: scroll to the moment the pieces are out, so the focused label is on screen.
+  const focus = (i: number) => {
+    const el = root.current;
+    if (el?.classList.contains("is-live") && !el.querySelector(".is-apart")) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const lead = leadOf(el);
+      window.scrollTo({ top: top + lead + APART * (el.offsetHeight - window.innerHeight - lead), behavior: "instant" as ScrollBehavior });
+    }
+    pick(i);
   };
-  const n = serviceList.length;
-  const focus = hover !== null ? serviceList[hover] : null;
+  const on = active !== null ? services[active] : null;
 
   return (
-    <section id="services" aria-labelledby="roof-title" className="relative overflow-hidden py-[clamp(56px,6.5vw,96px)]">
-      <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          <p data-reveal className="text-sm font-medium text-brand-soft">
-            All under one roof
-          </p>
-          <h2 id="roof-title" data-reveal className="mt-3 font-display text-[clamp(34px,4.6vw,56px)] font-medium leading-[1.05] tracking-[-0.03em] text-balance">
-            Every service your business needs. One team.
-          </h2>
-          <p data-reveal className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-            {together ? roofCompare.together : roofCompare.apartNote}
-          </p>
+    <section ref={root} id="services" aria-labelledby="roof-title" className="st or">
+      <div className="st-stage">
+        <Flow />
+        <div aria-hidden className="or-poster" />
+        <canvas ref={canvas} aria-hidden className="st-canvas" />
+        <svg ref={svg} aria-hidden className="or-lines">
+          {services.map((s) => (
+            <g key={s.slug}>
+              <path />
+              <circle r="3" />
+            </g>
+          ))}
+        </svg>
 
-          <div data-reveal role="radiogroup" aria-label="Compare" className="mt-8 inline-flex rounded-full border border-hair bg-tint p-1 text-sm">
-            {[
-              { v: false, label: "Separate vendors" },
-              { v: true, label: "With Rookiezz" },
-            ].map((o) => (
-              <button
-                key={o.label}
-                type="button"
-                role="radio"
-                aria-checked={together === o.v}
-                onClick={() => flip(o.v)}
-                className={`rounded-full px-4 py-2 transition-[background,color] duration-200 ${
-                  together === o.v ? (o.v ? "bg-brand text-white" : "bg-card text-ink shadow-sm") : "text-muted hover:text-ink"
-                }`}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-
-          <ul className="mt-8 grid gap-2 text-[15px]" aria-label={together ? "What you get with one team" : "Who you'd be managing"}>
-            {(together
-              ? ["One project manager who knows your whole business", "Website, software, apps and ads that share the same data", "One contract, one invoice, one support number"]
-              : roofCompare.apart
-            ).map((t) => (
-              <li key={t} className="pane-in flex items-center gap-3 text-muted">
-                <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${together ? "bg-brand-soft shadow-[0_0_8px_#c99ae0]" : "bg-hair-strong"}`} />
-                {t}
-              </li>
-            ))}
-          </ul>
+        <div className="or-open">
+          <p className="st-eye">{roof.label}</p>
+          <h2 id="roof-title">{roof.title}</h2>
         </div>
 
-        <div ref={stage} className={`rf-stage ${together ? "is-together" : "is-apart"}`}>
-          <svg aria-hidden viewBox="-50 -50 100 100" className="rf-lines">
-            <circle r="39" className="rf-ring" />
-            {serviceList.map((s, i) => {
-              const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-              return <line key={s.slug} x1="0" y1="0" x2={(Math.cos(a) * 39).toFixed(2)} y2={(Math.sin(a) * 39).toFixed(2)} className={hover === i ? "on" : ""} />;
-            })}
-          </svg>
+        <p className="or-middle or-head">{roof.apartTitle}</p>
+        <p className="or-note" aria-live="polite">
+          {on ? `${on.intro}.` : roof.apartNote}
+        </p>
+        <ul className="or-labels">
+          {services.map((s, i) => (
+            <li key={s.slug}>
+              <Link
+                href={`/services/${s.slug}`}
+                className="or-label"
+                onPointerEnter={() => pick(i)}
+                onPointerLeave={() => pick(null)}
+                onFocus={() => focus(i)}
+                onBlur={() => pick(null)}
+              >
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div className="rf-core" aria-live="polite">
-            {focus ? (
-              <>
-                <span className="rf-core-title">{focus.title}</span>
-                <span className="rf-core-body">{focus.intro.split(". ")[0]}.</span>
-              </>
-            ) : together ? (
-              <>
-                <span className="rf-core-kicker">Rookiezz</span>
-                <span className="rf-core-title">9 services, one team</span>
-                <span className="rf-core-body">Pick one to see what it covers.</span>
-              </>
-            ) : (
-              <>
-                <span className="rf-core-kicker">You</span>
-                <span className="rf-core-title">Stuck in the middle</span>
-                <span className="rf-core-body">Chasing five vendors who don&rsquo;t talk to each other.</span>
-              </>
-            )}
-          </div>
-
-          <ul className="rf-nodes">
-            {serviceList.map((s, i) => {
-              const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-              const [sx, sy, sr] = scattered[i % scattered.length];
-              return (
-                <li
-                  key={s.slug}
-                  className="rf-node"
-                  style={
-                    {
-                      "--tx": `${(Math.cos(a) * 39).toFixed(2)}`,
-                      "--ty": `${(Math.sin(a) * 39).toFixed(2)}`,
-                      "--sx": sx,
-                      "--sy": sy,
-                      "--sr": `${sr}deg`,
-                      "--i": i,
-                    } as React.CSSProperties
-                  }
-                >
-                  <Link
-                    href={`/services/${s.slug}`}
-                    onPointerEnter={() => setHover(i)}
-                    onPointerLeave={() => setHover(null)}
-                    onFocus={() => setHover(i)}
-                    onBlur={() => setHover(null)}
-                    className="rf-chip"
-                  >
-                    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={icon[s.slug]} />
-                    </svg>
-                    <span>{short[s.slug] ?? s.title}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        <p className="or-team">
+          <span>One</span> <span>team.</span>
+        </p>
+        <div className="or-facts">
+          {roof.facts.map((f) => (
+            <div key={f.label} className="st-fact">
+              <p>{f.label}</p>
+              <p>{f.body}</p>
+            </div>
+          ))}
+          <ArrowButton href="/contact" className="or-btn">
+            Start a project
+          </ArrowButton>
         </div>
       </div>
     </section>
