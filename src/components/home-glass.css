@@ -1,5 +1,5 @@
 /* Glass look for the home page only (2026-12-24). Everything here hangs off .home-glass, the wrapper in
-   app/page.tsx, or body:has(.home-glass) for the shared header, footer and backdrop. Other pages never match. */
+   app/page.tsx, or body:has(.home-glass) for the shared header and backdrop. Other pages never match. */
 
 body:has(.home-glass) {
   /* Readable text on the brightest part of the backdrop (#7F3AA1). */
@@ -142,15 +142,13 @@ body:has(.home-glass)::before {
 /* The glass itself. */
 .home-glass .glass,
 .home-glass .work-card,
-.home-glass #contact > div,
-.home-glass :is(.tn-stats > div, .tn-clients, .pp-list > li, .cs-card, .ps-copy, .tw-head, .wy-card, .wy-list),
-body:has(.home-glass) > footer > div:first-child {
+.home-glass :is(.tn-stats > div, .tn-clients, .pp-list > li, .cs-card, .ps-copy, .tw-head, .wy-card, .wy-list) {
   border: 1px solid var(--hg-edge);
   background: var(--hg-fill);
   box-shadow: var(--hg-shadow);
 }
 
-.home-glass :is(.glass, #contact > div, .tn-stats > div, .tn-clients, .ps-copy, .wy-list) {
+.home-glass :is(.glass, .tn-stats > div, .tn-clients, .ps-copy, .wy-list) {
   position: relative;
   isolation: isolate;
 }
@@ -290,7 +288,7 @@ body:has(.home-glass) .sh-pill ul {
     gap: 12px;
   }
   /* The balls are three quarters of their size here, so the corners they sit behind are too. */
-  .home-glass :is(.tn-stats > div, .tn-clients, .wy-list, .glass:not(button), #contact > div) {
+  .home-glass :is(.tn-stats > div, .tn-clients, .wy-list, .glass:not(button)) {
     border-radius: 21px;
   }
   .home-glass .ps-copy {
@@ -349,42 +347,6 @@ body:has(.home-glass) .sh-pill ul {
   background: linear-gradient(150deg, #7f3aa1, #5416b5 55%, #0f083b) !important;
 }
 
-/* Accordions: each question is its own strip of glass. */
-/* Closing call to action. */
-.home-glass #contact {
-  border: 0;
-  padding-inline: 24px;
-}
-.home-glass #contact > div {
-  max-width: 1232px;
-  padding: clamp(28px, 5vw, 72px);
-  border-radius: var(--radius-3xl);
-}
-
-/* Footer: a last dark pane, light text in both themes. */
-body:has(.home-glass) > footer {
-  padding: 0 24px;
-  background: none;
-}
-body:has(.home-glass) > footer > div:first-child {
-  max-width: 1232px;
-  padding: clamp(28px, 5vw, 72px);
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 45%), rgb(12 5 22 / 0.6);
-}
-body:has(.home-glass) > footer > div:last-child {
-  border: 0;
-  max-width: 1232px;
-  padding-inline: 0;
-  color: var(--color-muted);
-}
-body:has(.home-glass) > footer > div:last-child a {
-  color: var(--color-ink);
-}
-:root[data-theme="light"] body:has(.home-glass) > footer > div:first-child {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 45%), rgb(15 8 59 / 0.92);
-}
-
 /* The chat window floats over text, so it stays solid. */
 body:has(.home-glass) .fc-panel {
   --color-card: var(--hg-solid);
@@ -396,10 +358,5 @@ body:has(.home-glass) .fc-panel {
   :root[data-theme="light"] body:has(.home-glass) {
     --hg-fill: linear-gradient(var(--hg-solid), var(--hg-solid));
     --color-card: var(--hg-solid);
-  }
-}
-@media (max-width: 899px) {
-  .home-glass #contact > div {
-    border-radius: 21px; /* see the balls above */
   }
 }

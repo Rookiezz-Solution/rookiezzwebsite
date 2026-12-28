@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Quicksand } from "next/font/google";
+import { FooterSwitch } from "@/components/closing";
 import { FaqChat } from "@/components/faq-chat";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
@@ -56,7 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WorkCursorRoot />
         <SiteHeader />
         <main id="main">{children}</main>
-        <SiteFooter />
+        <FooterSwitch>
+          <SiteFooter />
+        </FooterSwitch>
         <FaqChat />
       </body>
     </html>

@@ -46,6 +46,18 @@ export const footerCompany = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** The home page's own footer. Its services come from serviceList. */
+export const homeFooter = [
+  {
+    title: "Company",
+    links: footerCompany.filter((l) => l.href !== "/areas-we-serve"),
+  },
+  {
+    title: "Work",
+    links: [...footerWork, { label: "Areas we serve", href: "/areas-we-serve" }],
+  },
+];
+
 /** The company tagline. Use this constant wherever the tagline appears. */
 export const tagline = "Ignite the Growth";
 
@@ -155,10 +167,10 @@ export const clients: { name: string; logo?: string; w?: number }[] = [
 ];
 
 export const legal = [
-  { label: "Privacy Policy", href: "/privacy-policy", slug: "privacy-policy", title: "Privacy Policy" },
-  { label: "Terms and Conditions", href: "/terms-and-conditions", slug: "terms-and-conditions", title: "Terms & Conditions" },
-  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
-  { label: "Delivery Policy", href: "/delivery-policy", slug: "delivery-policy", title: "Delivery Policy" },
+  { label: "Privacy Policy", href: "/privacy-policy", short: "Privacy", slug: "privacy-policy", title: "Privacy Policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions", short: "Terms", slug: "terms-and-conditions", title: "Terms & Conditions" },
+  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", short: "Refunds", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
+  { label: "Delivery Policy", href: "/delivery-policy", short: "Delivery", slug: "delivery-policy", title: "Delivery Policy" },
 ] as const;
 
 /** The Services page. One picture each, in public/services/<slug>.webp (and -sm). The app screens in them show sample data. */
