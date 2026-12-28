@@ -176,16 +176,6 @@ body:has(.home-glass) > footer > div:first-child {
   background: linear-gradient(150deg, #7f3aa1, #5416b5 55%, #0f083b) !important;
 }
 
-/* Product band: tinted glass over the backdrop. */
-.home-glass .feature-band {
-  border: 1px solid var(--hg-edge);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%), rgb(15 8 59 / 0.62);
-  box-shadow: var(--hg-shadow);
-}
-:root[data-theme="light"] .home-glass .feature-band {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%), rgb(15 8 59 / 0.9);
-}
-
 /* These overlap each other in 3D, so they are a denser glass to keep the words readable. */
 .home-glass .site-card,
 .home-glass #process article.glass {

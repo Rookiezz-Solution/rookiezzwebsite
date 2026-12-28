@@ -1,0 +1,384 @@
+/* Home page: our own products, in the Dexiko-inspired look. Follows the theme.
+   Plain global classes with a ps- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.ps {
+  --ps-side: clamp(20px, 4vw, 58px);
+  --ps-muted: #cbb9e0;
+  --ps-line: rgb(255 255 255 / 0.22);
+  --ps-page: #0c0516;
+  --ps-pool: rgb(84 22 181 / 0.5);
+  --ps-on: #fff;
+  --ps-on-ink: #0c0516;
+  --ps-orb: radial-gradient(60% 20% at 56% 2%, #7a35b8, #43139a 34%, #1c0a55 62%, #0c0516);
+  --ps-glow: radial-gradient(closest-side, #c99ae0 79%, rgb(201 154 224 / 0.6) 80%, rgb(127 58 161 / 0.27) 84%, rgb(127 58 161 / 0) 97%);
+  --size: 160vw; /* the planet */
+  --rise: 71svh;
+  --u: calc(min(48vw, 92svh, 920px) / 690); /* one unit of the tablet, drawn 690 wide */
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .ps {
+  --ps-muted: #5d4f78;
+  --ps-line: rgb(84 22 181 / 0.2);
+  --ps-page: #f6f3fa;
+  --ps-pool: rgb(196 175 247 / 0.75);
+  --ps-on: #5416b5;
+  --ps-on-ink: #fff;
+  --ps-orb: radial-gradient(60% 22% at 56% 2%, #b985e8, #7f3aa1 38%, #5416b5 62%, #2a0f73);
+  --ps-glow: radial-gradient(closest-side, #a45ad0 79%, rgb(164 90 208 / 0.47) 80.5%, rgb(164 90 208 / 0.2) 85%, rgb(164 90 208 / 0) 96%);
+}
+.ps-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 0 0 28px 28px;
+  background:
+    radial-gradient(50% 42% at 78% 44%, var(--ps-pool), transparent),
+    linear-gradient(transparent, var(--ps-page) 30%);
+}
+.ps-orb,
+.ps-glow {
+  position: absolute;
+  z-index: -1;
+  width: var(--size);
+  aspect-ratio: 1;
+  left: 3vw;
+  top: var(--rise);
+  border-radius: 50%;
+}
+.ps-orb {
+  background: var(--ps-orb);
+  box-shadow: inset 0 8px 34px rgb(235 208 255 / 0.6);
+}
+/* The haze above the edge: a slightly larger circle with the same centre. */
+.ps-glow {
+  background: var(--ps-glow);
+  scale: 1.26;
+}
+
+.ps-copy h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: inherit;
+}
+.ps-copy h2::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #a45ad0;
+}
+.ps-copy h2 span {
+  color: var(--ps-muted);
+}
+.ps-items {
+  display: grid;
+}
+.ps-items article {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.35s var(--ease-out-soft),
+    translate 0.45s var(--ease-out-soft),
+    visibility 0.35s;
+}
+.ps-items article[inert] {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -18px;
+}
+.ps-items article ~ article[inert] {
+  translate: 0 18px;
+}
+.ps h3 {
+  margin: 18px 0 20px;
+  font-family: inherit;
+  font-size: clamp(32px, 4.1vw, 74px);
+  font-weight: 660;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+.ps h3 span {
+  display: block;
+  text-wrap: balance;
+  font-weight: 500;
+}
+.ps-items p {
+  max-width: 25em;
+  color: var(--ps-muted);
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 550;
+  line-height: 1.42;
+}
+.ps-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: clamp(20px, 2.2vw, 32px);
+}
+.ps-act > a:not(.st-btn) {
+  padding-block: 8px;
+  font-size: 17px;
+  font-weight: 640;
+  text-decoration: underline;
+  text-decoration-color: #a45ad0;
+  text-underline-offset: 5px;
+}
+
+.ps-tablet {
+  position: relative;
+  pointer-events: none; /* a picture, so it never covers the buttons */
+  width: calc(690 * var(--u));
+  perspective: calc(1800 * var(--u));
+}
+/* Its shadow on the planet. */
+.ps-tablet::before {
+  content: "";
+  position: absolute;
+  inset: 72% -4% -16%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(12 5 22 / 0.6), transparent);
+  scale: calc(1 - 0.75 * sin(180deg * var(--turn, 0))) 1; /* narrow while the tablet is edge-on */
+}
+.ps-tablet > div {
+  display: grid;
+  transform: rotateY(calc(-13deg - 180deg * var(--turn, 0)));
+  transform-style: preserve-3d;
+}
+.ps-screen {
+  grid-area: 1 / 1;
+  padding: calc(24 * var(--u));
+  border-radius: calc(30 * var(--u));
+  background: #fff;
+  box-shadow:
+    0 0 0 calc(10 * var(--u)) #150a2e,
+    0 0 0 calc(11 * var(--u)) rgb(255 255 255 / 0.33);
+  color: #170a2e;
+  font-size: calc(17 * var(--u));
+  font-weight: 640;
+  transform: rotateX(6deg) rotateZ(1deg);
+  backface-visibility: hidden;
+}
+.ps-screen + .ps-screen {
+  transform: rotateY(180deg) rotateX(6deg) rotateZ(1deg);
+}
+.ps-screen small {
+  color: #5d4f78;
+  font-size: calc(14 * var(--u));
+  font-weight: 580;
+}
+.ps-screen :is(i, u) {
+  font-style: normal;
+  text-decoration: none;
+}
+.ps-head {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  font-size: calc(19 * var(--u));
+  font-weight: 680;
+}
+.ps-head i {
+  display: grid;
+  place-items: center;
+  width: calc(38 * var(--u));
+  aspect-ratio: 1;
+  border-radius: calc(12 * var(--u));
+  background: linear-gradient(140deg, #a45ad0, #5416b5);
+  color: #fff;
+}
+.ps-head small {
+  margin-left: auto;
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  border-radius: 99px;
+  background: #f3ecfb;
+}
+.ps-totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(12 * var(--u));
+  margin-block: calc(18 * var(--u));
+}
+.ps-totals > div,
+.ps-panels > div {
+  padding: calc(16 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(18 * var(--u));
+  background: #f6f1fc;
+  color: #5d4f78;
+  font-size: calc(14 * var(--u));
+  font-weight: 600;
+}
+.ps-totals b {
+  display: block;
+  color: #170a2e;
+  font-size: calc(34 * var(--u));
+  font-weight: 660;
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+}
+.ps-totals > div:first-child {
+  background: #5416b5;
+  color: #e7d8fb;
+}
+.ps-totals > div:first-child b {
+  color: #fff;
+}
+.ps-row {
+  display: grid;
+  grid-template-columns: calc(62 * var(--u)) 1fr auto;
+  align-items: center;
+  padding: calc(12 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(16 * var(--u));
+  line-height: 1.3;
+}
+.ps-row i {
+  color: #7f3aa1;
+  font-size: calc(15 * var(--u));
+}
+.ps-row small {
+  display: block;
+}
+.ps-row u {
+  padding: calc(7 * var(--u)) calc(14 * var(--u));
+  border: 1px solid rgb(84 22 181 / 0.2);
+  border-radius: 99px;
+  font-size: calc(14 * var(--u));
+}
+.ps-totals + .ps-row {
+  background: #efe4f8;
+}
+.ps-totals + .ps-row u {
+  background: #5416b5;
+  color: #fff;
+}
+.ps-panels {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: calc(14 * var(--u));
+}
+.ps-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(11 * var(--u));
+  height: calc(184 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+.ps-bars i {
+  flex: 1;
+  border-radius: calc(9 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+  background: #c9a9ec;
+}
+.ps-bars i:nth-child(6) {
+  background: #5416b5;
+}
+.ps-panels p {
+  display: flex;
+  justify-content: space-between;
+  padding-block: calc(11 * var(--u));
+  border-top: 1px solid rgb(84 22 181 / 0.13);
+  color: #170a2e;
+  font-size: calc(15 * var(--u));
+  font-weight: 620;
+}
+.ps-panels p:first-of-type {
+  margin-top: calc(12 * var(--u));
+}
+.ps-panels p b {
+  color: #7f3aa1;
+}
+
+.ps-tabs {
+  display: flex;
+  gap: 10px;
+}
+.ps-tabs button {
+  padding: 13px 20px;
+  border: 1px solid var(--ps-line);
+  border-radius: 99px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 640;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.ps-tabs button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--ps-on);
+  color: var(--ps-on-ink);
+}
+
+/* Phones and tablets: one column, the buttons turn the tablet. */
+@media (max-width: 899px), (max-height: 559px), (prefers-reduced-motion: reduce) {
+  .ps {
+    --u: calc(min(100vw - 2 * var(--ps-side), 640px) / 690);
+  }
+  .ps-stage {
+    display: grid;
+    gap: 40px;
+    padding: 72px var(--ps-side) 32px;
+  }
+  .ps-orb,
+  .ps-glow {
+    --size: 260vw;
+    left: -60vw;
+    top: calc(100% - 250px);
+  }
+  .ps[data-on="1"] {
+    --turn: 1;
+  }
+  .ps-tablet > div {
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  /* These sit on the planet. */
+  .ps .ps-tabs button {
+    border-color: rgb(255 255 255 / 0.4);
+    color: #fff;
+  }
+  .ps .ps-tabs button[aria-pressed="true"] {
+    background: #fff;
+    color: #0c0516;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-tablet > div,
+  .ps-items article {
+    transition: none;
+  }
+}
+
+/* The section sticks and scrolling turns the tablet. Must match PINNED in product-stage.tsx. */
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .ps {
+    height: 250svh;
+  }
+  .ps-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .ps-copy {
+    position: absolute;
+    left: var(--ps-side);
+    top: max(96px, 17svh);
+    width: 45vw;
+  }
+  .ps-tablet {
+    position: absolute;
+    right: 3.4vw;
+    top: max(84px, 45svh - 250 * var(--u));
+  }
+  .ps-tablet > div {
+    will-change: transform;
+  }
+  .ps-tabs {
+    position: absolute;
+    left: var(--ps-side);
+    bottom: clamp(24px, 6svh, 54px);
+  }
+}

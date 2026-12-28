@@ -182,3 +182,24 @@ const retail: Product = {
 
 export const products: Product[] = [clinic, retail];
 
+
+/** Home page: one line per product. The headline is the product's own title, split where the weight changes. */
+export const homeProducts = {
+  label: "Our own products",
+  items: [
+    {
+      name: clinic.name,
+      title: ["Your clinic, patients", "and accounts in one place."],
+      body: clinic.sub,
+      href: `/products/${clinic.slug}`,
+      app: { label: "Create an account", href: clinic.primary.href },
+    },
+    {
+      name: retail.name,
+      title: ["Your shop\u2019s stock, sales", "and profit on one screen."],
+      body: "See what\u2019s on the shelves right now, what needs reordering and how sales are going.",
+      href: `/products/${retail.slug}`,
+      app: { label: retail.primary.label, href: retail.primary.href },
+    },
+  ],
+};
