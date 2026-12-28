@@ -6,7 +6,10 @@
   --fw-gap: 20px;
   --fw-rim: rgb(255 255 255 / 0.32);
   --fw-mark: #d79bf0;
-  --fw-tail: #4a3a80;
+  /* Nearly solid cards: the words have to read easily wherever a card sits on the backdrop. */
+  --fw-pane: linear-gradient(150deg, #33206e, #221252 55%, #2a165f);
+  --fw-soft: #e6dcf7;
+  --fw-tail: #28155b;
   isolation: isolate;
   overflow: clip;
   padding: 104px var(--fw-side) 96px;
@@ -17,7 +20,9 @@
 :root[data-theme="light"] .fw {
   --fw-rim: #fff;
   --fw-mark: #6a2bb8;
-  --fw-tail: #f3ecfd;
+  --fw-pane: linear-gradient(150deg, #fff, #faf6ff 60%, #f6effe);
+  --fw-soft: #43355f;
+  --fw-tail: #f9f4ff;
 }
 .fw-head > p {
   display: flex;
@@ -68,24 +73,26 @@
   padding: 24px;
   border: 1px solid var(--hg-edge);
   border-radius: 26px;
-  background: var(--hg-fill), color-mix(in srgb, var(--hg-base) 45%, transparent);
+  background: var(--fw-pane);
   box-shadow: var(--hg-shadow);
 }
 .fw blockquote {
-  font-size: clamp(16.5px, 1.15vw, 21px);
-  font-weight: 560;
-  line-height: 1.46;
+  font-size: clamp(18px, 1.36vw, 25px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
 }
 .fw-name {
   margin-top: 16px;
-  font-size: clamp(16.5px, 1.15vw, 21px);
-  font-weight: 680;
+  font-size: clamp(18px, 1.3vw, 24px);
+  font-weight: 700;
 }
 .fw-name small {
   display: block;
-  color: var(--color-muted);
+  color: var(--fw-soft);
   font-size: 0.86em;
-  font-weight: 560;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .fw-face {
   display: grid;
@@ -133,7 +140,7 @@
 /* Face over the right edge */
 .fw-side {
   margin-right: 22px;
-  padding: 38px 70px 24px 24px;
+  padding: 38px 62px 24px 24px;
 }
 .fw-side .fw-face {
   position: absolute;
@@ -182,7 +189,7 @@
 .fw-tall strong {
   display: block;
   margin: 16px 0;
-  font-size: 1.64em;
+  font-size: 1.5em;
   font-weight: 680;
   line-height: 1.12;
   letter-spacing: -0.045em;
@@ -202,8 +209,7 @@
   text-align: center;
 }
 .fw-speech blockquote {
-  font-size: clamp(17px, 1.28vw, 24px);
-  line-height: 1.42;
+  font-size: clamp(18px, 1.45vw, 27px);
 }
 .fw-speech::after {
   content: "";
@@ -276,12 +282,12 @@
 /* Two halves */
 .fw-split {
   display: grid;
-  grid-template-columns: 1fr 41%;
+  grid-template-columns: 1fr 40%;
   padding: 0;
   overflow: hidden;
 }
 .fw-split > * {
-  padding: 24px 22px;
+  padding: 22px 18px;
   align-content: center;
 }
 .fw-split > div {
@@ -297,13 +303,13 @@
   margin-top: 12px;
 }
 .fw-split small {
-  color: #e6d6ff;
+  color: #f3eaff;
 }
 
 /* The wall */
 .fw-wall {
   display: grid;
-  grid-template-columns: 1.95fr 1fr 1.12fr;
+  grid-template-columns: 2.05fr 1fr 1.1fr;
   gap: var(--fw-gap);
   margin-top: 44px;
 }
@@ -328,7 +334,7 @@
 .fw-speech {
   grid-column: 1 / -1;
 }
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .fw-wall {
     grid-template-columns: 1fr 1fr;
   }
