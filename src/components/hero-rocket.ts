@@ -183,7 +183,9 @@ function fire(length: number, width: number) {
 /** Sparks that fall away from the engine and fade. */
 function sparks(count: number, reach: number, spread: number) {
   const seed = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) seed.set([((i * 0.754877) % 1) * 2 - 1, (i * 0.569841) % 1, (i * 0.381966) % 1], i * 3);
+  // Scattered, but the same every time. (Evenly stepped numbers line up into dotted rows after a while.)
+  const any = (n: number) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
+  for (let i = 0; i < count; i++) seed.set([any(i * 3) * 2 - 1, any(i * 3 + 1), any(i * 3 + 2)], i * 3);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(seed, 3));
   const uniforms = { time: { value: 0 }, light: { value: 0 }, scale: { value: 1 }, power: { value: 1 } };
