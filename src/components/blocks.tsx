@@ -4,7 +4,6 @@ import { caseStudies, faq, stats } from "@/content/site";
 import { caseStudyImage } from "@/content/solutions";
 import { PlusMinus, glowItem, glowSummary } from "./accordion";
 import { Eyebrow, SectionHeading, SplitWords } from "./ui";
-import { WhyRows } from "./why-rows";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export const container = "mx-auto max-w-[1280px] px-6";
@@ -82,23 +81,6 @@ export function Stats() {
           </div>
         ))}
       </dl>
-    </section>
-  );
-}
-
-export function WhyUs() {
-  return (
-    <section aria-labelledby="why-title" className={section}>
-      <div className={`${container} grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20`}>
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading
-            id="why-title"
-            label="Why Rookiezz"
-            title="The people who plan it are the people who build it."
-          />
-        </div>
-        <WhyRows />
-      </div>
     </section>
   );
 }

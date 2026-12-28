@@ -1,0 +1,210 @@
+/* Why Rookiezz, in the Dexiko-inspired look. Follows the theme; the drawing's card is dark in both.
+   Plain global classes with a wy- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.wy {
+  --wy-side: clamp(20px, 4vw, 58px);
+  --wy-muted: #cbb9e0;
+  --wy-line: rgb(255 255 255 / 0.2);
+  --wy-accent: #c99ae0;
+  --wy-on: #fff;
+  --wy-on-ink: #5416b5;
+  padding: clamp(64px, 6vw, 110px) var(--wy-side);
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .wy {
+  --wy-muted: #5d4f78;
+  --wy-line: rgb(84 22 181 / 0.2);
+  --wy-accent: #5416b5;
+  --wy-on: #5416b5;
+  --wy-on-ink: #fff;
+}
+.wy-eye {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 620;
+}
+.wy-eye::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a45ad0;
+}
+.wy h2 {
+  margin: 16px 0 clamp(24px, 2.8vw, 48px);
+  font-family: inherit;
+  font-size: clamp(34px, 5.6vw, 104px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.wy h2 span {
+  text-wrap: balance;
+  display: block;
+  font-weight: 500;
+}
+.wy-grid {
+  display: grid;
+  gap: 20px;
+}
+.wy-card {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #2a0f66 url("/brand/story-flow.webp") 42% 40% / 210% 190%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13);
+}
+.wy-card svg[viewBox] {
+  position: absolute;
+  inset: 0;
+  width: 88%;
+  height: 100%;
+  margin-inline: auto;
+  font-weight: 680;
+  opacity: 0;
+  scale: 0.94;
+  transition:
+    opacity 0.25s var(--ease-out-soft),
+    scale 0.4s var(--ease-out-soft);
+}
+.wy-card svg.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.why-row {
+  border-top: 1px solid var(--wy-line);
+  interpolate-size: allow-keywords;
+}
+.why-row:last-child {
+  border-bottom: 1px solid var(--wy-line);
+}
+.why-row summary {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  padding-block: 10px;
+  color: var(--wy-muted);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+.why-row summary::-webkit-details-marker {
+  display: none;
+}
+.why-row summary:focus-visible {
+  outline: 3px solid #a45ad0;
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+.why-row i {
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 640;
+  letter-spacing: 0;
+}
+/* Set at its open size and shrunk while closed, so opening doesn't re-lay the text. */
+.why-row summary span {
+  font-size: clamp(25px, 2.5vw, 44px);
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  scale: 0.78;
+  transform-origin: left center;
+  transition: scale 0.3s var(--ease-out-soft);
+}
+.why-row b {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--wy-line);
+  border-radius: 50%;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.why-row b::before,
+.why-row b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 11px;
+  height: 2px;
+  margin: auto;
+  border-radius: 2px;
+  background: currentColor;
+  transition: rotate 0.3s var(--ease-out-soft);
+}
+.why-row b::after {
+  rotate: 90deg;
+}
+.why-row p {
+  min-height: calc(2lh + 18px); /* two lines, so the page keeps its height from row to row */
+  max-width: 30em;
+  margin-left: 38px;
+  padding-bottom: 18px;
+  color: var(--wy-muted);
+  font-size: clamp(16px, 1.25vw, 21px);
+  font-weight: 560;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.why-row[open] summary {
+  color: var(--color-ink);
+}
+.why-row[open] summary span {
+  scale: 1;
+}
+.why-row[open] i {
+  color: var(--wy-accent);
+}
+.why-row[open] b {
+  border-color: transparent;
+  background: var(--wy-on);
+  color: var(--wy-on-ink);
+}
+.why-row[open] b::after {
+  rotate: 0deg;
+}
+
+/* The open row slides open while the one before it slides shut. Older browsers just switch. */
+.why-row::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.3s var(--ease-out-soft),
+    content-visibility 0.3s allow-discrete;
+}
+.why-row[open]::details-content {
+  block-size: auto;
+}
+
+@media (min-width: 900px) {
+  .wy-grid {
+    grid-template-columns: 45fr 50fr;
+    gap: clamp(32px, 4.5vw, 86px);
+    align-items: start;
+  }
+  .wy-card {
+    border-radius: 28px;
+  }
+  .why-row summary {
+    grid-template-columns: 58px 1fr auto;
+  }
+  .why-row p {
+    margin-left: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wy-card svg[viewBox],
+  .why-row :is(summary, span, b),
+  .why-row b::before,
+  .why-row b::after,
+  .why-row::details-content {
+    transition: none;
+  }
+}
