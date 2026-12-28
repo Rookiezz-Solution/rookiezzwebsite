@@ -29,7 +29,7 @@ function ClinicMock() {
         <div className="glass rounded-3xl p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-7 place-items-center rounded-lg bg-brand text-[15px] font-bold text-[#12081a]">+</span>
+              <span className="grid size-7 place-items-center rounded-lg bg-brand text-[15px] font-bold text-white">+</span>
               <span className="font-display text-sm font-semibold">Clinic Management</span>
             </div>
             <span className="hidden rounded-full border border-hair px-3 py-1 text-[11px] text-muted sm:inline">Today &middot; 14 booked</span>
@@ -54,7 +54,7 @@ function ClinicMock() {
                     <span className="block truncate font-medium text-ink">{n}</span>
                     <span className="block truncate text-[11px] text-muted">{r}</span>
                   </span>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${i === 0 ? "bg-brand text-[#12081a]" : "border border-hair text-muted"}`}>{s}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${i === 0 ? "bg-brand text-white" : "border border-hair text-muted"}`}>{s}</span>
                 </li>
               ))}
             </ul>
@@ -96,7 +96,7 @@ function RetailMock() {
         <div className="glass rounded-3xl p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-7 place-items-center rounded-lg bg-brand text-[#12081a]">
+              <span className="grid size-7 place-items-center rounded-lg bg-brand text-white">
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
               </span>
               <span className="font-display text-sm font-semibold">Retail ERP</span>
@@ -119,7 +119,7 @@ function RetailMock() {
               {reorder.map(([n, have, min], i) => (
                 <li key={n} className={`grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-2.5 py-2 text-[12px] ${i === 0 ? "bg-tint-strong" : ""}`}>
                   <span className="truncate font-medium text-ink">{n}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] tabular-nums ${have === "0" ? "bg-brand text-[#12081a]" : "border border-hair text-muted"}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] tabular-nums ${have === "0" ? "bg-brand text-white" : "border border-hair text-muted"}`}>
                     {have} / {min}
                   </span>
                 </li>
@@ -166,7 +166,7 @@ export function ProductPanel({ product: p, level, detailsLink = false }: { produ
     <div id={p.slug} className="glass relative overflow-hidden rounded-[32px] px-6 py-12 sm:px-12 sm:py-16">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 size-[640px] bg-[radial-gradient(closest-side,rgb(168_112_184/0.28),transparent)]"
+        className="pointer-events-none absolute -right-40 -top-40 size-[640px] bg-[radial-gradient(closest-side,rgb(127_58_161/0.28),transparent)]"
       />
       <div className="relative grid items-center gap-16 lg:grid-cols-[1fr_1.05fr]">
         <div>

@@ -7,7 +7,7 @@ const base =
 
 // Clay-style: one solid pill for the main action, no glow. The secondary pill is a plain outline.
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-[#12081a] hover:bg-brand-soft in-data-[theme=light]:bg-[#1b1430] in-data-[theme=light]:text-white in-data-[theme=light]:hover:bg-[#3a2a55]",
+  primary: "bg-brand text-white hover:bg-brand-deep in-data-[theme=light]:bg-[#0f083b] in-data-[theme=light]:text-white in-data-[theme=light]:hover:bg-[#5416b5]",
   ghost: "border border-hair-strong text-ink hover:border-ink",
 };
 
@@ -19,7 +19,12 @@ export function Button({
   className = "",
   ...props
 }: ComponentProps<"a"> & { variant?: Variant }) {
-  return <a className={`${base} ${variants[variant]} ${className}`} {...props} />;
+  const { children, ...rest } = props;
+  return (
+    <a className={`${base} ${variants[variant]} ${className}`} {...rest}>
+      {typeof children === "string" ? <RollText>{children}</RollText> : children}
+    </a>
+  );
 }
 
 export function Arrow() {
@@ -53,12 +58,42 @@ export function SplitWords({ text }: { text: string }) {
       {words.map((w, i) => (
         <Fragment key={i}>
           <span className="w" style={{ "--i": i } as React.CSSProperties}>
-            {w}
+            <span className="wi">{w}</span>
           </span>
           {i < words.length - 1 ? " " : null}
         </Fragment>
       ))}
     </>
+  );
+}
+
+/** Splits a short heading into letters that drop in one by one (pair with data-letters on the parent). */
+export function SplitLetters({ text }: { text: string }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {Array.from(text).map((ch, i) =>
+          ch === " " ? (
+            " "
+          ) : (
+            <span key={i} className="l" style={{ "--i": i } as React.CSSProperties}>
+              {ch}
+            </span>
+          ),
+        )}
+      </span>
+    </>
+  );
+}
+
+/** A label that rolls up on hover and is replaced by a copy rolling in from below (Clay and Instrument both do this). */
+export function RollText({ children }: { children: string }) {
+  return (
+    <span className="roll">
+      <span>{children}</span>
+      <span aria-hidden>{children}</span>
+    </span>
   );
 }
 

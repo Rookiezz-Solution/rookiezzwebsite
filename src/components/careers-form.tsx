@@ -194,7 +194,7 @@ export function CareersForm() {
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand px-6 text-[15px] font-semibold text-[#12081a] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(168_112_184/0.9)] transition-[background-color,transform] duration-200 hover:bg-[#bb88cc] active:scale-[0.97] disabled:opacity-60 motion-reduce:active:scale-100 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand px-6 text-[15px] font-semibold text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18),0_8px_32px_-8px_rgb(127_58_161/0.9)] transition-[background-color,transform] duration-200 hover:bg-[#5416b5] active:scale-[0.97] disabled:opacity-60 motion-reduce:active:scale-100 sm:w-auto"
         >
           {sending ? "Sending…" : "Send application"}
         </button>

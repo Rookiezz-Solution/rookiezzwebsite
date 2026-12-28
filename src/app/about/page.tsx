@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Kristi, Marcellus } from "next/font/google";
 import { WhyUs, container } from "@/components/blocks";
+import { PhotoStrip } from "@/components/motion-blocks";
 import { ContactCta } from "@/components/sections";
 import { Arrow, TextLink } from "@/components/ui";
-import { about, clientNames, googleReviews, stats } from "@/content/site";
+import { about, clients, googleReviews, stats, stripPhotos } from "@/content/site";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -123,10 +124,24 @@ export default function AboutPage() {
         <div className={container}>
           <h2 className="ab-clients-title">Trusted by teams including</h2>
           <ul className="ab-clients">
-            {clientNames.map((n) => (
-              <li key={n}>{n}</li>
+            {clients.map((c) => (
+              <li key={c.name} className="client-cell">
+                {c.logo ? (
+                  <span
+                    role="img"
+                    aria-label={c.name}
+                    className="client-logo"
+                    style={{ "--logo": `url(${c.logo})`, width: Math.round((c.w ?? 100) * 0.85) } as React.CSSProperties}
+                  />
+                ) : (
+                  c.name
+                )}
+              </li>
             ))}
           </ul>
+        </div>
+        <div className="ab-strip">
+          <PhotoStrip photos={stripPhotos} />
         </div>
       </section>
 

@@ -58,11 +58,11 @@
   height: clamp(340px, 38vw, 540px);
   border-radius: var(--radius-3xl);
   overflow: hidden;
-  background: radial-gradient(60% 55% at 50% 100%, rgb(168 112 184 / 0.32), transparent 72%), var(--color-card);
+  background: radial-gradient(60% 55% at 50% 100%, rgb(127 58 161 / 0.32), transparent 72%), var(--color-card);
   border: 1px solid var(--color-hair);
 }
 :root[data-theme="light"] .hx-stage {
-  background: radial-gradient(60% 55% at 50% 100%, rgb(168 112 184 / 0.22), transparent 72%), #efe8f6;
+  background: radial-gradient(60% 55% at 50% 100%, rgb(127 58 161 / 0.22), transparent 72%), #efe8f6;
 }
 .hx-pawn {
   position: absolute;

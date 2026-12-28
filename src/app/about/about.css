@@ -28,17 +28,8 @@
   --card-shadow: 0 24px 60px -24px rgb(15 8 59 / 0.28);
 }
 
-/* The page opens on a dark hero in both themes, so the header is light until you scroll. */
-body:has(.ab) > header[data-at-top] {
-  --color-ink: #f3f1f8;
-  --color-line: rgb(255 255 255 / 0.28);
-}
-:root[data-theme="light"] body:has(.ab) > header[data-at-top] .bg-brand {
-  background: #f3f1f8;
-  color: #0f083b;
-}
-
-body:has(.ab) > header[data-at-top] img {
+/* The logo sits on the hero's orchid corner until you scroll, so it gets a lift. */
+body:has(.ab) > .site-header[data-on-dark] img {
   filter: brightness(1.45);
 }
 
@@ -456,6 +447,11 @@ body:has(.ab) > header[data-at-top] img {
   font-weight: 600;
   background: var(--card);
   box-shadow: 0 10px 30px -16px rgb(15 8 59 / 0.3);
+}
+
+/* Work pictures drifting past */
+.ab-strip {
+  margin-top: clamp(56px, 7vw, 104px);
 }
 
 /* Story */
