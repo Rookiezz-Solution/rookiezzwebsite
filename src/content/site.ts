@@ -299,6 +299,7 @@ export const caseStudies = [
   },
   {
     client: "NWWA",
+    logo: "/clients/logos/nwwa.png",
     category: "Software",
     type: "Workflow automation",
     metric: "80%",

@@ -11,6 +11,8 @@ export type WorkItem = {
   metricLabel: string;
   slug: string;
   img?: { src: string; alt: string };
+  /** White mask in public/clients/logos, tinted with the card's text colour. */
+  logo?: string;
   tint: string;
 };
 
@@ -56,9 +58,18 @@ export function WorkGrid({ items, limit, cols = 4 }: { items: WorkItem[]; limit?
                       className="work-fill flex size-full flex-col justify-between p-[clamp(20px,2.2vw,32px)]"
                       style={{ background: c.tint, color: light ? "#1b1430" : "#f3f1f8" }}
                     >
-                      <p className="max-w-[16ch] font-display text-[clamp(18px,1.6vw,22px)] font-medium leading-tight tracking-[-0.02em]">
-                        {c.type}
-                      </p>
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="max-w-[16ch] font-display text-[clamp(18px,1.6vw,22px)] font-medium leading-tight tracking-[-0.02em]">
+                          {c.type}
+                        </p>
+                        {c.logo && (
+                          <span
+                            aria-hidden
+                            className="work-logo client-logo"
+                            style={{ "--logo": `url(${c.logo})` } as React.CSSProperties}
+                          />
+                        )}
+                      </div>
                       <p>
                         <span className="block font-display text-[clamp(48px,5vw,76px)] font-medium leading-none tracking-[-0.05em] tabular-nums">
                           {c.metric}
