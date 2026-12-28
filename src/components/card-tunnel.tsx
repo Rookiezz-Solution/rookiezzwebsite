@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { websites, websitesLaunched } from "@/content/site";
 import { siteShot, siteThumb } from "@/content/solutions";
+import { GlassBall } from "./glass-ball";
 import { followScroll } from "./scroll-story";
 import { ArrowButton } from "./story-parts";
 import "./card-tunnel.css";
@@ -91,6 +92,8 @@ export function CardTunnel({ more = { label: "See all our work", href: "/work" }
         <Rays seed={7} />
         <Rays seed={23} />
         <div className="tw-head">
+          <GlassBall size={280} corner="tl" out={[62, 74]} radius={40} />
+          <GlassBall size={200} corner="br" out={[70, 60]} radius={40} blue />
           <p className="tw-eye">Websites we&rsquo;ve launched</p>
           <h2 id="websites-title">
             {websitesLaunched} websites <span>launched.</span>

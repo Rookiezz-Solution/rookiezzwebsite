@@ -3,7 +3,7 @@
 
 body:has(.home-glass) {
   /* Readable text on the brightest part of the backdrop (#7F3AA1). */
-  --color-muted: #d6cee9;
+  --color-muted: #dccff0;
   --color-brand-soft: #e4c8f7;
   --color-hair: rgb(255 255 255 / 0.14);
   --color-hair-strong: rgb(255 255 255 / 0.28);
@@ -16,29 +16,27 @@ body:has(.home-glass) {
   --radius-2xl: 18px;
   --radius-3xl: 28px;
 
-  --hg-fill: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.13) 0%,
-    rgb(255 255 255 / 0.06) 38%,
-    rgb(255 255 255 / 0.03) 62%,
-    rgb(255 255 255 / 0.1) 100%
-  );
-  --hg-edge: rgb(255 255 255 / 0.2);
+  --hg-fill: linear-gradient(135deg, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.07) 32%, rgb(255 255 255 / 0.03) 60%, rgb(255 255 255 / 0.13) 100%);
+  --hg-edge: rgb(255 255 255 / 0.26);
   --hg-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.38), inset 1px 0 0 rgb(255 255 255 / 0.1),
-    inset 0 -1px 0 rgb(255 255 255 / 0.07), 0 28px 60px -32px rgb(12 5 22 / 0.9);
+    inset 0 1.5px 0 rgb(255 255 255 / 0.5), inset 1px 0 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 40px rgb(201 154 224 / 0.1), 0 34px 70px -34px rgb(6 2 14 / 0.95);
   --hg-solid: #1a0d47;
   --hg-button: linear-gradient(135deg, #7f3aa1, #5416b5);
-  --hg-tl: #7f3aa1;
+  /* The palette picture: one colour in each corner. */
+  --hg-tl: #8a3fae;
   --hg-tr: #0f083b;
   --hg-bl: #0c0516;
-  --hg-br: #5416b5;
-  --hg-base: #2a1260;
-  --hg-bar: rgb(12 5 22 / 0.6);
-  --hg-orb: radial-gradient(circle at 30% 24%, #944cb6 0%, #7f3aa1 24%, #5416b5 58%, #0f083b 100%);
+  --hg-br: #5a18c2;
+  --hg-base: #2f1366;
+  --hg-line: rgb(255 255 255 / 0.18);
+  --hg-ball: radial-gradient(circle at 32% 24%, #e6b8ff 0, #a452cc 16%, #7f3aa1 38%, #5416b5 70%, #0f083b 96%, #c99ae0 99%);
+  --hg-blue: radial-gradient(circle at 34% 22%, #c9a6ff 0, #6a2fd6 20%, #5416b5 48%, #0f083b 92%, #8f62ea 99%);
+  --hg-ball-soft: radial-gradient(closest-side, rgb(190 80 235 / 0.85), rgb(170 66 225 / 0.6) 45%, transparent);
+  --hg-blue-soft: radial-gradient(closest-side, rgb(116 44 245 / 0.9), rgb(104 38 225 / 0.6) 45%, transparent);
 }
 :root[data-theme="light"] body:has(.home-glass) {
-  --color-muted: #392d57;
+  --color-muted: #372a57;
   --color-brand-soft: #5f2580;
   --color-hair: rgb(15 8 59 / 0.12);
   --color-hair-strong: rgb(15 8 59 / 0.24);
@@ -47,23 +45,20 @@ body:has(.home-glass) {
   --color-tint-strong: rgb(255 255 255 / 0.65);
   --color-raised: rgb(255 255 255 / 0.7);
   --color-card: rgb(255 255 255 / 0.62);
-  --hg-fill: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.78) 0%,
-    rgb(255 255 255 / 0.42) 40%,
-    rgb(255 255 255 / 0.34) 62%,
-    rgb(255 255 255 / 0.6) 100%
-  );
-  --hg-edge: rgb(255 255 255 / 0.85);
-  --hg-shadow: inset 0 1px 0 #fff, 0 28px 60px -34px rgb(84 22 181 / 0.55);
+  --hg-fill: linear-gradient(135deg, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.42) 34%, rgb(255 255 255 / 0.3) 60%, rgb(255 255 255 / 0.6) 100%);
+  --hg-edge: rgb(255 255 255 / 0.95);
+  --hg-shadow: inset 0 1.5px 0 #fff, inset 0 0 44px rgb(255 255 255 / 0.4), 0 34px 70px -34px rgb(60 14 140 / 0.6);
   --hg-solid: #f4eefc;
-  --hg-tl: #c79fdc;
-  --hg-tr: #d3cdf3;
-  --hg-bl: #f3ecfa;
-  --hg-br: #b79bea;
-  --hg-base: #dccdf2;
-  --hg-bar: rgb(255 255 255 / 0.3);
-  --hg-orb: radial-gradient(circle at 30% 24%, #e6cdf3 0%, #b57fd0 30%, #8f63dc 70%, #c9b6f2 100%);
+  --hg-tl: #c58be0;
+  --hg-tr: #a9a0ee;
+  --hg-bl: #f1e6fb;
+  --hg-br: #9b6df0;
+  --hg-base: #d3bdf3;
+  --hg-line: rgb(84 22 181 / 0.2);
+  --hg-ball: radial-gradient(circle at 32% 24%, #fff 0, #e3bdf5 14%, #b46fd6 42%, #7f3aa1 78%, #5416b5 96%, #e6c8fa 99%);
+  --hg-blue: radial-gradient(circle at 34% 22%, #fff 0, #cdb4ff 16%, #8c5cf0 48%, #5416b5 90%, #d9c6ff 99%);
+  --hg-ball-soft: radial-gradient(closest-side, rgb(214 130 246 / 0.6), rgb(214 140 246 / 0.4) 45%, transparent);
+  --hg-blue-soft: radial-gradient(closest-side, rgb(140 92 240 / 0.6), rgb(150 104 242 / 0.4) 45%, transparent);
 }
 
 /* Backdrop: the owner's four-colour blend, one colour in each corner, held still behind the page. */
@@ -75,66 +70,268 @@ body:has(.home-glass)::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(75% 80% at 0% 0%, var(--hg-tl), transparent 72%),
-    radial-gradient(70% 80% at 100% 0%, var(--hg-tr), transparent 75%),
-    radial-gradient(70% 75% at 0% 100%, var(--hg-bl), transparent 75%),
-    radial-gradient(80% 85% at 100% 100%, var(--hg-br), transparent 75%),
+    radial-gradient(80% 85% at 0% 0%, var(--hg-tl), transparent 72%),
+    radial-gradient(75% 80% at 100% 0%, var(--hg-tr), transparent 75%),
+    radial-gradient(75% 80% at 0% 100%, var(--hg-bl), transparent 75%),
+    radial-gradient(85% 90% at 100% 100%, var(--hg-br), transparent 75%),
     var(--hg-base);
 }
 
-/* Spheres sitting half behind the glass, so there is something for it to bend and blur. */
 .home-glass {
   overflow-x: clip;
 }
 .home-glass > section {
   position: relative;
 }
-.home-glass > section[aria-labelledby="reviews-title"]::before,
-.home-glass > #contact::before {
-  content: "";
+
+/* Glossy balls half behind the panels, so there is something for the glass to blur (glass-ball.tsx). */
+.gb,
+.gb-in {
+  display: none;
+}
+.home-glass .gb {
   position: absolute;
   z-index: -1;
-  width: var(--orb);
+  display: block;
   aspect-ratio: 1;
   border-radius: 50%;
+  background: var(--hg-ball);
   pointer-events: none;
-  background: var(--hg-orb);
-  box-shadow: 0 40px 100px -30px rgb(84 22 181 / 0.7);
 }
-.home-glass > section[aria-labelledby="reviews-title"]::before {
-  --orb: clamp(180px, 26vw, 380px);
-  left: max(-90px, calc(50% - 780px));
-  bottom: 14%;
+.home-glass .gb.is-blue {
+  background: var(--hg-blue);
 }
-.home-glass > #contact::before {
-  --orb: clamp(180px, 24vw, 340px);
-  right: max(-50px, calc(50% - 720px));
-  top: 0;
+.home-glass .gb.is-soft {
+  background: var(--hg-ball-soft);
 }
-
-/* These two pass behind small text, so they are dimmer. */
-.home-glass > section[aria-labelledby="reviews-title"]::before,
-.home-glass > #contact::before {
-  opacity: 0.6;
+.home-glass .gb.is-soft.is-blue {
+  background: var(--hg-blue-soft);
+}
+.home-glass .gb-in {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.home-glass .gb.is-loose {
+  box-shadow: 0 40px 90px -30px rgb(60 14 140 / 0.75);
+}
+.home-glass .pp-ball {
+  top: 24px;
+  right: 4%;
+  width: 230px;
+}
+.home-glass .cs-ball {
+  top: 3svh;
+  left: 46%;
+  width: min(190px, 19svh);
+}
+.home-glass .process-ball-1 {
+  left: calc(50% - 510px);
+  top: 46%;
+  width: 260px;
+}
+.home-glass .process-ball-2 {
+  left: calc(50% + 250px);
+  top: 60%;
+  width: 230px;
+}
+@media (max-width: 899px) {
+  .home-glass .gb:not(.is-loose) {
+    scale: 0.75;
+  }
+  /* These would sit under words, or over the next panel. */
+  .home-glass .gb:is(.is-wide, .pp-ball, .cs-ball) {
+    display: none;
+  }
+  .home-glass .process-ball-1 {
+    left: -50px;
+    width: 160px;
+  }
+  .home-glass .process-ball-2 {
+    left: auto;
+    right: -40px;
+    width: 140px;
+  }
 }
 
 /* The glass itself. */
 .home-glass .glass,
 .home-glass .work-card,
 .home-glass #contact > div,
+.home-glass :is(.tn-stats > div, .tn-clients, .pp-list > li, .cs-card, .ps-copy, .tw-head, .wy-card, .wy-list),
 body:has(.home-glass) > footer > div:first-child {
   border: 1px solid var(--hg-edge);
   background: var(--hg-fill);
   box-shadow: var(--hg-shadow);
 }
 
-/* Real frosting only on the few large panes and only on computers: blurring every card made scrolling
-   stutter before (see .glass in globals.css). */
+.home-glass :is(.glass, #contact > div, .tn-stats > div, .tn-clients, .ps-copy, .wy-list) {
+  position: relative;
+  isolation: isolate;
+}
+.home-glass #process article.glass {
+  position: absolute;
+}
+
+/* The sections let the four-colour blend through instead of painting their own page colour. */
+.home-glass :is(.tn, .pp, .cs-pin, .ps, .tw, .wy, #process) {
+  isolation: isolate;
+}
+.home-glass :is(.tn, .pp)::before,
+.home-glass .cs-pin::before {
+  background: none;
+}
+:root body .home-glass :is(.tn, .pp, .cs, .ps, .tw, .wy) {
+  --tn-muted: var(--color-muted);
+  --pp-muted: var(--color-muted);
+  --cs-muted: var(--color-muted);
+  --ps-muted: var(--color-muted);
+  --tw-muted: var(--color-muted);
+  --wy-muted: var(--color-muted);
+  --pp-line: var(--hg-line);
+  --wy-line: var(--hg-line);
+}
+.home-glass .cs,
+.home-glass .ps-stage {
+  background: none;
+}
+
+/* Numbers and client logos */
+.home-glass .tn-stats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 0;
+  border: 0;
+}
+.home-glass .tn-stats > div {
+  padding: clamp(18px, 1.9vw, 34px) clamp(16px, 2vw, 36px);
+  border-radius: 28px;
+}
+.home-glass .tn-stats dd {
+  font-size: clamp(44px, 6.3vw, 116px);
+}
+.home-glass .tn-clients {
+  margin: 16px var(--tn-side) 40px;
+  padding-left: clamp(16px, 2vw, 36px);
+  border-radius: 28px;
+}
+
+/* Problems: each one a strip of glass */
+.home-glass .pp-list {
+  display: grid;
+  gap: 12px;
+}
+.home-glass .pp-list > li {
+  padding: 2px clamp(16px, 1.8vw, 32px);
+  border-radius: 26px;
+}
+
+/* Case studies: picture and words in one frame */
+.home-glass .cs-card {
+  padding: 12px;
+  border-radius: 30px;
+}
+.home-glass .cs-text {
+  padding-inline: 8px;
+  padding-bottom: 6px;
+}
+
+/* Products and websites: the words sit on a panel */
+.home-glass .ps-copy {
+  padding: 22px 20px 24px;
+  border-radius: 32px;
+}
+.home-glass .tw-head {
+  isolation: isolate;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin-inline: auto;
+  padding: calc(34px * var(--k, 1)) clamp(24px, 4.4vw, 80px) calc(32px * var(--k, 1));
+  border-radius: 40px;
+  /* A little darker, so the streaks and websites passing behind don't show through the words. */
+  background: var(--hg-fill), color-mix(in srgb, var(--hg-base) 86%, transparent);
+}
+
+.home-glass .tw-more {
+  margin-top: 8px;
+}
+.home-glass .tw.is-tall .tw-head {
+  padding-block: 42px;
+}
+.home-glass .tw.is-tall .tw-more {
+  margin-top: -10px;
+}
+
+/* Why Rookiezz */
+.home-glass .wy-list {
+  padding: 8px clamp(16px, 1.8vw, 32px);
+  border-radius: 28px;
+}
+.home-glass .why-row:first-of-type {
+  border-top: 0;
+}
+.home-glass .why-row:last-child {
+  border-bottom: 0;
+}
+:root[data-theme="light"] .home-glass .wy-card {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.2)), rgb(66 20 150 / 0.72);
+}
+
+/* The older sections take the round headline type of the new ones. */
+.home-glass h2.font-display {
+  font-family: var(--font-round), var(--font-sans);
+  font-weight: 660;
+  letter-spacing: -0.05em;
+}
+
+/* The menu is glass too. It is small and stays in one place, so here the blur is real. */
+body:has(.home-glass) .site-header {
+  --sh-pill: linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 50%, rgb(255 255 255 / 0.13)), rgb(21 10 46 / 0.55);
+  --sh-line: var(--hg-edge);
+}
+:root[data-theme="light"] body:has(.home-glass) .site-header {
+  --sh-pill: linear-gradient(135deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.4)), rgb(240 230 252 / 0.5);
+}
+body:has(.home-glass) .sh-pill ul {
+  box-shadow: inset 0 1.5px 0 var(--hg-edge);
+}
 @media (min-width: 1024px) and (hover: hover) {
-  .home-glass #google-reviews .glass,
-  .home-glass #contact > div {
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    backdrop-filter: blur(22px) saturate(150%);
+  body:has(.home-glass) .sh-pill ul {
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+  }
+}
+
+@media (max-width: 899px) {
+  .home-glass .tn-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  /* The balls are three quarters of their size here, so the corners they sit behind are too. */
+  .home-glass :is(.tn-stats > div, .tn-clients, .wy-list, .glass:not(button), #contact > div) {
+    border-radius: 21px;
+  }
+  .home-glass .ps-copy {
+    border-radius: 24px;
+  }
+  .home-glass .tw-head {
+    border-radius: 30px;
+  }
+  .home-glass .tn-clients {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .home-glass .ps-copy {
+    position: absolute;
+    width: max-content;
+    max-width: 42vw;
+    margin-left: -14px;
+    padding: clamp(22px, 3.2svh, 34px) 34px clamp(24px, 3.6svh, 38px);
   }
 }
 
@@ -226,5 +423,10 @@ body:has(.home-glass) .fc-panel {
   :root[data-theme="light"] body:has(.home-glass) {
     --hg-fill: linear-gradient(var(--hg-solid), var(--hg-solid));
     --color-card: var(--hg-solid);
+  }
+}
+@media (max-width: 899px) {
+  .home-glass #contact > div {
+    border-radius: 21px; /* see the balls above */
   }
 }

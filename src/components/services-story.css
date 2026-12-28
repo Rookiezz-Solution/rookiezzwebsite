@@ -1,0 +1,446 @@
+/* The Services page, after dexiko.com/services. Follows the theme.
+   Plain global classes with an sv- prefix (CSS Modules break under the Tailwind turbopack rule). */
+.sv {
+  --sv-side: clamp(20px, 4vw, 58px);
+  --sv-muted: #dccbee;
+  --sv-pill: rgb(21 10 46 / 0.75);
+  --sv-on: #fff;
+  --sv-round: #fff;
+  --sv-round-ink: #5416b5;
+  --sv-back: url("/brand/hero-flow-dark.webp") center / cover #0c0516;
+  position: relative;
+  isolation: isolate;
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+:root[data-theme="light"] .sv {
+  --sv-muted: #4d3f68;
+  --sv-pill: rgb(255 255 255 / 0.8);
+  --sv-on: #5416b5;
+  --sv-round: #7f3aa1;
+  --sv-round-ink: #fff;
+  --sv-back: url("/brand/hero-flow-light.webp") center / cover #f1eafb;
+}
+/* The flowing colour stays still behind the whole page. */
+.sv-back {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100vh;
+  margin-bottom: -100vh;
+  background: var(--sv-back);
+}
+.sv small {
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 640;
+}
+/* The page already ends on a giant "Let's talk", so the footer doesn't say it again. */
+body:has(.sv) > footer [data-letters] {
+  display: none;
+}
+
+/* Opening */
+.sv-open {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 92px var(--sv-side) 92px; /* clear of the chat button */
+}
+.sv-label {
+  font-size: clamp(42px, 6.1vw, 112px);
+  font-weight: 660;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+}
+.sv-label sup {
+  position: relative;
+  top: -1.35em;
+  margin-left: 0.15em;
+  font-size: max(16px, 0.27em);
+  letter-spacing: 0;
+}
+.sv h1 {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
+  font-family: inherit;
+  font-size: clamp(40px, min(6.4vw, 11.5svh), 124px);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  pointer-events: none;
+}
+.sv h1 :is(b, span) {
+  display: block;
+}
+.sv h1 b {
+  font-weight: 660;
+}
+.sv-pawn {
+  position: relative;
+  flex: 1;
+  min-height: 205px;
+}
+.sv-pawn canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("/services/pawn.webp") center / contain no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.sv-pawn canvas:active {
+  cursor: grabbing;
+}
+.is-live .sv-pawn canvas {
+  background: none;
+}
+.sv-pawn p {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--sv-pill);
+  font-size: 15px;
+  font-weight: 620;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50%;
+}
+.sv-pawn p svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.is-live .sv-pawn p {
+  display: flex;
+}
+.sv-jumps {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  margin-top: 16px;
+  padding: 6px;
+  border-radius: 99px;
+  background: var(--sv-pill);
+  font-size: 17px;
+  font-weight: 640;
+}
+.sv-jumps a:not(.st-btn) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px clamp(11px, 1.4vw, 20px);
+}
+.sv-jumps svg {
+  width: 17px;
+  height: 17px;
+}
+.sv-jumps .st-btn:hover svg {
+  translate: 0 2px;
+}
+
+/* The nine services: one under the other, until there is room to pin them. */
+.sv-stage {
+  display: grid;
+  gap: 72px;
+  padding: 64px var(--sv-side);
+}
+.sv-list article {
+  scroll-margin-top: 96px;
+}
+.sv-text {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.sv-text :is(small, strong, strong span, em) {
+  display: block;
+}
+.sv-text strong {
+  margin: 10px 0;
+  font-size: clamp(42px, 4.45vw, 86px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.sv-text strong span {
+  font-weight: 500;
+}
+.sv-text em {
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-style: normal;
+  line-height: 1.5;
+}
+.sv-frame {
+  position: relative;
+  overflow: hidden;
+  margin-block: 22px;
+  border-radius: 22px;
+}
+.sv-frame img {
+  width: 100%;
+  aspect-ratio: 7 / 6;
+  object-fit: cover;
+}
+.sv-frame .sv-text,
+.sv-ticks {
+  display: none;
+}
+
+/* How we work */
+.sv-piece {
+  height: 420px;
+}
+.sv-board canvas {
+  width: 100%;
+  height: 100%;
+  background: url("/services/queen.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+.is-live .sv-board canvas {
+  background: none;
+}
+.sv-board {
+  padding: 48px var(--sv-side);
+}
+.sv-board ol {
+  display: grid;
+  gap: 48px;
+}
+.sv-steps h2 {
+  margin: 10px 0 14px;
+  font-family: inherit;
+  font-size: clamp(56px, 7.2vw, 138px);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.sv-steps p {
+  max-width: 21em;
+  color: var(--sv-muted);
+  font-size: clamp(18px, 1.65vw, 30px);
+  font-weight: 560;
+  line-height: 1.42;
+}
+
+/* Let's talk */
+.sv-talk {
+  display: grid;
+  align-items: center;
+  min-height: 74svh;
+  padding: 40px var(--sv-side);
+}
+.sv-talk a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 19vw;
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+.sv-talk span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 0.83em;
+  height: 0.83em;
+  border-radius: 50%;
+  background: var(--sv-round);
+  color: var(--sv-round-ink);
+  transition: scale 0.35s var(--ease-out-soft);
+}
+.sv-talk svg {
+  width: 48%;
+}
+@media (hover: hover) {
+  .sv-talk a:hover span {
+    scale: 1.06;
+  }
+}
+.sv a:focus-visible {
+  outline: 3px solid #a45ad0;
+  outline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .sv-open {
+    padding-top: clamp(100px, 13.5svh, 150px);
+    padding-bottom: clamp(24px, 5.5svh, 56px);
+  }
+  .sv h1 {
+    margin: auto 0;
+    padding-left: 17.5vw;
+  }
+  .sv h1 span:nth-of-type(1) {
+    padding-left: 1.4em;
+  }
+  .sv h1 span:nth-of-type(2) {
+    padding-left: 0.55em;
+  }
+  .sv-pawn {
+    position: absolute;
+    right: 1vw;
+    top: 13svh;
+    width: 33vw;
+    height: 72svh;
+  }
+}
+
+/* The steps share one screen, on phones too. */
+@media (prefers-reduced-motion: no-preference) {
+  .sv-steps:not(.is-still) {
+    height: 420svh;
+  }
+  .sv-steps:not(.is-still) .sv-board {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+  }
+  .sv-steps:not(.is-still) .sv-piece {
+    position: absolute;
+    inset: 40% 0 3%;
+    height: auto;
+  }
+  .sv-steps:not(.is-still) canvas {
+    background: none;
+  }
+  .sv-steps:not(.is-still) li {
+    position: absolute;
+    left: var(--sv-side);
+    right: var(--sv-side);
+    top: 14svh;
+  }
+  .sv-steps:not(.is-still) li ~ li {
+    opacity: 0;
+  }
+  @media (min-width: 900px) {
+    .sv-steps:not(.is-still) .sv-piece {
+      inset: 4% 3vw 2% auto;
+      width: 46vw;
+    }
+    .sv-steps:not(.is-still) li {
+      left: 8.9vw;
+      right: 52vw;
+      top: 30svh;
+    }
+  }
+}
+
+/* The services share one window. Must match PINNED in services-story.tsx. */
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .sv-list {
+    height: 960svh;
+  }
+  .sv-stage {
+    --w: min(63vw, 112svh); /* the window */
+    --h: calc(var(--w) * 0.5628);
+    --x: calc((100vw - var(--w)) / 2 + 3.5vw);
+    --y: calc((100svh - var(--h)) / 2 - 1svh);
+    --in: calc(min(13vw, var(--x) - 6.6vw)); /* how far the words stick out to the left of it */
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    padding: 0;
+    overflow: clip;
+  }
+  .sv-list article > .sv-text {
+    position: absolute;
+    left: calc(var(--x) - var(--in));
+    top: calc(var(--y) + 4.2svh);
+    white-space: nowrap;
+  }
+  .sv-frame {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    margin: 0;
+    border-radius: 28px;
+  }
+  .sv-frame img {
+    height: 100%;
+    aspect-ratio: auto;
+    will-change: transform;
+  }
+  .sv-frame .sv-text {
+    position: absolute;
+    left: calc(-1 * var(--in));
+    top: 4.2svh;
+    z-index: 2;
+    display: block;
+    color: #fff;
+    white-space: nowrap;
+  }
+  /* Keeps the words readable where they cross the picture. */
+  .sv-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(12 5 22 / 0.72), rgb(12 5 22 / 0.45) 22%, transparent 48%);
+  }
+  .sv-text strong {
+    font-size: min(4.45vw, 8svh);
+    margin-block: 1.6svh;
+  }
+  .sv-list article ~ article > .sv-text,
+  .sv-list article ~ article .sv-frame {
+    opacity: 0;
+  }
+  .sv-list article ~ article .sv-frame[style] {
+    opacity: 1;
+  }
+  .sv-go {
+    position: absolute;
+    left: calc(var(--x) + var(--w) / 2);
+    top: calc(var(--y) + var(--h) + 3.4svh);
+    translate: -50%;
+    pointer-events: none;
+  }
+  .sv-list article ~ article .st-btn {
+    opacity: 0;
+  }
+  .sv-ticks {
+    position: absolute;
+    left: 4.5vw;
+    top: var(--y);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--h);
+  }
+  .sv-ticks i {
+    width: 32px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--color-ink);
+    opacity: 0.35;
+    scale: 0.35 1;
+    transform-origin: left;
+    transition:
+      scale 0.35s var(--ease-out-soft),
+      opacity 0.35s;
+  }
+  .sv-ticks .is-on {
+    background: var(--sv-on);
+    opacity: 1;
+    scale: 1;
+  }
+}

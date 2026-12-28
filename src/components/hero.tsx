@@ -12,9 +12,9 @@ import "./hero.css";
 const isLight = () => document.documentElement.dataset.theme === "light";
 
 /**
- * Home hero: the headline over a sculpted head, with the services circling it on curved cards.
- * The head turns to look at the cursor (on touch screens it looks around by itself) and the cards drift round it.
- * Scrolling brings the "All under one roof" card to the front, and the next section grows out of it (see one-roof.tsx).
+ * Home hero: the headline over a rocket, with the services circling it on curved cards.
+ * The rocket leans towards the cursor (on touch screens it sways by itself) and the cards drift round it.
+ * Scrolling launches it and brings the "All under one roof" card to the front, and the next section grows out of it (see one-roof.tsx).
  * A still picture of the same scene shows until the 3D is ready, and stays for reduced motion or no WebGL.
  */
 export function Hero() {
