@@ -14,7 +14,7 @@ export type WorkItem = {
   tint: string;
 };
 
-const lightTints = new Set(["#c9a8dc", "#e9def2"]);
+const lightTints = new Set(["#c79fdc", "#efe4f8"]);
 
 /**
  * Instrument-style "Recent work": a row of filter pills, then big rounded cards with a title and a #tag.

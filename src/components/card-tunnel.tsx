@@ -121,7 +121,7 @@ export function CardTunnel() {
       <div className="sticky top-0 h-dvh overflow-hidden [perspective:900px]">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,rgb(168_112_184/0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,rgb(127_58_161/0.22),transparent_70%)]"
         />
         <div className="absolute inset-x-0 top-[14vh] z-10 px-6 text-center">
           <TunnelHeading center />
@@ -193,7 +193,7 @@ function SiteCard({
       target="_blank"
       rel="noopener noreferrer"
       onFocus={onFocus}
-      className="group block border border-hair bg-card shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)] overflow-hidden rounded-3xl transition-[border-color] duration-200 hover:border-brand-soft/50"
+      className="site-card group block border border-hair bg-card shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)] overflow-hidden rounded-3xl transition-[border-color] duration-200 hover:border-brand-soft/50"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

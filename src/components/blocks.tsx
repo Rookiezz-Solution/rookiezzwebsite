@@ -66,7 +66,7 @@ export function PageHeader({
 
 export function Stats() {
   return (
-    <section aria-label="Rookiezz in numbers" className="border-y border-line/70">
+    <section aria-label="Rookiezz in numbers" className="stats-bar border-y border-line/70">
       <dl className={`${container} grid grid-cols-2 gap-y-10 py-12 md:grid-cols-4`}>
         {stats.map((s, i) => (
           <div key={s.label} data-reveal style={d(60 * i)} className="md:border-l md:border-line md:pl-8 md:first:border-0 md:first:pl-0">
@@ -85,7 +85,7 @@ export function Stats() {
 }
 
 /** Clay-style accordion: flat rows on hairlines, big type, a chevron that turns when open. */
-export const glowItem = "group border-b border-hair first:border-t";
+export const glowItem = "acc-item group border-b border-hair first:border-t";
 export const glowSummary =
   "flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-[clamp(20px,2vw,26px)] font-medium leading-snug tracking-[-0.02em] transition-colors hover:text-brand-soft [&::-webkit-details-marker]:hidden";
 
@@ -132,7 +132,7 @@ export function WhyUs() {
 }
 
 /** Tints for case studies that have no screenshot yet: shades of the one brand purple. */
-const workTints = ["#2a1a36", "#c9a8dc", "#4e2f5c", "#e9def2", "#1d1428"];
+const workTints = ["#0f083b", "#c79fdc", "#5416b5", "#efe4f8", "#1a0d47"];
 
 const workItems: WorkItem[] = caseStudies.map((c, i) => {
   const slug = caseStudyDetails.find((x) => x.client === c.client)?.slug ?? "";

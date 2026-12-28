@@ -1,17 +1,17 @@
-import { CaseStudies, Faq, Stats, WhyUs } from "@/components/blocks";
+import { CaseStudies, Faq, Stats, WhyUs, container, section } from "@/components/blocks";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
 import { LitStatement, PhotoStrip } from "@/components/motion-blocks";
-import { container, section } from "@/components/blocks";
 import { stripPhotos, statement } from "@/content/site";
+import "@/components/home-glass.css";
 import { ClientStrip, ContactCta, FeatureBand, Process, Testimonials } from "@/components/sections";
 
 export default function Home() {
   return (
-    <>
+    <div className="home-glass">
       <Hero />
       <Stats />
       <ClientStrip />
@@ -42,6 +42,6 @@ export default function Home() {
       <GoogleReviews limit={6} />
       <Faq />
       <ContactCta />
-    </>
+    </div>
   );
 }
