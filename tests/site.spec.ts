@@ -206,7 +206,7 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
   await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(255, 255, 255)");
   await hero.getByRole("link", { name: "See our work" }).click({ trial: true });
-  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2.25, behavior: "instant" as ScrollBehavior }));
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.9, behavior: "instant" as ScrollBehavior }));
   await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "1");
   await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
 });

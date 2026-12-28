@@ -7,7 +7,7 @@
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .hx:not(.is-still) + .or:not(.is-still) {
-    --lead: 150vh;
+    --lead: 120vh;
     margin-top: calc(-100vh - var(--lead));
     scroll-margin-top: calc(-1 * var(--lead));
     background: none;
@@ -18,6 +18,14 @@
     background: #0c0516;
     pointer-events: auto;
   }
+}
+
+/* The pale edge of the card the section grows out of */
+.or-edge {
+  position: absolute;
+  z-index: 2;
+  border: solid rgb(255 255 255 / 0.92);
+  pointer-events: none;
 }
 
 .or-lines {

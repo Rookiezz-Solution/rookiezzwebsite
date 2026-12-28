@@ -17,6 +17,10 @@ export type StoryScene = {
   dispose: () => void;
 };
 
+/** Where the hero's gate card is on the screen, in pixels, and how it leans. The hero writes it, the next section reads it. */
+export type Gate = { x: number; y: number; w: number; tilt: number };
+export const heroGate: { now: Gate | null } = { now: null };
+
 /** Drift the coloured ribbons behind a story as it plays. */
 export const drift = (flow: HTMLElement, t: number) => {
   flow.style.transform = `translate3d(${(Math.sin(t * 5) * 60).toFixed(1)}px, ${(-t * 90).toFixed(1)}px, 0) rotate(${(t * 8).toFixed(2)}deg) scale(1.15)`;
