@@ -78,7 +78,7 @@ export function ServiceDetail({ service }: { service: Service }) {
                 style={d(50 * (i % 2))}
                 className="glass rounded-3xl p-8"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#c99ae0,#7d48a0)] font-display text-white shadow-[0_10px_30px_-8px_rgb(168_112_184/0.8)]">
+                <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#7f3aa1,#5416b5)] font-display text-white shadow-[0_10px_30px_-8px_rgb(127_58_161/0.8)]">
                   {i + 1}
                 </span>
                 <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em]">
@@ -122,7 +122,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(168_112_184/0.35),transparent)]"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(127_58_161/0.35),transparent)]"
               />
               <span className="text-sm text-brand-soft">Case study</span>
               <span className="mt-3 font-display text-2xl font-medium tracking-[-0.02em]">
@@ -150,7 +150,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(168_112_184/0.35),transparent)]"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(127_58_161/0.35),transparent)]"
               />
               <span className="text-sm text-brand-soft">How we work</span>
               <span className="mt-3 font-display text-2xl font-medium tracking-[-0.02em]">

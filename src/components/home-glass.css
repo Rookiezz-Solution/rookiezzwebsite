@@ -1,0 +1,408 @@
+/* Glass look for the home page only (2026-12-24). Everything here hangs off .home-glass, the wrapper in
+   app/page.tsx, or body:has(.home-glass) for the shared header, footer and backdrop. Other pages never match. */
+
+body:has(.home-glass) {
+  /* Readable text on the brightest part of the backdrop (#7F3AA1). */
+  --color-muted: #d6cee9;
+  --color-brand-soft: #e4c8f7;
+  --color-hair: rgb(255 255 255 / 0.14);
+  --color-hair-strong: rgb(255 255 255 / 0.28);
+  --color-line: rgb(255 255 255 / 0.16);
+  --color-tint: rgb(255 255 255 / 0.07);
+  --color-tint-strong: rgb(255 255 255 / 0.14);
+  --color-raised: rgb(255 255 255 / 0.14);
+  --color-card: rgb(24 12 66 / 0.62);
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 28px;
+
+  --hg-fill: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.13) 0%,
+    rgb(255 255 255 / 0.06) 38%,
+    rgb(255 255 255 / 0.03) 62%,
+    rgb(255 255 255 / 0.1) 100%
+  );
+  --hg-edge: rgb(255 255 255 / 0.2);
+  --hg-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38), inset 1px 0 0 rgb(255 255 255 / 0.1),
+    inset 0 -1px 0 rgb(255 255 255 / 0.07), 0 28px 60px -32px rgb(12 5 22 / 0.9);
+  --hg-solid: #1a0d47;
+  --hg-button: linear-gradient(135deg, #7f3aa1, #5416b5);
+  --hg-tl: #7f3aa1;
+  --hg-tr: #0f083b;
+  --hg-bl: #0c0516;
+  --hg-br: #5416b5;
+  --hg-base: #2a1260;
+  --hg-bar: rgb(12 5 22 / 0.6);
+  --hg-orb: radial-gradient(circle at 30% 24%, #944cb6 0%, #7f3aa1 24%, #5416b5 58%, #0f083b 100%);
+}
+:root[data-theme="light"] body:has(.home-glass) {
+  --color-muted: #392d57;
+  --color-brand-soft: #5f2580;
+  --color-hair: rgb(15 8 59 / 0.12);
+  --color-hair-strong: rgb(15 8 59 / 0.24);
+  --color-line: rgb(15 8 59 / 0.14);
+  --color-tint: rgb(255 255 255 / 0.4);
+  --color-tint-strong: rgb(255 255 255 / 0.65);
+  --color-raised: rgb(255 255 255 / 0.7);
+  --color-card: rgb(255 255 255 / 0.62);
+  --hg-fill: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.78) 0%,
+    rgb(255 255 255 / 0.42) 40%,
+    rgb(255 255 255 / 0.34) 62%,
+    rgb(255 255 255 / 0.6) 100%
+  );
+  --hg-edge: rgb(255 255 255 / 0.85);
+  --hg-shadow: inset 0 1px 0 #fff, 0 28px 60px -34px rgb(84 22 181 / 0.55);
+  --hg-solid: #f4eefc;
+  --hg-tl: #c79fdc;
+  --hg-tr: #d3cdf3;
+  --hg-bl: #f3ecfa;
+  --hg-br: #b79bea;
+  --hg-base: #dccdf2;
+  --hg-bar: rgb(255 255 255 / 0.3);
+  --hg-orb: radial-gradient(circle at 30% 24%, #e6cdf3 0%, #b57fd0 30%, #8f63dc 70%, #c9b6f2 100%);
+}
+
+/* Backdrop: the owner's four-colour blend, one colour in each corner, held still behind the page. */
+body:has(.home-glass)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(75% 80% at 0% 0%, var(--hg-tl), transparent 72%),
+    radial-gradient(70% 80% at 100% 0%, var(--hg-tr), transparent 75%),
+    radial-gradient(70% 75% at 0% 100%, var(--hg-bl), transparent 75%),
+    radial-gradient(80% 85% at 100% 100%, var(--hg-br), transparent 75%),
+    var(--hg-base);
+}
+
+/* Spheres sitting half behind the glass, so there is something for it to bend and blur. */
+.home-glass {
+  overflow-x: clip;
+}
+.home-glass > section {
+  position: relative;
+}
+.home-glass > .hx-hero::before,
+.home-glass > section[aria-labelledby="solve-title"]::before,
+.home-glass > section[aria-labelledby="reviews-title"]::before,
+.home-glass > #contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: var(--orb);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--hg-orb);
+  box-shadow: 0 40px 100px -30px rgb(84 22 181 / 0.7);
+}
+.home-glass > .hx-hero::before {
+  --orb: clamp(180px, 25vw, 380px);
+  right: max(-60px, calc(50% - 760px));
+  top: clamp(90px, 9vw, 150px);
+}
+.home-glass > section[aria-labelledby="solve-title"]::before {
+  --orb: clamp(160px, 22vw, 320px);
+  right: max(-50px, calc(50% - 740px));
+  top: 12%;
+}
+.home-glass > section[aria-labelledby="reviews-title"]::before {
+  --orb: clamp(180px, 26vw, 380px);
+  left: max(-90px, calc(50% - 780px));
+  bottom: 14%;
+}
+.home-glass > #contact::before {
+  --orb: clamp(180px, 24vw, 340px);
+  right: max(-50px, calc(50% - 720px));
+  top: 0;
+}
+
+/* These two pass behind small text, so they are dimmer. */
+.home-glass > section[aria-labelledby="reviews-title"]::before,
+.home-glass > #contact::before {
+  opacity: 0.6;
+}
+@media (max-width: 1023px) {
+  .home-glass > section[aria-labelledby="solve-title"]::before {
+    opacity: 0.45;
+  }
+}
+
+/* The glass itself. */
+.home-glass .glass,
+.home-glass .hx-copy,
+.home-glass .hx-stage,
+.home-glass .stats-bar > dl,
+.home-glass #clients-strip-title + ul,
+.home-glass [role="tab"],
+.home-glass .acc-item,
+.home-glass .work-card,
+.home-glass .site-card,
+.home-glass #contact > div,
+body:has(.home-glass) > header > div:first-of-type,
+body:has(.home-glass) > footer > div:first-child {
+  border: 1px solid var(--hg-edge);
+  background: var(--hg-fill);
+  box-shadow: var(--hg-shadow);
+}
+
+/* Real frosting only on the few large panes and only on computers: blurring every card made scrolling
+   stutter before (see .glass in globals.css). The header is small, so it is frosted everywhere. */
+body:has(.home-glass) > header > div:first-of-type {
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .home-glass .hx-copy,
+  .home-glass .hx-stage,
+  .home-glass #solve-panel,
+  .home-glass #google-reviews .glass,
+  .home-glass #contact > div {
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+}
+
+/* Header: a floating glass bar. */
+body:has(.home-glass) > header {
+  padding: 12px 16px 0;
+  border-color: transparent;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body:has(.home-glass) > header > div:first-of-type {
+  height: 64px;
+  max-width: 1248px;
+  padding-inline: 22px 10px;
+  background: var(--hg-fill), var(--hg-bar); /* a little denser, so the purple logo stands out */
+  border-radius: 999px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  body:has(.home-glass) > header nav ul {
+    gap: 18px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 819px) {
+  body:has(.home-glass) > header nav ul {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+body:has(.home-glass) > header > #mobile-menu {
+  margin-top: 8px;
+  padding-top: 8px;
+  border: 1px solid var(--hg-edge);
+  border-radius: 28px;
+  background: var(--hg-solid);
+  box-shadow: var(--hg-shadow);
+}
+
+:root:not([data-theme="light"]) body:has(.home-glass) > header img {
+  filter: brightness(1.45);
+}
+
+/* Buttons: tinted glass for the main action, clear glass for the rest. */
+.home-glass a.bg-brand,
+body:has(.home-glass) > header a.bg-brand {
+  color: #fff;
+  background: var(--hg-button);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 14px 30px -14px rgb(84 22 181 / 0.9);
+  transition:
+    filter 0.2s,
+    transform 0.2s var(--ease-out-soft);
+}
+.home-glass a.bg-brand:hover,
+body:has(.home-glass) > header a.bg-brand:hover {
+  filter: brightness(1.15);
+}
+.home-glass a.border-hair-strong.rounded-full {
+  background: var(--hg-fill);
+  box-shadow: inset 0 1px 0 var(--hg-edge);
+}
+
+/* Hero: headline, then two panes that fit on the first screen. */
+.home-glass .hx-hero {
+  padding-top: clamp(112px, 9.5vw, 140px);
+}
+.home-glass .hx-title {
+  font-size: clamp(44px, 7.2vw, 108px);
+}
+.home-glass .hx-row {
+  margin-top: clamp(28px, 3vw, 44px);
+  gap: 16px;
+  align-items: stretch;
+}
+.home-glass .hx-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 2.8vw, 40px);
+  border-radius: var(--radius-3xl);
+}
+.home-glass .hx-sub {
+  font-size: clamp(19px, 2vw, 28px);
+}
+.home-glass .hx-stage {
+  height: clamp(320px, 31vw, 460px);
+}
+:root[data-theme="light"] .home-glass .hx-stage {
+  background: var(--hg-fill);
+}
+/* The chat button sits over the right corner. */
+.home-glass .hx-drag {
+  right: auto;
+  left: 22px;
+}
+
+/* Numbers and client names: one long pane each. */
+.home-glass .stats-bar {
+  border: 0;
+  padding-inline: 24px;
+}
+.home-glass .stats-bar > dl {
+  max-width: 1232px;
+  padding: clamp(28px, 3vw, 44px);
+  border-radius: var(--radius-3xl);
+}
+.home-glass #clients-strip-title + ul {
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+}
+
+/* Problem picker. */
+.home-glass [role="tab"] {
+  color: var(--color-ink);
+}
+.home-glass [role="tab"][aria-selected="true"] {
+  color: #fff;
+  background: var(--hg-button);
+}
+.home-glass [role="tab"] span[aria-hidden] {
+  color: inherit;
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* "One roof": a glass sphere with glass chips around it. */
+.home-glass .rf-core {
+  border-color: var(--hg-edge);
+  background:
+    radial-gradient(60% 34% at 50% 9%, rgb(255 255 255 / 0.3), transparent),
+    radial-gradient(90% 70% at 50% 112%, rgb(127 58 161 / 0.75), transparent 72%),
+    var(--hg-fill);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.4), inset 0 0 50px rgb(255 255 255 / 0.1),
+    0 40px 100px -30px rgb(84 22 181 / 0.95);
+}
+:root[data-theme="light"] .home-glass .rf-core {
+  background:
+    radial-gradient(60% 34% at 50% 9%, #fff, transparent),
+    radial-gradient(90% 70% at 50% 112%, rgb(127 58 161 / 0.3), transparent 72%),
+    var(--hg-fill);
+}
+.home-glass .rf-chip {
+  border-color: var(--hg-edge);
+  box-shadow:
+    inset 0 1px 0 var(--hg-edge),
+    0 14px 30px -16px rgb(12 5 22 / 0.7);
+}
+
+/* Case studies: picture and words share one pane. */
+.home-glass .work-card {
+  padding: 12px 12px 26px;
+  border-radius: var(--radius-3xl);
+}
+.home-glass .work-card .work-media {
+  border-radius: 18px;
+}
+.home-glass .work-card > h3,
+.home-glass .work-card > p {
+  padding-inline: 14px;
+}
+.home-glass .work-card .work-fill {
+  color: #fff !important; /* the tile colours are inline styles */
+  background: linear-gradient(150deg, #7f3aa1, #5416b5 55%, #0f083b) !important;
+}
+
+/* Product band: tinted glass over the backdrop. */
+.home-glass .feature-band {
+  border: 1px solid var(--hg-edge);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%), rgb(15 8 59 / 0.62);
+  box-shadow: var(--hg-shadow);
+}
+:root[data-theme="light"] .home-glass .feature-band {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%), rgb(15 8 59 / 0.9);
+}
+
+/* These overlap each other in 3D, so they are a denser glass to keep the words readable. */
+.home-glass .site-card,
+.home-glass #process article.glass {
+  background: var(--hg-fill), color-mix(in srgb, var(--hg-solid) 82%, transparent) !important;
+}
+
+/* Accordions: each question is its own strip of glass. */
+.home-glass .acc-item {
+  margin-bottom: 10px;
+  padding-inline: clamp(18px, 2vw, 28px);
+  border-radius: 20px;
+}
+
+/* Closing call to action. */
+.home-glass #contact {
+  border: 0;
+  padding-inline: 24px;
+}
+.home-glass #contact > div {
+  max-width: 1232px;
+  padding: clamp(28px, 5vw, 72px);
+  border-radius: var(--radius-3xl);
+}
+
+/* Footer: a last dark pane, light text in both themes. */
+body:has(.home-glass) > footer {
+  padding: 0 24px;
+  background: none;
+}
+body:has(.home-glass) > footer > div:first-child {
+  max-width: 1232px;
+  padding: clamp(28px, 5vw, 72px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 45%), rgb(12 5 22 / 0.6);
+}
+body:has(.home-glass) > footer > div:last-child {
+  border: 0;
+  max-width: 1232px;
+  padding-inline: 0;
+  color: var(--color-muted);
+}
+body:has(.home-glass) > footer > div:last-child a {
+  color: var(--color-ink);
+}
+:root[data-theme="light"] body:has(.home-glass) > footer > div:first-child {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 45%), rgb(15 8 59 / 0.92);
+}
+
+/* The chat window floats over text, so it stays solid. */
+body:has(.home-glass) .fc-panel {
+  --color-card: var(--hg-solid);
+}
+
+/* Visitors who ask their device for less see-through or more contrast get solid panels. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body:has(.home-glass),
+  :root[data-theme="light"] body:has(.home-glass) {
+    --hg-fill: linear-gradient(var(--hg-solid), var(--hg-solid));
+    --color-card: var(--hg-solid);
+  }
+}

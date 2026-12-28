@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
-/* Brand tokens: violet-ink base, one accent taken from the Rookiezz logo purple ("glass control room" direction, 2026-11-30). */
+/* Brand tokens (2026-12-24): the owner's palette is #7F3AA1, #0F083B, #0C0516 and #5416B5.
+   brand-soft is a light tint of #7F3AA1, because the four palette colours are too dark for small text on a dark page. */
 @theme static {
-  --color-bg: #07060f;
-  --color-surface: #110e1c;
-  --color-raised: #1c1630;
-  --color-line: #262038;
+  --color-bg: #0c0516;
+  --color-surface: #0f083b;
+  --color-raised: #23155a;
+  --color-line: #2c2058;
   --color-ink: #f3f1f8;
-  --color-muted: #a39db8;
-  --color-brand: #a870b8;
-  --color-brand-deep: #4e2f5c;
+  --color-muted: #aba3c4;
+  --color-brand: #7f3aa1;
+  --color-brand-deep: #5416b5;
   --color-brand-soft: #c99ae0;
   /* Theme-aware helpers for hairlines, tints and solid cards. */
   --color-hair: rgb(255 255 255 / 0.08);
   --color-hair-strong: rgb(255 255 255 / 0.18);
   --color-tint: rgb(255 255 255 / 0.03);
   --color-tint-strong: rgb(255 255 255 / 0.07);
-  --color-card: #130f20;
+  --color-card: #140a30;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-inter), system-ui, sans-serif;
@@ -38,7 +39,7 @@
   --glass-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.8);
   --title-from: #ffffff;
   --title-to: #b9b1cc;
-  --beam: rgb(168 112 184 / 0.16);
+  --beam: rgb(127 58 161 / 0.16);
   --glyph: rgb(201 154 224 / 0.12);
 }
 :root[data-theme="light"] {
@@ -46,10 +47,9 @@
   --color-surface: #ffffff;
   --color-raised: #efe8f6;
   --color-line: #e2d9ec;
-  --color-ink: #1b1430;
+  --color-ink: #0f083b;
   --color-muted: #5b5370;
-  --color-brand-deep: #d8c2e6;
-  --color-brand-soft: #7a3e92;
+  --color-brand-soft: #7f3aa1;
   --color-hair: rgb(43 22 74 / 0.11);
   --color-hair-strong: rgb(43 22 74 / 0.22);
   --color-tint: rgb(43 22 74 / 0.035);
@@ -61,7 +61,7 @@
   --glass-shadow: 0 24px 60px -30px rgb(74 38 110 / 0.28);
   --title-from: #1b1430;
   --title-to: #6a4f86;
-  --beam: rgb(168 112 184 / 0.18);
+  --beam: rgb(127 58 161 / 0.18);
   --glyph: rgb(122 62 146 / 0.13);
   color-scheme: light;
 }
@@ -82,7 +82,7 @@ body {
 }
 
 ::selection {
-  background: rgb(168 112 184 / 0.35);
+  background: rgb(127 58 161 / 0.35);
   color: var(--color-ink);
 }
 
@@ -259,7 +259,7 @@ body {
 }
 :root[data-theme="light"] .work-cursor {
   color: #fff;
-  background: #1b1430;
+  background: #0f083b;
 }
 .work-card:hover .work-cursor {
   opacity: 1;

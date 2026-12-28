@@ -48,11 +48,11 @@ export function FeatureBand({
         <a
           href={link.href}
           data-reveal
-          className="group relative flex min-h-[clamp(360px,36vw,500px)] flex-col justify-between overflow-hidden rounded-3xl bg-[#140d1e] p-[clamp(28px,5vw,72px)] text-[#f3f1f8]"
+          className="feature-band group relative flex min-h-[clamp(360px,36vw,500px)] flex-col justify-between overflow-hidden rounded-3xl bg-[#0f083b] p-[clamp(28px,5vw,72px)] text-[#f3f1f8]"
         >
           <span
             aria-hidden
-            className="pointer-events-none absolute -bottom-1/3 -right-[10%] h-[120%] w-[60%] bg-[radial-gradient(closest-side,rgb(168_112_184/0.55),transparent)] transition-transform duration-[1.2s] ease-out-soft group-hover:scale-110 motion-reduce:transition-none"
+            className="pointer-events-none absolute -bottom-1/3 -right-[10%] h-[120%] w-[60%] bg-[radial-gradient(closest-side,rgb(127_58_161/0.55),transparent)] transition-transform duration-[1.2s] ease-out-soft group-hover:scale-110 motion-reduce:transition-none"
           />
           <div className="relative">
             <p className="text-[15px] text-[#b8aec9]">{label}</p>
@@ -91,7 +91,7 @@ export function Services() {
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article
             data-reveal
-            className="relative overflow-hidden rounded-3xl border border-brand/40 bg-[radial-gradient(120%_120%_at_0%_0%,rgb(168_112_184/0.22),rgb(78_47_92/0.08)_45%,var(--color-surface)_75%)] p-8 md:col-span-2 lg:row-span-2 lg:col-span-1 flex flex-col"
+            className="relative overflow-hidden rounded-3xl border border-brand/40 bg-[radial-gradient(120%_120%_at_0%_0%,rgb(127_58_161/0.22),rgb(84_22_181/0.08)_45%,var(--color-surface)_75%)] p-8 md:col-span-2 lg:row-span-2 lg:col-span-1 flex flex-col"
           >
             <p className="text-[13px] font-medium text-brand-soft">Our speciality</p>
             <h3 className="mt-4 font-display text-[clamp(28px,3vw,40px)] font-medium leading-[1.05] tracking-[-0.03em]">
@@ -196,7 +196,7 @@ const bigLink =
 export function SiteFooter() {
   const links = [...footerCompany.filter((l) => l.href !== "/contact"), ...footerWork.slice(0, 2), { label: "Contact", href: "/contact" }];
   return (
-    <footer className="bg-[#0d0a15] text-[#f3f1f8] in-data-[theme=light]:bg-[#1b1430]">
+    <footer className="bg-[#0c0516] text-[#f3f1f8] in-data-[theme=light]:bg-[#0f083b]">
       <div className={`${container} grid gap-14 pb-12 pt-[clamp(64px,8vw,120px)] lg:grid-cols-2`}>
         <div>
           <p className="font-display text-[clamp(52px,7vw,104px)] font-medium leading-none tracking-[-0.035em]">Let&rsquo;s talk</p>

@@ -21,7 +21,7 @@ export default function Page() {
         <ul className={`${container} grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
           {areas.map((a, i) => (
             <li key={a.city} data-reveal className="glass relative overflow-hidden rounded-3xl p-8">
-              {i === 0 && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(168_112_184/0.35),transparent)]" />}
+              {i === 0 && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[radial-gradient(80%_100%_at_50%_100%,rgb(127_58_161/0.35),transparent)]" />}
               <h2 className="relative font-display text-3xl font-medium tracking-[-0.03em]">{a.city}</h2>
               <p className="relative mt-3 leading-relaxed text-muted">{a.body}</p>
             </li>
