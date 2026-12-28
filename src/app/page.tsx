@@ -2,7 +2,7 @@ import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
 import { LatestWork } from "@/components/latest-work";
-import { LightSteps } from "@/components/light-steps";
+import { LaunchSteps } from "@/components/launch-steps";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
 import { ProductStage } from "@/components/product-stage";
@@ -22,7 +22,7 @@ export default function Home() {
       <ProductStage />
       <CardTunnel />
       <WhyUs />
-      <LightSteps />
+      <LaunchSteps />
       <Testimonials />
       <GoogleReviews limit={6} />
       <ContactCta />
