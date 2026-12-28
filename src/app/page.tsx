@@ -1,3 +1,4 @@
+import { FeedbackWall, wallReviews } from "@/components/feedback-wall";
 import { GoogleReviews } from "@/components/google-reviews";
 import { CardTunnel } from "@/components/card-tunnel";
 import { Hero } from "@/components/hero";
@@ -8,7 +9,7 @@ import { ProblemSolver } from "@/components/problem-solver";
 import { ProductStage } from "@/components/product-stage";
 import { TeamNumbers } from "@/components/team-numbers";
 import "@/components/home-glass.css";
-import { ContactCta, Testimonials } from "@/components/sections";
+import { ContactCta } from "@/components/sections";
 import { WhyUs } from "@/components/why-us";
 
 export default function Home() {
@@ -23,8 +24,8 @@ export default function Home() {
       <CardTunnel />
       <WhyUs />
       <LaunchSteps />
-      <Testimonials />
-      <GoogleReviews limit={6} />
+      <FeedbackWall />
+      <GoogleReviews limit={6} skip={wallReviews} />
       <ContactCta />
     </div>
   );
