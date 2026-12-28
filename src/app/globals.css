@@ -307,6 +307,13 @@ body {
   mask: var(--logo) center / contain no-repeat;
 }
 
+/* The client's logo in the top corner of a work card that has no screenshot. */
+.work-logo {
+  flex: none;
+  width: clamp(64px, 5.2vw, 76px);
+  height: clamp(64px, 5.2vw, 76px);
+}
+
 /* ---------- Instrument-style filter pills and work row ---------- */
 .pill-btn {
   min-height: 36px;
