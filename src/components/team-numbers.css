@@ -126,6 +126,11 @@
   font-weight: 660;
 }
 
+/* A detailed emblem needs more height than a word mark to stay readable. */
+.tn-logos [aria-label="Indian Navy NWWA"] {
+  height: clamp(72px, 6vw, 86px);
+}
+
 .tn-work {
   margin-top: 22px;
 }
