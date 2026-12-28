@@ -332,7 +332,7 @@ test("client feedback is a wall of nine cards, with stars only on the Google rev
       el.scrollIntoView({ block: "center", behavior: "instant" });
       el.scrollTo({ left: el.scrollWidth, behavior: "instant" });
     });
-    await expect(wall.getByText("Uolo delivery app")).toBeInViewport();
+    await expect(wall.getByText("Uolo delivery app: fast")).toBeInViewport();
   }
 });
 
