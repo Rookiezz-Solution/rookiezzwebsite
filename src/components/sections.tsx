@@ -1,43 +1,10 @@
 import { serviceList } from "@/content/pages";
-import { clients, contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
+import { contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
 import { Arrow, Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const container = "mx-auto max-w-[1280px] px-6";
 const section = "py-[clamp(56px,6.5vw,96px)]";
-
-export function ClientStrip() {
-  return (
-    <section aria-labelledby="clients-strip-title" className={section}>
-      <div className={container}>
-        <p id="clients-strip-title" data-reveal className="text-[15px] text-muted">
-          Trusted by teams at
-        </p>
-        <ul className="mt-8 grid grid-cols-2 border-l border-t border-hair sm:grid-cols-4">
-          {clients.map((c, i) => (
-            <li
-              key={c.name}
-              data-reveal
-              style={d(40 * i)}
-              className="client-cell grid min-h-28 place-items-center border-b border-r border-hair px-4 text-center font-display text-[clamp(16px,1.6vw,20px)] font-semibold tracking-[-0.01em] text-muted transition-colors duration-200 hover:text-ink sm:min-h-36"
-            >
-              {c.logo ? (
-                <span
-                  role="img"
-                  aria-label={c.name}
-                  className="client-logo"
-                  style={{ "--logo": `url(${c.logo})`, width: `clamp(${Math.round((c.w ?? 100) * 0.75)}px, ${((c.w ?? 100) / 12).toFixed(1)}vw, ${c.w ?? 100}px)` } as React.CSSProperties}
-                />
-              ) : (
-                c.name
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 /** A full-width dark band that points to one thing, Clay-style: small label, big headline, one text link. */
 export function FeatureBand({

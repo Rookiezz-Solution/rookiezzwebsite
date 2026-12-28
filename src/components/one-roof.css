@@ -4,7 +4,6 @@
 .or {
   --lead: 0vh;
   height: calc(520vh + var(--lead));
-  margin-bottom: clamp(40px, 5vw, 72px);
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .hx:not(.is-still) + .or:not(.is-still) {

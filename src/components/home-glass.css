@@ -131,8 +131,6 @@ body:has(.home-glass)::before {
 
 /* The glass itself. */
 .home-glass .glass,
-.home-glass .stats-bar > dl,
-.home-glass #clients-strip-title + ul,
 .home-glass [role="tab"],
 .home-glass .acc-item,
 .home-glass .work-card,
@@ -172,21 +170,6 @@ body:has(.home-glass) > footer > div:first-child {
 .home-glass a.border-hair-strong.rounded-full {
   background: var(--hg-fill);
   box-shadow: inset 0 1px 0 var(--hg-edge);
-}
-
-/* Numbers and client names: one long pane each. */
-.home-glass .stats-bar {
-  border: 0;
-  padding-inline: 24px;
-}
-.home-glass .stats-bar > dl {
-  max-width: 1232px;
-  padding: clamp(28px, 3vw, 44px);
-  border-radius: var(--radius-3xl);
-}
-.home-glass #clients-strip-title + ul {
-  overflow: hidden;
-  border-radius: var(--radius-3xl);
 }
 
 /* Problem picker. */
