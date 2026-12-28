@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { googleReviews } from "@/content/site";
+import { GlassBall } from "./glass-ball";
 import { Button, SectionHeading } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -45,6 +46,7 @@ function RatingCard() {
   const { rating, count, readUrl, writeUrl } = googleReviews;
   return (
     <div data-reveal style={d(80)} className="glass flex w-full flex-col gap-5 rounded-3xl p-6 sm:w-auto sm:min-w-[340px]">
+      <GlassBall size={160} corner="tr" out={[38, 56]} />
       <div className="flex items-center gap-4">
         <span className="font-display text-[56px] font-semibold leading-none tracking-[-0.04em]">{rating.toFixed(1)}</span>
         <span className="grid gap-1.5">

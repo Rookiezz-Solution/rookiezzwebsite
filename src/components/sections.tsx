@@ -1,5 +1,6 @@
 import { serviceList } from "@/content/pages";
 import { contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
+import { GlassBall } from "./glass-ball";
 import { Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -103,6 +104,7 @@ export function ContactCta() {
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${section} border-t border-hair`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:items-end`}>
+        <GlassBall size={290} corner="tr" out={[70, 92]} />
         <h2
           id="contact-title"
           data-words

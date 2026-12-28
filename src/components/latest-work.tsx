@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { caseStudyDetails } from "@/content/pages";
 import { caseStudies, latestWork } from "@/content/site";
+import { LooseBall } from "./glass-ball";
 import { followScroll } from "./scroll-story";
 import { ArrowButton } from "./story-parts";
 import "./latest-work.css";
@@ -70,6 +71,7 @@ export function LatestWork() {
   return (
     <section ref={root} id="case-studies" aria-labelledby="cases-title" className="cs" style={{ "--n": cards.length } as React.CSSProperties}>
       <div className="cs-pin">
+        <LooseBall className="cs-ball" blue />
         <div className="cs-top">
           <h2 id="cases-title">
             {latestWork.title}

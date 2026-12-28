@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { LooseBall } from "./glass-ball";
 import { process, processDetail } from "@/content/site";
 
 /**
@@ -16,6 +17,8 @@ export function Process() {
 
   return (
     <section id="process" aria-labelledby="process-title" className="relative overflow-hidden py-[clamp(56px,6.5vw,96px)]">
+      <LooseBall className="process-ball-1" blue />
+      <LooseBall className="process-ball-2" />
       <div className="mx-auto max-w-[1280px] px-6 text-center">
         <p data-reveal className="text-sm font-medium text-brand-soft">
           How we work
@@ -68,7 +71,7 @@ export function Process() {
                 zIndex: 10 - abs,
               }}
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#7f3aa1,#5416b5)] font-display text-base font-medium text-white shadow-[0_10px_30px_-8px_rgb(127_58_161/0.8)]">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[linear-gradient(145deg,#7f3aa1,#5416b5)] font-display text-base font-medium text-white shadow-[0_10px_30px_-8px_rgb(127_58_161/0.8)]">
                 {i + 1}
               </span>
               <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em]">{p.title}</h3>

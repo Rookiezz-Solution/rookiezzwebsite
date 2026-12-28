@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { appIcons, problems, type Problem } from "@/content/solutions";
+import { LooseBall } from "./glass-ball";
 import "./problem-solver.css";
 
 /** Room to leave above an opened row, for the floating menu. */
@@ -29,6 +30,7 @@ export function ProblemSolver() {
 
   return (
     <section aria-labelledby="solve-title" className="pp">
+      <LooseBall className="pp-ball" blue />
       <div className="pp-top">
         <div>
           <p className="st-eye" data-reveal>

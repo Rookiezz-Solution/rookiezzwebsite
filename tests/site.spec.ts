@@ -203,8 +203,8 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await expect(hero.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /wa\.me\/919894501379/);
   await expect(hero).toHaveClass(/is-live|is-still/, { timeout: 20_000 });
   await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "0"); // the next section is still hidden, so the hero can be clicked
-  await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
-  await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.getByRole("button", { name: "Switch to light theme" }).first().click();
+  await expect(hero.getByRole("heading")).toHaveCSS("color", "rgb(23, 10, 46)");
   await hero.getByRole("link", { name: "See our work" }).click({ trial: true });
   await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.9, behavior: "instant" as ScrollBehavior }));
   await expect(roof.locator(".st-stage")).toHaveCSS("opacity", "1");
@@ -303,16 +303,16 @@ test("reduced motion shows the pawn section as a still picture with all nine lin
 });
 
 test.describe("theme", () => {
-  test.use({ colorScheme: "dark" });
+  test.use({ colorScheme: "light" });
 
-  test("opens light even on a dark-mode device, and remembers a switch to dark", async ({ page }) => {
+  test("opens dark even on a light-mode device, and remembers a switch to light", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await page.getByRole("button", { name: "Switch to light theme" }).first().click();
     await expect(html).toHaveAttribute("data-theme", "light");
-    await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
-    await expect(html).toHaveAttribute("data-theme", "dark");
     await page.reload();
-    await expect(html).toHaveAttribute("data-theme", "dark");
+    await expect(html).toHaveAttribute("data-theme", "light");
   });
 });
 
@@ -334,8 +334,8 @@ test.describe("services page", () => {
     const seen = (slug: string) => page.locator(`#${slug}`).getByRole("link", { name: "Explore service" });
     await expect(seen("branding")).toBeInViewport({ timeout: 10_000 });
     await expect(seen("branding")).toHaveCSS("opacity", "1");
+    await page.goto("about:blank"); // a fresh visit, not a jump within the open page
     await page.goto("/services#seo");
-    await page.reload();
     await expect(seen("seo")).toBeInViewport({ timeout: 10_000 });
     await expect(seen("seo")).toHaveCSS("opacity", "1");
   });
