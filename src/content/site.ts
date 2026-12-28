@@ -288,6 +288,8 @@ export const processDetail = [
 export const caseStudies = [
   {
     client: "Municipal Corporation of Ooty",
+    // A plain icon, not their emblem: their site uses the state seal, which businesses may not use.
+    logo: "/clients/logos/city-hall.svg",
     category: "Software",
     type: "Citizen service portal",
     metric: "3x",
