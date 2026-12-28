@@ -1,51 +1,10 @@
 import { serviceList } from "@/content/pages";
 import { contact, footerCompany, footerWork, legal, services, tagline, testimonials } from "@/content/site";
-import { Arrow, Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
+import { Button, SectionHeading, SplitLetters, SplitWords, TextLink } from "./ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const container = "mx-auto max-w-[1280px] px-6";
 const section = "py-[clamp(56px,6.5vw,96px)]";
-
-/** A full-width dark band that points to one thing, Clay-style: small label, big headline, one text link. */
-export function FeatureBand({
-  label,
-  title,
-  body,
-  link,
-}: {
-  label: string;
-  title: string;
-  body?: string;
-  link: { label: string; href: string };
-}) {
-  return (
-    <section aria-label={label} className={`${section} pt-0`}>
-      <div className={container}>
-        <a
-          href={link.href}
-          data-reveal
-          className="feature-band group relative flex min-h-[clamp(360px,36vw,500px)] flex-col justify-between overflow-hidden rounded-3xl bg-[#0f083b] p-[clamp(28px,5vw,72px)] text-[#f3f1f8]"
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -bottom-1/3 -right-[10%] h-[120%] w-[60%] bg-[radial-gradient(closest-side,rgb(127_58_161/0.55),transparent)] transition-transform duration-[1.2s] ease-out-soft group-hover:scale-110 motion-reduce:transition-none"
-          />
-          <div className="relative">
-            <p className="text-[15px] text-[#b8aec9]">{label}</p>
-            <h2 className="mt-4 max-w-3xl font-display text-[clamp(36px,5.4vw,76px)] font-medium leading-[1.02] tracking-[-0.04em] text-balance">
-              {title}
-            </h2>
-            {body && <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#b8aec9]">{body}</p>}
-          </div>
-          <span className="ulink relative mt-12 self-start !text-[#f3f1f8] text-lg">
-            <span>{link.label}</span>
-            <Arrow />
-          </span>
-        </a>
-      </div>
-    </section>
-  );
-}
 
 export function Services() {
   const [featured, ...rest] = services;

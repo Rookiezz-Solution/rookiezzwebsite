@@ -226,6 +226,19 @@ test("the latest work row moves sideways and reaches every case study", async ({
   await expect(page.locator(".cs-bar i")).toHaveCSS("transform", /matrix\((1|0\.99\d*), 0, 0, 1, 0, 0\)/);
 });
 
+test("the products section turns from the clinic system to the retail one", async ({ page }) => {
+  await page.goto("/");
+  const stage = page.locator(".ps");
+  await stage.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveAttribute("href", /\/products\/clinic-management/);
+  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toHaveCount(0);
+  const retail = stage.getByRole("button", { name: "Retail ERP" });
+  await retail.click();
+  await expect(retail).toHaveAttribute("aria-pressed", "true");
+  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toBeVisible();
+  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveCount(0);
+});
+
 test("reduced motion shows the hero as one still screen above the next section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

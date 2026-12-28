@@ -145,3 +145,75 @@ export function startStory<S extends StoryScene>(opts: {
     },
   };
 }
+
+/**
+ * Follows the scroll through a tall section whose stage sticks to the screen, and calls paint with 0 to 1.
+ * Only while the media query matches; otherwise `rest` puts the section back to its plain layout.
+ */
+export function followScroll(opts: {
+  root: HTMLElement;
+  stage: HTMLElement;
+  query: string;
+  /** Runs on resize, before painting: read sizes here, never in paint. */
+  measure?: () => void;
+  paint: (t: number) => void;
+  rest: () => void;
+}) {
+  const { root, stage, paint } = opts;
+  const mq = window.matchMedia(opts.query);
+  let top = 0, span = 0, raf = 0, near = false, then = 0, t = NaN;
+
+  const frame = () => {
+    raf = 0;
+    const now = performance.now(), step = Math.min(60, now - then);
+    then = now;
+    const goal = span > 0 ? Math.min(1, Math.max(0, (window.scrollY - top) / span)) : 0;
+    // A little glide, so a mouse wheel's steps don't show.
+    t = Number.isNaN(t) || Math.abs(goal - t) < 0.0002 ? goal : t + (goal - t) * (1 - Math.exp(-step / 75));
+    paint(t);
+    if (t !== goal && near) raf = requestAnimationFrame(frame);
+  };
+  const kick = () => {
+    if (!raf && near && mq.matches) raf = requestAnimationFrame(frame);
+  };
+  const measure = () => {
+    if (mq.matches) {
+      opts.measure?.();
+      top = root.getBoundingClientRect().top + window.scrollY;
+      span = root.offsetHeight - stage.offsetHeight;
+      t = NaN;
+      kick();
+    } else {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      opts.rest();
+    }
+  };
+
+  const io = new IntersectionObserver(
+    ([e]) => {
+      near = e.isIntersecting;
+      kick();
+    },
+    { rootMargin: "50% 0px" },
+  );
+  io.observe(root);
+  const ro = new ResizeObserver(measure);
+  ro.observe(stage);
+  ro.observe(document.body); // something above may have changed height
+  mq.addEventListener("change", measure);
+  window.addEventListener("scroll", kick, { passive: true });
+
+  return {
+    pinned: () => mq.matches,
+    /** Where on the page the story is at moment t. */
+    at: (moment: number) => top + moment * span,
+    stop() {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+      mq.removeEventListener("change", measure);
+      window.removeEventListener("scroll", kick);
+    },
+  };
+}
