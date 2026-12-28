@@ -126,8 +126,8 @@
   font-weight: 660;
 }
 
-/* A detailed emblem needs more height than a word mark to stay readable. */
-.tn-logos [aria-label="Indian Navy NWWA"] {
+/* Detailed emblems need more height than a word mark to stay readable. */
+.tn-logos :is([aria-label="Indian Navy NWWA"], [aria-label="K2V"], [aria-label="Brainways Tech"], [aria-label="Assault Winery"]) {
   height: clamp(72px, 6vw, 86px);
 }
 

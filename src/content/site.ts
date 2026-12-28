@@ -148,9 +148,9 @@ export const clients: { name: string; logo?: string; w?: number }[] = [
   { name: "HK Foods", logo: "/clients/logos/hk-foods.png", w: 120 },
   { name: "PK Digitals", logo: "/clients/logos/pk-digitals.png", w: 132 },
   { name: "Indian Navy NWWA", logo: "/clients/logos/nwwa.png", w: 76 },
-  { name: "K2V" },
-  { name: "Brainways Tech" },
-  { name: "Assault Winery" },
+  { name: "K2V", logo: "/clients/logos/k2v.png", w: 86 },
+  { name: "Brainways Tech", logo: "/clients/logos/brainways-tech.png", w: 106 },
+  { name: "Assault Winery", logo: "/clients/logos/assault-winery.png", w: 74 },
   { name: "Kutty Nadar Jewellery" },
 ];
 
