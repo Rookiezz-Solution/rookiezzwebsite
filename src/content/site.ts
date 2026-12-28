@@ -243,11 +243,11 @@ export const about = {
   leaders: [
     { name: "Ram Kishore", role: "Founder & CEO", tag: "Founder & CEO" },
     { name: "Arthy Prenisha P", role: "Operations Head", tag: "Runs operations" },
-    { name: "Aiswarya RK", role: "Developer", tag: "Writes the code" },
-    { name: "Ayisha Banu", role: "Developer", tag: "Builds the sites" },
+    { name: "Aiswarya RK", role: "Development Team", tag: "Writes the code" },
+    { name: "Ayisha Banu", role: "Development Team", tag: "Builds the sites" },
     { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive", tag: "Grows the brands" },
-    { name: "Praveen Kumar J", role: "Video Editor", tag: "Cuts the videos" },
-    { name: "Shahrukh Khan", role: "Video Editor", tag: "Edits the stories" },
+    { name: "Praveen Kumar J", role: "Creative Team", tag: "Cuts the videos" },
+    { name: "Shahrukh Khan", role: "Creative Team", tag: "Edits the stories" },
   ] as { name: string; role: string; tag: string; photo?: string }[],
 };
 
