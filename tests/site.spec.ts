@@ -182,3 +182,17 @@ test("reduced motion shows the pawn section as a still picture with all nine lin
   const screens = await roof.evaluate((el) => (el as HTMLElement).offsetHeight / window.innerHeight);
   expect(screens).toBeLessThan(2.5);
 });
+
+test.describe("theme", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("opens light even on a dark-mode device, and remembers a switch to dark", async ({ page }) => {
+    await page.goto("/");
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await page.getByRole("button", { name: "Switch to dark theme" }).first().click();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "dark");
+  });
+});
