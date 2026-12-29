@@ -667,3 +667,36 @@
     transform: translateY(20px);
   }
 }
+
+/* Why the company is called Rookiezz, above the timeline */
+.ab-name {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px clamp(36px, 7vw, 104px);
+  align-items: start;
+  padding-block: clamp(16px, 2.5vw, 36px) clamp(72px, 8vw, 120px);
+  scroll-margin-top: 110px;
+}
+.ab-name .ab-h2 {
+  font-size: clamp(38px, 4.6vw, 66px);
+}
+.ab-name p {
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+.ab-name p + p {
+  margin-top: 18px;
+}
+.ab-name p:last-child {
+  margin-top: 28px;
+  font-family: var(--font-ab-serif), Georgia, serif;
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+@media (max-width: 899px) {
+  .ab-name {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

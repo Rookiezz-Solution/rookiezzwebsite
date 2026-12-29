@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: "Rookiezz Solutions",
     title: "Rookiezz Solutions: Ignite the Growth",
     description:
-      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai.",
+      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one team in Chennai.",
     type: "website",
     locale: "en_IN",
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Rookiezz Solutions: Ignite the Growth",
     description:
-      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai.",
+      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one team in Chennai.",
   },
 };
 
