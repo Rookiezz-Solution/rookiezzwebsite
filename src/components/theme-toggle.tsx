@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 type Theme = "light" | "dark";
 
 /** Runs in <head> before the page paints, so there is no flash of the wrong theme. */
-export const themeScript = `(function(){var t="light";try{if(localStorage.getItem("theme")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t})()`;
+export const themeScript = `(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t})()`;
 
 const current = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
@@ -17,7 +17,7 @@ const subscribe = (cb: () => void) => {
 };
 
 /**
- * Sun/moon button. The site opens in the light theme, whatever the device setting,
+ * Sun/moon button. The site opens in the dark theme, whatever the device setting,
  * until the visitor picks one, then remembers their pick on this device.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {

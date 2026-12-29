@@ -35,6 +35,8 @@ export const drift = (flow: HTMLElement, t: number) => {
 export function startStory<S extends StoryScene>(opts: {
   root: HTMLElement;
   canvas: HTMLCanvasElement;
+  /** The part that sticks to the screen, when it is more than the canvas's own box. */
+  sticky?: HTMLElement;
   /** Loads the 3D code and builds the scene. `coarse` is true on touch screens, which get lighter settings. */
   load: (canvas: HTMLCanvasElement, coarse: boolean) => Promise<S>;
   /** Near the top of the page: hold the 3D back until the page has opened and is "idle", or for a few seconds, or the first scroll ("later"). */
@@ -73,7 +75,7 @@ export function startStory<S extends StoryScene>(opts: {
   };
   const measure = () => {
     top = root.getBoundingClientRect().top + window.scrollY;
-    span = root.offsetHeight - stage.offsetHeight;
+    span = root.offsetHeight - (opts.sticky ?? stage).offsetHeight;
     lead = Math.max(0, opts.lead?.() ?? 0);
   };
   const size = () => {

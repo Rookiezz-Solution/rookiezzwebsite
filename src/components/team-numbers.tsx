@@ -1,4 +1,5 @@
 import { clients, stats, team } from "@/content/site";
+import { GlassBall } from "./glass-ball";
 import { ArrowButton } from "./story-parts";
 import "./team-numbers.css";
 
@@ -36,12 +37,14 @@ export function TeamNumbers() {
             <div key={s.label} data-reveal style={{ "--d": `${60 * i}ms` } as React.CSSProperties}>
               <dt>{s.label}</dt>
               <dd>{s.value}</dd>
+              {i === stats.length - 1 && <GlassBall size={200} corner="tr" out={[48, 62]} wide />}
             </div>
           ))}
         </dl>
       </div>
 
       <div className="tn-clients">
+        <GlassBall size={150} corner="bl" out={[42, 58]} blue />
         <p>Trusted by</p>
         <Drift>
           {(copy) =>

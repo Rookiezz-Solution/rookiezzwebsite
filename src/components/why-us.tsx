@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { whyUs } from "@/content/site";
+import { GlassBall } from "./glass-ball";
 import { drawings } from "./why-drawings";
 import "./why-us.css";
 
@@ -31,7 +32,8 @@ export function WhyUs() {
             </svg>
           ))}
         </div>
-        <div>
+        <div className="wy-list">
+          <GlassBall size={290} corner="tr" out={[40, 112]} wide />
           {whyUs.map((w, i) => (
             <details
               key={w.title}
