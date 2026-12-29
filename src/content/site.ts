@@ -46,6 +46,18 @@ export const footerCompany = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** The home page's own footer. Its services come from serviceList. */
+export const homeFooter = [
+  {
+    title: "Company",
+    links: footerCompany.filter((l) => l.href !== "/areas-we-serve"),
+  },
+  {
+    title: "Work",
+    links: [...footerWork, { label: "Areas we serve", href: "/areas-we-serve" }],
+  },
+];
+
 /** The company tagline. Use this constant wherever the tagline appears. */
 export const tagline = "Ignite the Growth";
 
@@ -166,11 +178,33 @@ export const clients: { name: string; logo?: string; w?: number; tall?: boolean 
 ];
 
 export const legal = [
-  { label: "Privacy Policy", href: "/privacy-policy", slug: "privacy-policy", title: "Privacy Policy" },
-  { label: "Terms and Conditions", href: "/terms-and-conditions", slug: "terms-and-conditions", title: "Terms & Conditions" },
-  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
-  { label: "Delivery Policy", href: "/delivery-policy", slug: "delivery-policy", title: "Delivery Policy" },
+  { label: "Privacy Policy", href: "/privacy-policy", short: "Privacy", slug: "privacy-policy", title: "Privacy Policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions", short: "Terms", slug: "terms-and-conditions", title: "Terms & Conditions" },
+  { label: "Cancellation & Refund", href: "/cancellation-refund-policy", short: "Refunds", slug: "cancellation-refund-policy", title: "Cancellation & Refund Policy" },
+  { label: "Delivery Policy", href: "/delivery-policy", short: "Delivery", slug: "delivery-policy", title: "Delivery Policy" },
 ] as const;
+
+/** The Services page. One picture each, in public/services/<slug>.webp (and -sm). The app screens in them show sample data. */
+export const servicesStory = {
+  title: ["Everything your", "business needs", "to grow online."],
+  /** Buttons under the headline: the first service of each kind. */
+  jumps: [
+    { label: "Build", slug: "website-development" },
+    { label: "Brand", slug: "branding" },
+    { label: "Grow", slug: "seo" },
+  ],
+  items: [
+    { slug: "ai-solutions", title: ["AI products", "& solutions"], tags: ["Chatbots", "Document reading", "Automation"] },
+    { slug: "website-development", title: ["Website", "development"], tags: ["Business sites", "Online stores", "Speed"] },
+    { slug: "web-app-development", title: ["Web app", "development"], tags: ["Portals", "Booking systems", "Dashboards"] },
+    { slug: "mobile-app-development", title: ["Mobile apps", "for Android & iOS"], tags: ["Delivery", "Booking", "Field teams"] },
+    { slug: "custom-software", title: ["Custom software", "ERP & CRM"], tags: ["Stock", "Billing", "Accounts"] },
+    { slug: "branding", title: ["Branding", "& identity"], tags: ["Logo", "Brand guide", "Packaging"] },
+    { slug: "seo", title: ["SEO", "& Google Maps"], tags: ["Local search", "Business Profile", "Content"] },
+    { slug: "google-meta-ads", title: ["Google", "& Meta ads"], tags: ["Search ads", "Instagram", "Lead tracking"] },
+    { slug: "video-production", title: ["Video", "production"], tags: ["Reels", "Ad films", "Brand stories"] },
+  ],
+};
 
 export const servicesPage = {
   intro:
@@ -248,15 +282,16 @@ export const about = {
       body: "Platforms for the Municipal Corporation of Ooty and NWWA, and clients from Chennai to the UAE.",
     },
   ],
-  // From the team section of the owner's Netlify build (1 Dec 2026). No photos yet, so initials are shown.
+  // Photos are cut-outs with a clear background in public/team/: Ram's is for the hero, the rest are 600x607
+  // with the head at the top and the shoulders reaching both sides.
   leaders: [
-    { name: "Ram Kishore", role: "Founder & CEO" },
-    { name: "Arthy Prenisha P", role: "Operations Head" },
-    { name: "Aiswarya RK", role: "Development Team" },
-    { name: "Ayisha Banu", role: "Development Team" },
-    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive" },
-    { name: "Praveen Kumar J", role: "Creative Team" },
-    { name: "Shahrukh Khan", role: "Creative Team" },
+    { name: "Ram Kishore", role: "Founder & CEO", tag: "Founder & CEO", photo: "/team/ram.webp" },
+    { name: "Arthy Prenisha P", role: "Operations Head", tag: "Runs operations", photo: "/team/arthy.webp" },
+    { name: "Aiswarya RK", role: "Development Team", tag: "Writes the code", photo: "/team/aiswarya.webp" },
+    { name: "Ayisha Banu", role: "Development Team", tag: "Builds the sites", photo: "/team/ayisha.webp" },
+    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive", tag: "Grows the brands", photo: "/team/preetha.webp" },
+    { name: "Praveen Kumar J", role: "Creative Team", tag: "Cuts the videos", photo: "/team/praveen.webp" },
+    { name: "Shahrukh Khan", role: "Creative Team", tag: "Edits the stories", photo: "/team/shahrukh.webp" },
   ],
 };
 

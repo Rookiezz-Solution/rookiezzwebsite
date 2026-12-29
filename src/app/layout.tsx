@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Quicksand } from "next/font/google";
+import { FooterSwitch } from "@/components/closing";
 import { FaqChat } from "@/components/faq-chat";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
@@ -42,12 +43,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3fa",
+  themeColor: "#0c0516",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${quicksand.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${quicksand.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -56,7 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WorkCursorRoot />
         <SiteHeader />
         <main id="main">{children}</main>
-        <SiteFooter />
+        <FooterSwitch>
+          <SiteFooter />
+        </FooterSwitch>
         <FaqChat />
       </body>
     </html>

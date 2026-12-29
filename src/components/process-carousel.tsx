@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { process, processDetail } from "@/content/site";
 
 /**
- * "How we work": the four stages as cards fanned out in 3D. The active card faces you and glows;
+ * The How we work page: the four stages as cards fanned out in 3D. The active card faces you and glows;
  * its neighbours swing back on either side. Change stage with the arrows, the dots, the keyboard
  * arrows, by swiping, or by clicking a side card.
  */
@@ -68,7 +68,7 @@ export function Process() {
                 zIndex: 10 - abs,
               }}
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#7f3aa1,#5416b5)] font-display text-base font-medium text-white shadow-[0_10px_30px_-8px_rgb(127_58_161/0.8)]">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[linear-gradient(145deg,#7f3aa1,#5416b5)] font-display text-base font-medium text-white shadow-[0_10px_30px_-8px_rgb(127_58_161/0.8)]">
                 {i + 1}
               </span>
               <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em]">{p.title}</h3>

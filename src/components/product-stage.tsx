@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { homeProducts } from "@/content/products";
+import { GlassBall } from "./glass-ball";
 import { followScroll, ramp } from "./scroll-story";
 import { ClinicScreen, RetailScreen } from "./product-screens";
 import { ArrowButton } from "./story-parts";
@@ -46,6 +47,8 @@ export function ProductStage() {
         <div aria-hidden className="ps-glow" />
         <div aria-hidden className="ps-orb" />
         <div className="ps-copy">
+          <GlassBall size={210} corner="tr" out={[72, 80]} radius={32} />
+          <GlassBall size={130} corner="bl" out={[46, 50]} radius={32} blue />
           <h2 id="products-title">
             {homeProducts.label}{" "}
             <span aria-hidden>
