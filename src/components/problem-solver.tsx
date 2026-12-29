@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { appIcons, problems, type Problem } from "@/content/solutions";
+import { EnquireButtons } from "./enquire";
 import { LooseBall } from "./glass-ball";
 import "./problem-solver.css";
 
@@ -97,6 +98,7 @@ function Fix({ p }: { p: Problem }) {
           ))}
         </ul>
         {p.result && !onPicture && <Result r={p.result} />}
+        <EnquireButtons label="Talk to us about this" message={`Hi Rookiezz, this sounds like my business: "${p.problem}". Can we talk?`} />
       </div>
       <Picture p={p}>{p.result && onPicture ? <Result r={p.result} /> : <p>{p.image?.caption}</p>}</Picture>
     </div>

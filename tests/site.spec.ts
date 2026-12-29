@@ -66,7 +66,7 @@ test("the team section shows the numbers and each client once to screen readers"
   const team = page.locator(".tn");
   await expect(team.locator("dd")).toHaveText(["1L+", "150+", "10+", "2+"]);
   await expect(team.getByRole("img", { name: "Raji Fancy", exact: true })).toHaveCount(1);
-  await expect(team.getByRole("link", { name: "Meet the team" })).toHaveAttribute("href", "/about/");
+  await expect(team.getByRole("link", { name: "Read our story" })).toHaveAttribute("href", "/about/#our-name");
 });
 
 test("reduced motion keeps hero cards still while scrolling", async ({ page }) => {
@@ -84,7 +84,7 @@ test("contact form requires the key fields", async ({ page }) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: "Send enquiry" }).click();
   const invalid = await page.evaluate(() => document.querySelectorAll("form :invalid").length);
-  expect(invalid).toBeGreaterThanOrEqual(5);
+  expect(invalid).toBe(3); // name, phone and message
   await expect(page.getByLabel("Your name")).toBeFocused();
 });
 
@@ -94,10 +94,23 @@ test("contact form shows the email fallback if sending fails", async ({ page }) 
   await page.getByLabel("Your name").fill("Test Person");
   await page.getByLabel("Email").fill("test@example.com");
   await page.getByLabel("Phone or WhatsApp").fill("9999999999");
-  await page.getByLabel("What do you need?").selectOption("Website");
-  await page.getByLabel("Tell us about your project").fill("Testing the form");
+  await page.getByLabel("Service (optional)").selectOption("Website");
+  await page.getByLabel("What do you need?").fill("Testing the form");
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "didn" })).toContainText("sales@rookiezzsolutions.com");
+});
+
+test("phone bar offers WhatsApp and Call from the second screen, and leaves at the contact panel", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone only");
+  await page.goto("/work");
+  const bar = page.locator(".pb");
+  await expect(bar).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2));
+  await expect(bar.getByRole("link", { name: "WhatsApp" })).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+919894501379");
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(bar).toBeHidden();
 });
 
 test("phone menu opens and closes", async ({ page, isMobile }) => {
@@ -211,6 +224,27 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
 });
 
+test("the words on the latest work cards stay inside their card", async ({ page }) => {
+  await page.goto("/");
+  for (const [width, height] of [[1362, 560], [1362, 620], [1362, 768], [390, 844], [320, 640]]) {
+    await page.setViewportSize({ width, height });
+    const outside = await page.locator(".cs-card").evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const text = card.querySelector(".cs-text")!;
+        const edge = text.getBoundingClientRect().right - parseFloat(getComputedStyle(text).paddingRight) + 1;
+        return [...text.querySelectorAll("strong, b, small")]
+          .filter((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getBoundingClientRect().right > edge;
+          })
+          .map((el) => el.textContent);
+      }),
+    );
+    expect(outside, `at ${width}x${height}`).toEqual([]);
+  }
+});
+
 test("the latest work row moves sideways and reaches every case study", async ({ page, isMobile }) => {
   await page.goto("/");
   const row = page.locator(".cs-row");
@@ -226,17 +260,30 @@ test("the latest work row moves sideways and reaches every case study", async ({
   await expect(page.locator(".cs-bar i")).toHaveCSS("transform", /matrix\((1|0\.99\d*), 0, 0, 1, 0, 0\)/);
 });
 
-test("the products section turns from the clinic system to the retail one", async ({ page }) => {
+test("the products section shows both rooms, with nothing over the buttons", async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 1366, height: 600 }); // a short window once put a switch over the buttons
   await page.goto("/");
-  const stage = page.locator(".ps");
-  await stage.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
-  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveAttribute("href", /\/products\/clinic-management/);
-  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toHaveCount(0);
-  const retail = stage.getByRole("button", { name: "Retail ERP" });
-  await retail.click();
-  await expect(retail).toHaveAttribute("aria-pressed", "true");
-  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toBeVisible();
-  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveCount(0);
+  const section = page.locator(".rm");
+  for (const [name, href] of [
+    ["See Clinic Management", /\/products\/clinic-management/],
+    ["Create an account", /cms\.rookiezzsolutions\.com\/signup/],
+    ["See Retail ERP", /\/products\/retail-erp/],
+    ["Try the live demo", /erp-for-retail-business/],
+  ] as const) {
+    const link = section.getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", href);
+    await link.click({ trial: true }); // fails if anything covers it
+  }
+  await expect(section.getByRole("img")).toHaveCount(2);
+});
+
+test("the product rooms are plain pictures with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const room = page.locator(".rm-room").first();
+  await room.scrollIntoViewIfNeeded();
+  await expect.poll(() => room.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".rm")).not.toHaveClass(/is-live/);
 });
 
 test("the websites fly past, can be reached by keyboard, and end at the work page", async ({ page }) => {

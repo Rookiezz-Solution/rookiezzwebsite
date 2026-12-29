@@ -142,37 +142,36 @@ body:has(.home-glass)::before {
 /* The glass itself. */
 .home-glass .glass,
 .home-glass .work-card,
-.home-glass :is(.tn-stats > div, .tn-clients, .pp-list > li, .cs-card, .ps-copy, .tw-head, .wy-card, .wy-list) {
+.home-glass :is(.tn-stats > div, .tn-clients, .pp-list > li, .cs-card, .tw-head, .wy-card, .wy-list) {
   border: 1px solid var(--hg-edge);
   background: var(--hg-fill);
   box-shadow: var(--hg-shadow);
 }
 
-.home-glass :is(.glass, .tn-stats > div, .tn-clients, .ps-copy, .wy-list) {
+.home-glass :is(.glass, .tn-stats > div, .tn-clients, .wy-list) {
   position: relative;
   isolation: isolate;
 }
 
 /* The sections let the four-colour blend through instead of painting their own page colour. */
-.home-glass :is(.tn, .pp, .cs-pin, .ps, .tw, .wy, .hw) {
+.home-glass :is(.tn, .pp, .cs-pin, .rm, .tw, .wy, .hw) {
   isolation: isolate;
 }
 .home-glass :is(.tn, .pp)::before,
 .home-glass .cs-pin::before {
   background: none;
 }
-:root body .home-glass :is(.tn, .pp, .cs, .ps, .tw, .wy) {
+:root body .home-glass :is(.tn, .pp, .cs, .rm, .tw, .wy) {
   --tn-muted: var(--color-muted);
   --pp-muted: var(--color-muted);
   --cs-muted: var(--color-muted);
-  --ps-muted: var(--color-muted);
+  --rm-muted: var(--color-muted);
   --tw-muted: var(--color-muted);
   --wy-muted: var(--color-muted);
   --pp-line: var(--hg-line);
   --wy-line: var(--hg-line);
 }
-.home-glass .cs,
-.home-glass .ps-stage {
+.home-glass .cs {
   background: none;
 }
 
@@ -216,11 +215,7 @@ body:has(.home-glass)::before {
   padding-bottom: 6px;
 }
 
-/* Products and websites: the words sit on a panel */
-.home-glass .ps-copy {
-  padding: 22px 20px 24px;
-  border-radius: 32px;
-}
+/* Websites: the words sit on a panel */
 .home-glass .tw-head {
   isolation: isolate;
   width: max-content;
@@ -291,23 +286,11 @@ body:has(.home-glass) .sh-pill ul {
   .home-glass :is(.tn-stats > div, .tn-clients, .wy-list, .glass:not(button)) {
     border-radius: 21px;
   }
-  .home-glass .ps-copy {
-    border-radius: 24px;
-  }
   .home-glass .tw-head {
     border-radius: 30px;
   }
   .home-glass .tn-clients {
     margin-top: 12px;
-  }
-}
-@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  .home-glass .ps-copy {
-    position: absolute;
-    width: max-content;
-    max-width: 42vw;
-    margin-left: -14px;
-    padding: clamp(22px, 3.2svh, 34px) 34px clamp(24px, 3.6svh, 38px);
   }
 }
 

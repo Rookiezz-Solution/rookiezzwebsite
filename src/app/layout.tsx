@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Quicksand } from "next/font/google";
 import { FooterSwitch } from "@/components/closing";
 import { FaqChat } from "@/components/faq-chat";
+import { PhoneBar } from "@/components/phone-bar";
 import { RevealRoot } from "@/components/reveal";
 import { SiteFooter } from "@/components/sections";
 import { SiteHeader } from "@/components/site-header";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     siteName: "Rookiezz Solutions",
     title: "Rookiezz Solutions: Ignite the Growth",
     description:
-      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai.",
+      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one team in Chennai.",
     type: "website",
     locale: "en_IN",
   },
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Rookiezz Solutions: Ignite the Growth",
     description:
-      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one senior team in Chennai.",
+      "Websites, web and mobile apps, CRM and ERP software, and digital marketing, built by one team in Chennai.",
   },
 };
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <FooterSwitch>
           <SiteFooter />
         </FooterSwitch>
+        <PhoneBar />
         <FaqChat />
       </body>
     </html>

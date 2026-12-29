@@ -64,7 +64,7 @@ export const tagline = "Ignite the Growth";
 export const hero = {
   eyebrow: tagline,
   title: ["Build the software", "your business runs on."],
-  sub: "Websites, apps, CRM and ERP, planned and built by one senior team in Chennai.",
+  sub: "Websites, apps, CRM and ERP, planned and built by one team in Chennai.",
   primary: { label: "See our work", href: "/work" },
 };
 
@@ -252,14 +252,27 @@ export const about = {
   intro:
     "Rookiezz Solutions is an IT company in Chennai, Tamil Nadu. We build websites, apps and custom software for startups, small businesses and enterprises, and help them grow with branding and digital marketing.",
   body: [
-    "We work with businesses across Tamil Nadu, in Chennai, Coimbatore, Madurai, Trichy, Nagercoil, Salem and beyond, and with clients in India and abroad.",
+    "We work with businesses in Chennai, across Tamil Nadu, all over India and beyond.",
     "What sets us apart is a focus on useful, outcome-driven work: mobile-friendly websites for local companies, marketing that brings real enquiries, and ERP that saves teams hours every week.",
   ],
+  // The founder's own words (owner, 29 Dec 2026): keep them exactly as they are.
+  quote: {
+    lines: ["We see beyond today's possibilities.", "We create what tomorrow demands.", "We build what the future remembers."],
+    by: "Founder, Rookiezz Solutions",
+  },
+  // The story of the name, as Ram told it (owner, 29 Dec 2026).
+  name: {
+    body: [
+      "It began with a college project. Ram and the team were noobies, and nobody expects much from noobies. So they turned it into a team name: Professional Rookies.",
+      "They joked that rookies are lazy. In practice, it meant they always looked for the easier way to get something done, and that is how they found their solutions.",
+      "When Ram started the company, the name came too. Rookiezz brings the fresh eyes. Solutions is what you get.",
+    ],
+  },
   timeline: [
     {
       date: "2023",
       title: "The transition",
-      body: "After years of building together as students under the name Professional Rookiezz, we each joined the corporate world to learn how real products and teams work.",
+      body: "After years of building together as students under the name Professional Rookies, we each joined the corporate world to learn how real products and teams work.",
     },
     {
       date: "19 Mar 2024",
@@ -421,10 +434,10 @@ export const latestWork: {
 
 /** Home page: who we are, above the numbers and client logos. */
 export const team = {
-  label: "About Rookiezz",
-  title: ["One Chennai team.", "From idea to growth."],
-  body: "We’re designers and engineers who plan, build and grow websites, apps and software. You talk to the people who do the work.",
-  link: { label: "Meet the team", href: "/about" },
+  label: "The story behind our name",
+  title: ["We started as rookies.", "We kept the name."],
+  body: "Our college project team called itself Professional Rookies: noobies who always looked for the easier way. Today that is how we plan, build and grow websites, apps and software for you.",
+  link: { label: "Read our story", href: "/about#our-name" },
 };
 
 /**

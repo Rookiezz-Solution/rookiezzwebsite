@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const SIZE = 144;
+const SIZE = 72;
 
 /** How far each point of the lens looks towards its middle, as the red and green of a picture: strongest near the rim. */
 function bend() {
@@ -68,7 +68,7 @@ export function HeroLens() {
       <svg aria-hidden width="0" height="0" className="absolute">
         <filter id="hx-bend" x="0" y="0" width={SIZE} height={SIZE} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feImage ref={map} x="0" y="0" width={SIZE} height={SIZE} result="bend" />
-          <feDisplacementMap in="SourceGraphic" in2="bend" scale="30" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="bend" scale="15" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
       <div ref={lens} aria-hidden className="hx-lens" />
