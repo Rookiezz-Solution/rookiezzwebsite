@@ -303,7 +303,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
 // REVIEW: roles are examples. Replace with the roles you're actually hiring for.
 export const careers = {
   intro:
-    "We're a small, senior team in Navalur, Chennai, building software for city halls, NGOs and growing businesses. We like people who learn fast, care about details and stay with a project after launch.",
+    "We're a small team in Navalur, Chennai, building software for city halls, NGOs and growing businesses. We like people who learn fast, care about details and stay with a project after launch.",
   perks: [
     { title: "Real projects", body: "Work on platforms used by thousands of people, not demo apps." },
     { title: "Learn from founders", body: "Sit next to the people who plan, design and build every project." },

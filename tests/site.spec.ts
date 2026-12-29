@@ -66,7 +66,7 @@ test("the team section shows the numbers and each client once to screen readers"
   const team = page.locator(".tn");
   await expect(team.locator("dd")).toHaveText(["1L+", "150+", "10+", "2+"]);
   await expect(team.getByRole("img", { name: "Raji Fancy", exact: true })).toHaveCount(1);
-  await expect(team.getByRole("link", { name: "Meet the team" })).toHaveAttribute("href", "/about/");
+  await expect(team.getByRole("link", { name: "Read our story" })).toHaveAttribute("href", "/about/#our-name");
 });
 
 test("reduced motion keeps hero cards still while scrolling", async ({ page }) => {

@@ -5,7 +5,7 @@ import { PhotoStrip } from "@/components/motion-blocks";
 import { ContactCta } from "@/components/sections";
 import { Arrow, TextLink } from "@/components/ui";
 import { WhyUs } from "@/components/why-us";
-import { about, clients, googleReviews, stats, stripPhotos } from "@/content/site";
+import { about, clients, googleReviews, stripPhotos } from "@/content/site";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -52,15 +52,42 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Rookiezz in numbers" className={`${container} ab-stats-wrap`}>
-        <dl className="ab-stats">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
+      <section aria-label="A word from our founder" className={`${container} ab-quote-wrap`}>
+        <figure className="ab-quote">
+          <blockquote>
+            {about.quote.lines.map((l) => (
+              <p key={l}>{l}</p>
+            ))}
+          </blockquote>
+          <figcaption>— {about.quote.by}</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="story-title" className="ab-story">
+        <div id="our-name" className={`${container} ab-name`}>
+          <h2 data-reveal className="ab-h2">
+            Why we are called <em>Rookiezz</em>
+          </h2>
+          <div data-reveal style={d(80)}>
+            {about.name.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+        <div className={container}>
+          <h2 id="story-title" data-reveal className="ab-h2 ab-center">
+            How we got <em>here</em>
+          </h2>
+          <ol>
+            {about.timeline.map((t, i) => (
+              <li key={t.title} data-reveal style={d(60 * i)}>
+                <p className="ab-date">{t.date}</p>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section aria-labelledby="team-title" className="ab-team">
@@ -125,23 +152,6 @@ export default function AboutPage() {
         </div>
         <div className="ab-strip">
           <PhotoStrip photos={stripPhotos} />
-        </div>
-      </section>
-
-      <section aria-labelledby="story-title" className="ab-story">
-        <div className={container}>
-          <h2 id="story-title" data-reveal className="ab-h2 ab-center">
-            How we got <em>here</em>
-          </h2>
-          <ol>
-            {about.timeline.map((t, i) => (
-              <li key={t.title} data-reveal style={d(60 * i)}>
-                <p className="ab-date">{t.date}</p>
-                <h3>{t.title}</h3>
-                <p>{t.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
