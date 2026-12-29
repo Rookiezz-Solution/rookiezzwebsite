@@ -211,6 +211,27 @@ test("the hero's 3D starts, follows the theme, and hands over to the next sectio
   await expect(roof.locator(".st-stage")).toHaveCSS("transform", "none", { timeout: 15_000 });
 });
 
+test("the words on the latest work cards stay inside their card", async ({ page }) => {
+  await page.goto("/");
+  for (const [width, height] of [[1362, 560], [1362, 620], [1362, 768], [390, 844], [320, 640]]) {
+    await page.setViewportSize({ width, height });
+    const outside = await page.locator(".cs-card").evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const text = card.querySelector(".cs-text")!;
+        const edge = text.getBoundingClientRect().right - parseFloat(getComputedStyle(text).paddingRight) + 1;
+        return [...text.querySelectorAll("strong, b, small")]
+          .filter((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getBoundingClientRect().right > edge;
+          })
+          .map((el) => el.textContent);
+      }),
+    );
+    expect(outside, `at ${width}x${height}`).toEqual([]);
+  }
+});
+
 test("the latest work row moves sideways and reaches every case study", async ({ page, isMobile }) => {
   await page.goto("/");
   const row = page.locator(".cs-row");
