@@ -19,26 +19,6 @@ const script = Kristi({ variable: "--font-ab-script", subsets: ["latin"], weight
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-type Person = (typeof about.leaders)[number];
-
-/** A cut-out photo standing in its frame, or a marked outline until the real photo is added. */
-function Portrait({ person, priority = false }: { person: Person; priority?: boolean }) {
-  if (person.photo) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img className="ab-person" src={person.photo} alt={`${person.name}, ${person.role}`} loading={priority ? "eager" : "lazy"} />
-    );
-  }
-  return (
-    <div className="ab-person ab-person-empty">
-      <svg aria-hidden viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet">
-        <path d="M200 28c42 0 70 32 70 80 0 38-15 71-36 88v26c0 13 8 20 22 25l66 22c44 15 66 46 66 92v79H12v-79c0-46 22-77 66-92l66-22c14-5 22-12 22-25v-26c-21-17-36-50-36-88 0-48 28-80 70-80Z" />
-      </svg>
-      <p>Photo coming soon</p>
-    </div>
-  );
-}
-
 const [ceo, ...team] = about.leaders;
 
 // Three written reviews, led by the one that mentions Ram and the team by name.
@@ -62,7 +42,8 @@ export default function AboutPage() {
           <div className="ab-ceo">
             <span aria-hidden className="ab-shape ab-shape-back" />
             <span aria-hidden className="ab-shape ab-shape-hook" />
-            <Portrait person={ceo} priority />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="ab-person" src={ceo.photo} alt={`${ceo.name}, ${ceo.role}`} width={760} height={928} fetchPriority="high" />
             <p className="ab-ceo-name">
               <strong>{ceo.name}</strong>
               {ceo.role}
@@ -92,7 +73,8 @@ export default function AboutPage() {
             {team.map((p, i) => (
               <li key={p.name} data-reveal style={d(60 * (i % 3))}>
                 <div className="ab-card">
-                  <Portrait person={p} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="ab-person" src={p.photo} alt={`${p.name}, ${p.role}`} width={600} height={607} loading="lazy" />
                   <span className="ab-tag">{p.tag}</span>
                 </div>
                 <h3>{p.name}</h3>

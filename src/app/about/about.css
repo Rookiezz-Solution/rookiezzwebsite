@@ -180,24 +180,26 @@
 
 .ab-ceo {
   position: relative;
-  height: clamp(420px, 44vw, 620px);
+  height: clamp(420px, 42vw, 590px);
+}
+/* The photo is as wide as the light panel behind it, so only the hair rises above the top edge. */
+.ab-ceo .ab-person,
+.ab-shape-back {
+  position: absolute;
+  bottom: 0;
+  left: 14%;
+  width: 72%;
 }
 .ab-ceo .ab-person {
-  position: absolute;
-  inset: 24px 0 0;
-  width: 100%;
-  height: calc(100% - 24px);
-  object-fit: contain;
-  object-position: bottom;
+  height: auto;
 }
 .ab-shape-back {
-  inset: 15% 14% 22% 16%;
-  border-radius: 56px;
-  background: linear-gradient(160deg, #cdbfe2, #7f6aa8);
-  opacity: 0.55;
+  aspect-ratio: 760 / 830;
+  border-radius: 48px 48px 0 0;
+  background: linear-gradient(170deg, #ffffff, #d9c3ec);
 }
 .ab-shape-hook {
-  right: -2%;
+  right: 0;
   bottom: 6%;
   width: 34%;
   height: 38%;
@@ -207,8 +209,8 @@
 .ab-ceo-name {
   position: absolute;
   z-index: 2;
-  left: 0;
-  bottom: 20%;
+  left: 3%;
+  bottom: 12%;
   padding: 12px 18px;
   rotate: -5deg;
   border-radius: 6px;
@@ -220,33 +222,6 @@
   display: block;
   font-size: 19px;
   font-weight: 600;
-}
-
-/* Placeholder until a real photo is set in site.ts */
-.ab-person-empty {
-  display: grid;
-}
-.ab-person-empty > * {
-  grid-area: 1 / 1;
-}
-.ab-person-empty svg {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: visible;
-}
-.ab-person-empty path {
-  fill: #2a1a55;
-  stroke: var(--lilac);
-  stroke-width: 2;
-  stroke-dasharray: 9 8;
-}
-.ab-person-empty p {
-  align-self: end;
-  justify-self: center;
-  margin-bottom: 13%;
-  font-size: 15px;
-  color: var(--on-dark);
 }
 
 /* Numbers card, overlapping the hero's slanted edge */
@@ -301,38 +276,29 @@
 .ab-team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 72px 28px;
-  margin-top: 88px;
+  gap: 72px 36px;
+  max-width: 1040px;
+  margin: 88px auto 0;
 }
 .ab-card {
   position: relative;
-  aspect-ratio: 1 / 0.92;
+  aspect-ratio: 600 / 552;
   border-radius: 24px;
-  background:
-    radial-gradient(90% 90% at 100% 100%, var(--violet), transparent 75%),
-    radial-gradient(70% 70% at 0% 0%, rgb(127 58 161 / 0.8), transparent 75%),
-    var(--indigo);
+  background: #ffffff;
+  box-shadow: var(--card-shadow);
 }
-/* The person is a little taller than the card, so the head breaks out of the top edge. */
+/* The photo is a little taller than the card, so the hair breaks out of the top edge. */
 .ab-card .ab-person {
   position: absolute;
-  inset: auto 0 0;
+  bottom: 0;
   width: 100%;
-  height: 110%;
-  object-fit: contain;
-  object-position: bottom;
+  height: auto;
   border-radius: 0 0 24px 24px;
-  overflow: hidden;
-  transform-origin: bottom;
-  transition: transform 0.4s var(--ease-out-soft);
-}
-.ab-card .ab-person-empty svg {
-  overflow: hidden;
 }
 .ab-tag {
   position: absolute;
   left: -10px;
-  top: 46%;
+  bottom: 9%;
   padding: 7px 13px;
   rotate: -6deg;
   border-radius: 4px;
@@ -345,13 +311,7 @@
 .ab-team-grid li:nth-child(even) .ab-tag {
   left: auto;
   right: -10px;
-  top: 58%;
   rotate: 5deg;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ab-card:hover .ab-person {
-    transform: scale(1.03);
-  }
 }
 .ab-team h3,
 .ab-story h3 {
@@ -618,7 +578,17 @@
     padding-block: 40px 16px;
   }
   .ab-ceo {
-    height: 400px;
+    height: 0;
+    padding-top: 108%;
+  }
+  .ab-ceo .ab-person,
+  .ab-shape-back {
+    left: 7%;
+    width: 86%;
+  }
+  .ab-ceo-name {
+    left: 0;
+    bottom: 5%;
   }
   .ab-stats dt {
     font-size: 15px;
@@ -630,22 +600,20 @@
     gap: 48px 16px;
     margin-top: 64px;
   }
-  .ab-card,
-  .ab-card .ab-person {
+  .ab-card {
     border-radius: 16px;
+  }
+  .ab-card .ab-person {
+    border-radius: 0 0 16px 16px;
   }
   .ab-tag {
     left: -6px;
+    bottom: 6%;
     padding: 5px 9px;
     font-size: 13px;
   }
   .ab-team-grid li:nth-child(even) .ab-tag {
-    top: 48%;
     right: -6px;
-  }
-  .ab-card .ab-person-empty p {
-    margin-bottom: 8%;
-    font-size: 13px;
   }
   .ab-team h3 {
     margin-top: 16px;

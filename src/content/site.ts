@@ -271,18 +271,17 @@ export const about = {
       body: "Platforms for the Municipal Corporation of Ooty and NWWA, and clients from Chennai to the UAE.",
     },
   ],
-  // From the team section of the owner's Netlify build (1 Dec 2026). To add a photo, put a cut-out picture
-  // (transparent background, head and shoulders) in public/team/ and set photo: "/team/name.webp".
-  // Anyone without a photo gets a marked placeholder.
+  // Photos are cut-outs with a clear background in public/team/: Ram's is for the hero, the rest are 600x607
+  // with the head at the top and the shoulders reaching both sides.
   leaders: [
-    { name: "Ram Kishore", role: "Founder & CEO", tag: "Founder & CEO" },
-    { name: "Arthy Prenisha P", role: "Operations Head", tag: "Runs operations" },
-    { name: "Aiswarya RK", role: "Development Team", tag: "Writes the code" },
-    { name: "Ayisha Banu", role: "Development Team", tag: "Builds the sites" },
-    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive", tag: "Grows the brands" },
-    { name: "Praveen Kumar J", role: "Creative Team", tag: "Cuts the videos" },
-    { name: "Shahrukh Khan", role: "Creative Team", tag: "Edits the stories" },
-  ] as { name: string; role: string; tag: string; photo?: string }[],
+    { name: "Ram Kishore", role: "Founder & CEO", tag: "Founder & CEO", photo: "/team/ram.webp" },
+    { name: "Arthy Prenisha P", role: "Operations Head", tag: "Runs operations", photo: "/team/arthy.webp" },
+    { name: "Aiswarya RK", role: "Development Team", tag: "Writes the code", photo: "/team/aiswarya.webp" },
+    { name: "Ayisha Banu", role: "Development Team", tag: "Builds the sites", photo: "/team/ayisha.webp" },
+    { name: "Preetha Rabin", role: "Digital Marketing & Business Growth Executive", tag: "Grows the brands", photo: "/team/preetha.webp" },
+    { name: "Praveen Kumar J", role: "Creative Team", tag: "Cuts the videos", photo: "/team/praveen.webp" },
+    { name: "Shahrukh Khan", role: "Creative Team", tag: "Edits the stories", photo: "/team/shahrukh.webp" },
+  ],
 };
 
 export const serviceOptions = [
