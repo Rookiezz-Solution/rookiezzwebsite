@@ -84,7 +84,7 @@ test("contact form requires the key fields", async ({ page }) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: "Send enquiry" }).click();
   const invalid = await page.evaluate(() => document.querySelectorAll("form :invalid").length);
-  expect(invalid).toBeGreaterThanOrEqual(5);
+  expect(invalid).toBe(3); // name, phone and message
   await expect(page.getByLabel("Your name")).toBeFocused();
 });
 
@@ -94,10 +94,23 @@ test("contact form shows the email fallback if sending fails", async ({ page }) 
   await page.getByLabel("Your name").fill("Test Person");
   await page.getByLabel("Email").fill("test@example.com");
   await page.getByLabel("Phone or WhatsApp").fill("9999999999");
-  await page.getByLabel("What do you need?").selectOption("Website");
-  await page.getByLabel("Tell us about your project").fill("Testing the form");
+  await page.getByLabel("Service (optional)").selectOption("Website");
+  await page.getByLabel("What do you need?").fill("Testing the form");
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "didn" })).toContainText("sales@rookiezzsolutions.com");
+});
+
+test("phone bar offers WhatsApp and Call from the second screen, and leaves at the contact panel", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone only");
+  await page.goto("/work");
+  const bar = page.locator(".pb");
+  await expect(bar).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2));
+  await expect(bar.getByRole("link", { name: "WhatsApp" })).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+919894501379");
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(bar).toBeHidden();
 });
 
 test("phone menu opens and closes", async ({ page, isMobile }) => {

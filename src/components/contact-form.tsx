@@ -8,6 +8,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 const field =
   "mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-hair-strong focus:border-brand focus:outline-none focus-visible:outline-none";
 const label = "text-sm font-medium";
+const optional = <span className="font-normal text-muted">(optional)</span>;
 
 /** Where enquiries are emailed. FormSubmit (free) forwards each one to this inbox. */
 const ENDPOINT = `https://formsubmit.co/ajax/${contact.emails[0]}`;
@@ -62,31 +63,25 @@ export function ContactForm() {
           <input name="name" required autoComplete="name" className={field} />
         </label>
         <label className={label}>
-          Company <span className="font-normal text-muted">(optional)</span>
-          <input name="company" autoComplete="organization" className={field} />
-        </label>
-        <label className={label}>
-          Email
-          <input name="email" type="email" required autoComplete="email" className={field} />
-        </label>
-        <label className={label}>
           Phone or WhatsApp
           <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={field} />
         </label>
         <label className={`${label} sm:col-span-2`}>
           What do you need?
-          <select name="service" required defaultValue="" className={`${field} appearance-none`}>
-            <option value="" disabled>
-              Choose a service
-            </option>
+          <textarea name="message" required rows={4} className={`${field} resize-y`} />
+        </label>
+        <label className={label}>
+          Email {optional}
+          <input name="email" type="email" autoComplete="email" className={field} />
+        </label>
+        <label className={label}>
+          Service {optional}
+          <select name="service" defaultValue="" className={`${field} appearance-none`}>
+            <option value="">Not sure yet</option>
             {serviceOptions.map((o) => (
               <option key={o}>{o}</option>
             ))}
           </select>
-        </label>
-        <label className={`${label} sm:col-span-2`}>
-          Tell us about your project
-          <textarea name="message" required rows={5} className={`${field} resize-y`} />
         </label>
       </div>
 

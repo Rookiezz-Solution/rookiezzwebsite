@@ -8,6 +8,7 @@ import {
   siteShot,
   siteThumb,
 } from "@/content/solutions";
+import { EnquireButtons } from "./enquire";
 import { TiltShot } from "./tilt-shot";
 import { caseStudyDetails, serviceList, type Service } from "@/content/pages";
 import {
@@ -249,6 +250,9 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
           <p data-reveal style={d(200)} className="mt-6 max-w-3xl text-[clamp(20px,2vw,28px)] leading-snug tracking-[-0.01em]">
             {card.type}: {card.metric} {card.metricLabel}.
           </p>
+          <div data-reveal style={d(260)} className="mt-9">
+            <EnquireButtons message={`Hi Rookiezz, I read the ${detail.client} case study and I have a similar project.`} />
+          </div>
         </div>
       </section>
 
