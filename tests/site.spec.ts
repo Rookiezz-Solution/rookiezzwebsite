@@ -247,17 +247,30 @@ test("the latest work row moves sideways and reaches every case study", async ({
   await expect(page.locator(".cs-bar i")).toHaveCSS("transform", /matrix\((1|0\.99\d*), 0, 0, 1, 0, 0\)/);
 });
 
-test("the products section turns from the clinic system to the retail one", async ({ page }) => {
+test("the products section shows both rooms, with nothing over the buttons", async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 1366, height: 600 }); // a short window once put a switch over the buttons
   await page.goto("/");
-  const stage = page.locator(".ps");
-  await stage.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
-  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveAttribute("href", /\/products\/clinic-management/);
-  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toHaveCount(0);
-  const retail = stage.getByRole("button", { name: "Retail ERP" });
-  await retail.click();
-  await expect(retail).toHaveAttribute("aria-pressed", "true");
-  await expect(stage.getByRole("link", { name: "See Retail ERP" })).toBeVisible();
-  await expect(stage.getByRole("link", { name: "See Clinic Management" })).toHaveCount(0);
+  const section = page.locator(".rm");
+  for (const [name, href] of [
+    ["See Clinic Management", /\/products\/clinic-management/],
+    ["Create an account", /cms\.rookiezzsolutions\.com\/signup/],
+    ["See Retail ERP", /\/products\/retail-erp/],
+    ["Try the live demo", /erp-for-retail-business/],
+  ] as const) {
+    const link = section.getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", href);
+    await link.click({ trial: true }); // fails if anything covers it
+  }
+  await expect(section.getByRole("img")).toHaveCount(2);
+});
+
+test("the product rooms are plain pictures with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const room = page.locator(".rm-room").first();
+  await room.scrollIntoViewIfNeeded();
+  await expect.poll(() => room.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".rm")).not.toHaveClass(/is-live/);
 });
 
 test("the websites fly past, can be reached by keyboard, and end at the work page", async ({ page }) => {
