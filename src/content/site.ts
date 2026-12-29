@@ -241,9 +241,14 @@ export const about = {
   intro:
     "Rookiezz Solutions is an IT company in Chennai, Tamil Nadu. We build websites, apps and custom software for startups, small businesses and enterprises, and help them grow with branding and digital marketing.",
   body: [
-    "We work with businesses across Tamil Nadu, in Chennai, Coimbatore, Madurai, Trichy, Nagercoil, Salem and beyond, and with clients in India and abroad.",
+    "We work with businesses in Chennai, across Tamil Nadu, all over India and beyond.",
     "What sets us apart is a focus on useful, outcome-driven work: mobile-friendly websites for local companies, marketing that brings real enquiries, and ERP that saves teams hours every week.",
   ],
+  // The founder's own words (owner, 29 Dec 2026): keep them exactly as they are.
+  quote: {
+    lines: ["We see beyond today's possibilities.", "We create what tomorrow demands.", "We build what the future remembers."],
+    by: "Founder, Rookiezz Solutions",
+  },
   // The story of the name, as Ram told it (owner, 29 Dec 2026).
   name: {
     body: [

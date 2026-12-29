@@ -5,7 +5,7 @@ import { PhotoStrip } from "@/components/motion-blocks";
 import { ContactCta } from "@/components/sections";
 import { Arrow, TextLink } from "@/components/ui";
 import { WhyUs } from "@/components/why-us";
-import { about, clients, googleReviews, stats, stripPhotos } from "@/content/site";
+import { about, clients, googleReviews, stripPhotos } from "@/content/site";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -52,15 +52,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Rookiezz in numbers" className={`${container} ab-stats-wrap`}>
-        <dl className="ab-stats">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
+      <section aria-label="A word from our founder" className={`${container} ab-quote-wrap`}>
+        <figure className="ab-quote">
+          <blockquote>
+            {about.quote.lines.map((l) => (
+              <p key={l}>{l}</p>
+            ))}
+          </blockquote>
+          <figcaption>— {about.quote.by}</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="story-title" className="ab-story">
