@@ -247,7 +247,7 @@ export const about = {
   // The story of the name, as Ram told it (owner, 29 Dec 2026).
   name: {
     body: [
-      "It began with a college project. Ram and the team were noobies, and nobody expects much from noobies. So they claimed the word for themselves and called the team Professional Rookies.",
+      "It began with a college project. Ram and the team were noobies, and nobody expects much from noobies. So they turned it into a team name: Professional Rookies.",
       "They joked that rookies are lazy. In practice, it meant they always looked for the easier way to get something done, and that is how they found their solutions.",
       "When Ram started the company, the name came too. Rookiezz brings the fresh eyes. Solutions is what you get.",
     ],
