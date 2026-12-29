@@ -247,7 +247,7 @@ export const about = {
   // The story of the name, as Ram told it (owner, 29 Dec 2026).
   name: {
     body: [
-      "It began with a college project. Ram and the team were newcomers, and nobody expects much from newcomers. So they claimed the word for themselves and called the team Professional Rookies.",
+      "It began with a college project. Ram and the team were noobies, and nobody expects much from noobies. So they claimed the word for themselves and called the team Professional Rookies.",
       "They joked that rookies are lazy. In practice, it meant they always looked for the easier way to get something done, and that is how they found their solutions.",
       "When Ram started the company, the name came too. Rookiezz brings the fresh eyes. Solutions is what you get.",
     ],
@@ -420,7 +420,7 @@ export const latestWork: {
 export const team = {
   label: "The story behind our name",
   title: ["We started as rookies.", "We kept the name."],
-  body: "Our college project team called itself Professional Rookies: newcomers who always looked for the easier way. Today that is how we plan, build and grow websites, apps and software for you.",
+  body: "Our college project team called itself Professional Rookies: noobies who always looked for the easier way. Today that is how we plan, build and grow websites, apps and software for you.",
   link: { label: "Read our story", href: "/about#our-name" },
 };
 
