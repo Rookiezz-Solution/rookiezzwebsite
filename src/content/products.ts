@@ -182,24 +182,25 @@ const retail: Product = {
 
 export const products: Product[] = [clinic, retail];
 
-
-/** Home page: one line per product. The headline is the product's own title, split where the weight changes. */
+/** Home page: each product has a small 3D room (product-rooms.tsx). */
 export const homeProducts = {
-  label: "Our own products",
+  title: "Step inside the software we built.",
   items: [
     {
+      room: "clinic",
+      picture: "A small 3D clinic: patients in the waiting chairs, a bed, and a doctor at a desk with the day's bookings on screen.",
       name: clinic.name,
-      title: ["Your clinic, patients", "and accounts in one place."],
-      body: clinic.sub,
+      body: clinic.title,
       href: `/products/${clinic.slug}`,
       app: { label: "Create an account", href: clinic.primary.href },
     },
     {
+      room: "shop",
+      picture: "A small 3D clothes shop: folded sarees on shelves, a rail of kurtis, and a counter with the day's sales on screen.",
       name: retail.name,
-      title: ["Your shop\u2019s stock, sales", "and profit on one screen."],
-      body: "See what\u2019s on the shelves right now, what needs reordering and how sales are going.",
+      body: retail.title.replace("'", "\u2019"),
       href: `/products/${retail.slug}`,
       app: { label: retail.primary.label, href: retail.primary.href },
     },
   ],
-};
+} as const;

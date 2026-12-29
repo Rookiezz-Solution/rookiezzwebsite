@@ -7,7 +7,7 @@ import { LatestWork } from "@/components/latest-work";
 import { LaunchSteps } from "@/components/launch-steps";
 import { OneRoof } from "@/components/one-roof";
 import { ProblemSolver } from "@/components/problem-solver";
-import { ProductStage } from "@/components/product-stage";
+import { ProductRooms } from "@/components/product-rooms";
 import { TeamNumbers } from "@/components/team-numbers";
 import "@/components/home-glass.css";
 import { WhyUs } from "@/components/why-us";
@@ -20,7 +20,7 @@ export default function Home() {
       <TeamNumbers />
       <ProblemSolver />
       <LatestWork />
-      <ProductStage />
+      <ProductRooms />
       <CardTunnel />
       <WhyUs />
       <LaunchSteps />
