@@ -35,7 +35,7 @@ export default function AboutPage() {
             </h1>
             <p className="ab-lede">{about.intro}</p>
             <a href="/contact" className="ab-btn">
-              Connect with us today
+              Start a project
               <Arrow />
             </a>
           </div>

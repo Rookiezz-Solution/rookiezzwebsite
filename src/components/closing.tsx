@@ -34,7 +34,7 @@ const icons = {
   LinkedIn: <path d="M6.5 10v8M6.5 6.3v.1M10.8 18v-8M10.8 13.5c0-4.6 6.7-4.7 6.7 0V18" strokeWidth="2.3" />,
   Facebook: <path d="M14.8 4.5h-1.6c-1.9 0-2.9 1.2-2.9 3v12M7.5 11.5h6.6" strokeWidth="2.3" />,
 };
-const Icon = ({ name }: { name: keyof typeof icons }) => (
+export const Icon = ({ name }: { name: keyof typeof icons }) => (
   <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     {icons[name]}
   </svg>

@@ -1,0 +1,170 @@
+/* Enquiry buttons placed through the pages, and the phone bar (enquire.tsx, phone-bar.tsx). Follows the theme. */
+.eq {
+  padding: 0 clamp(20px, 4vw, 58px) clamp(40px, 5vw, 80px);
+  color: var(--color-ink);
+  font-family: var(--font-round), var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.eq-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: clamp(24px, 2.6vw, 44px) clamp(22px, 3vw, 52px);
+  border-radius: 28px;
+}
+.eq-title {
+  font-size: clamp(26px, 2.7vw, 42px);
+  font-weight: 660;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.eq-body {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 560;
+  line-height: 1.4;
+}
+.eq-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.eq-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 24px 0 20px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 99px;
+  font-family: var(--font-round), var(--font-sans);
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    scale 0.2s var(--ease-out-soft);
+}
+.eq-wa svg {
+  width: 22px;
+  height: 22px;
+}
+.eq-wa:active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .eq-wa:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+:root[data-theme="light"] :is(.eq, .pp) .st-btn {
+  background: #5416b5;
+  color: #fff;
+}
+:root[data-theme="light"] :is(.eq, .pp) .st-btn span {
+  background: #fff;
+  color: #5416b5;
+}
+.pp-fix .eq-go {
+  margin-top: clamp(22px, 2.4vw, 34px);
+}
+@media (max-width: 640px) {
+  .eq-in {
+    border-radius: 21px;
+  }
+  .eq-go,
+  .eq-go > a {
+    width: 100%;
+  }
+  .eq-go .st-btn {
+    justify-content: space-between;
+  }
+  .eq-wa {
+    justify-content: center;
+  }
+}
+
+/* Phones: WhatsApp and Call, in reach of the thumb. The chat button shrinks to a circle beside it. */
+.pb {
+  position: fixed;
+  left: 12px;
+  right: 74px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 40; /* under the menu */
+  display: none;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 99px;
+  background: #1a0d47;
+  color: #fff;
+  font-family: var(--font-round), var(--font-sans);
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  box-shadow: 0 14px 34px -12px rgb(6 2 14 / 0.8);
+  translate: 0 calc(100% + 28px);
+  visibility: hidden;
+  transition:
+    translate 0.3s var(--ease-out-soft),
+    visibility 0s 0.3s;
+}
+.pb[data-on="true"] {
+  translate: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.pb a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border-radius: 99px;
+}
+.pb a:first-child {
+  background: #fff;
+  color: #0c0516;
+}
+.pb a:active {
+  opacity: 0.8;
+}
+.pb svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 899px) {
+  .pb {
+    display: grid;
+  }
+  /* The bar already offers WhatsApp here. */
+  :is(.eq, .pp) .eq-wa {
+    display: none;
+  }
+  body:has(.pb[data-on="true"], form[name="enquiry"]) .fc-launcher:not([data-open="true"]) {
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    padding: 0;
+  }
+  body:has(.pb[data-on="true"], form[name="enquiry"]) .fc-launcher:not([data-open="true"]) .fc-launcher-label {
+    display: none;
+  }
+  /* The chat covers the foot of the screen while it is open. */
+  body:has(.fc-launcher[data-open="true"]) .pb {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb {
+    transition: none;
+  }
+}

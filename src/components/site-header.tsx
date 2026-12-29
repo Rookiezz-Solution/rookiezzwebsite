@@ -70,7 +70,7 @@ export function SiteHeader() {
         <div className="sh-side">
           <ThemeToggle className="sh-round" />
           <ArrowButton href="/contact" className="sh-talk">
-            Let&rsquo;s talk
+            Start a project
           </ArrowButton>
           <button
             type="button"
@@ -108,7 +108,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <ArrowButton href="/contact" onClick={() => setOpen(false)} className="mt-6">
-            Let&rsquo;s talk
+            Start a project
           </ArrowButton>
         </nav>
       </div>
