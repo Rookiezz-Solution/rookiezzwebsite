@@ -411,21 +411,23 @@
   border-radius: 0 0 88px 88px;
 }
 .ab-clients-title {
-  margin-top: 104px;
-  text-align: center;
-  font-size: 17px;
-  font-weight: 500;
+  margin-top: clamp(88px, 9vw, 128px);
 }
+/* Centred rows, so an uneven number of clients never leaves a hole. */
 .ab-clients {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  --cols: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: clamp(32px, 4vw, 56px);
 }
 .ab-clients li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets a wide logo shrink to its card */
   place-items: center;
-  min-height: 84px;
+  width: calc((100% - (var(--cols) - 1) * 14px) / var(--cols));
+  min-height: 112px;
   padding: 12px;
   border-radius: 10px;
   text-align: center;
@@ -433,10 +435,11 @@
   background: var(--card);
   box-shadow: 0 10px 30px -16px rgb(15 8 59 / 0.3);
 }
-
-/* Work pictures drifting past */
-.ab-strip {
-  margin-top: clamp(56px, 7vw, 104px);
+.ab-clients .client-logo {
+  max-width: 100%;
+}
+.ab-clients .is-tall {
+  height: 82px;
 }
 
 /* Story */
@@ -555,10 +558,13 @@
     grid-template-columns: 1fr;
   }
   .ab-clients {
-    grid-template-columns: 1fr 1fr;
+    --cols: 3;
   }
 }
 @media (max-width: 767px) {
+  .ab-clients {
+    --cols: 2;
+  }
   .ab-hero-grid {
     grid-template-columns: 1fr;
     gap: 0;

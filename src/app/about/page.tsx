@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Kristi, Marcellus } from "next/font/google";
 import { Faq, container } from "@/components/blocks";
-import { PhotoStrip } from "@/components/motion-blocks";
 import { ContactCta } from "@/components/sections";
 import { Arrow, TextLink } from "@/components/ui";
 import { WhyUs } from "@/components/why-us";
-import { about, clients, googleReviews, stripPhotos } from "@/content/site";
+import { about, clients, googleReviews } from "@/content/site";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -132,7 +131,9 @@ export default function AboutPage() {
           </div>
         </div>
         <div className={container}>
-          <h2 className="ab-clients-title">Trusted by teams including</h2>
+          <h2 id="clients-title" data-reveal className="ab-h2 ab-center ab-clients-title">
+            Businesses that <em>trust</em> us with their work
+          </h2>
           <ul className="ab-clients">
             {clients.map((c) => (
               <li key={c.name} className="client-cell">
@@ -140,7 +141,7 @@ export default function AboutPage() {
                   <span
                     role="img"
                     aria-label={c.name}
-                    className="client-logo"
+                    className={`client-logo ${c.tall ? "is-tall" : ""}`}
                     style={{ "--logo": `url(${c.logo})`, width: Math.round((c.w ?? 100) * 0.85) } as React.CSSProperties}
                   />
                 ) : (
@@ -149,9 +150,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="ab-strip">
-          <PhotoStrip photos={stripPhotos} />
         </div>
       </section>
 

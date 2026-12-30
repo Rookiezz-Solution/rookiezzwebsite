@@ -106,7 +106,7 @@
 .tn-logos ul {
   display: flex;
   width: max-content;
-  animation: strip 50s linear infinite;
+  animation: strip 95s linear infinite;
 }
 .tn-logos:hover ul {
   animation-play-state: paused;
@@ -129,7 +129,7 @@
 }
 
 /* Detailed emblems need more height than a word mark to stay readable. */
-.tn-logos :is([aria-label="Indian Navy NWWA"], [aria-label="K2V"], [aria-label="Brainways Tech"], [aria-label="Assault Winery"]) {
+.tn-logos .is-tall {
   height: clamp(72px, 6vw, 86px);
 }
 
