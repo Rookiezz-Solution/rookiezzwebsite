@@ -12,7 +12,7 @@ export type Problem = {
   pain: string;
   fix: string[];
   services: { label: string; slug: string }[];
-  image?: { src: string; alt: string; /** Under the picture. Leave out when the picture speaks for itself. */ caption?: string; url?: string };
+  image?: { src: string; alt: string; /** Under the picture. Leave out when the picture speaks for itself. */ caption?: string; url?: string; /** Never crop it: the frame takes the picture's own 5:3 shape. */ uncropped?: boolean };
   /** Shown instead of an image when there's no client screenshot for this one. */
   mock?: "chat" | "apps";
   result?: { value: string; label: string; href?: string };
@@ -76,8 +76,8 @@ export const problems: Problem[] = [
       { label: "Branding & identity", slug: "branding" },
       { label: "Video production", slug: "video-production" },
     ],
-    // Another designer's work for the brand Lonyr. The owner confirmed permission to show it here (2026-12-28); never caption it as ours.
-    image: { src: "/work/covers/brand-board.webp", alt: "A brand board: one logo and colour set across packaging, a bag, a label and a card" },
+    // Avardian branding, from the PDF the owner supplied on 2026-12-30.
+    image: { src: "/work/covers/avardian-board.webp", alt: "Avardian branding: one logo and one set of blues on a street sign, a bottle, a hoodie, a cap, a laptop bag and an app icon", uncropped: true },
   },
   {
     id: "repetitive",
