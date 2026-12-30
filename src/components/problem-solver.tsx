@@ -116,7 +116,7 @@ function Result({ r }: { r: NonNullable<Problem["result"]> }) {
 function Picture({ p, children }: { p: Problem; children: React.ReactNode }) {
   if (p.image)
     return (
-      <figure className="pp-pic">
+      <figure className={p.image.uncropped ? "pp-pic pp-uncropped" : "pp-pic"}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" className={p.image.url ? undefined : p.image.caption ? "pp-whole" : "pp-drawn"} />
         {p.image.caption && <figcaption>{children}</figcaption>}

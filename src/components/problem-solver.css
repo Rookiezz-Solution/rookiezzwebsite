@@ -260,6 +260,11 @@
   background: #160a2c;
   color: #fff;
 }
+.pp-uncropped {
+  align-self: start;
+  min-height: 0;
+  aspect-ratio: 5 / 3;
+}
 .pp-pic > img {
   position: absolute;
   inset: 0;
