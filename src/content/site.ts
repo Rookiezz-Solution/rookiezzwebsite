@@ -3,6 +3,7 @@ import googleReviewData from "./google-reviews.json";
 // Source: the old WordPress site (see /mnt/project-files/site-content/content-from-old-site.md).
 
 export const contact = {
+  // Main number first, second number next. The footer and "Call" links show the first two.
   phones: ["+91 98945 01379", "+91 98941 12826", "+91 70107 15765"],
   emails: ["sales@rookiezzsolutions.com", "contact@rookiezzsolutions.com"],
   // Google Maps business listing (the owner's own link, tracking parts removed).

@@ -407,6 +407,15 @@ test.describe("theme", () => {
   });
 });
 
+test("both phone numbers show in the footer and on the contact page, main number first", async ({ page }) => {
+  await page.goto("/contact");
+  for (const area of [page.locator("footer"), page.locator("main aside")]) {
+    const calls = area.locator('a[href^="tel:"]');
+    await expect(calls.nth(0)).toHaveAttribute("href", "tel:+919894501379");
+    await expect(calls.nth(1)).toHaveAttribute("href", "tel:+919894112826");
+  }
+});
+
 test.describe("services page", () => {
   test("lists nine services, each with a picture and a link to its own page", async ({ page }) => {
     await page.goto("/services");
